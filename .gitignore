@@ -1,0 +1,27 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Nuxt / Build outputs
+.nuxt/
+.output/
+.nitro/
+.cache/
+dist/
+storybook-static/
+.turbo/
+
+# Capacitor native build artifacts
+apps/customer/ios/App/Pods/
+apps/customer/android/.gradle/
+apps/customer/android/app/build/
+
+# Env & local secrets
+.env
+.env.*
+!.env.example
+
+# Logs & OS files
+*.log
+.DS_Store
+Thumbs.db
