@@ -4,7 +4,9 @@ node_modules/
 
 # Nuxt / Build outputs
 .nuxt/
+.nuxt-storybook/
 .output/
+.data/
 .nitro/
 .cache/
 dist/
@@ -21,7 +23,10 @@ apps/customer/android/app/build/
 .env.*
 !.env.example
 
-# Logs & OS files
+# Logs & OS / IDE files
+logs/
 *.log
 .DS_Store
 Thumbs.db
+.idea/
+.fleet/
