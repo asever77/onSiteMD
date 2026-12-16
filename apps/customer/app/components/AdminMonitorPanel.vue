@@ -117,7 +117,12 @@ onMounted(() => {
                 class="border-t"
               >
                 <td class="p-2 font-mono font-semibold">{{ order.orderNumber }}</td>
-                <td class="p-2">{{ order.customerName }}</td>
+                <td class="p-2">
+                  <div>{{ order.customerName }}</div>
+                  <div v-if="order.customerEmail" class="text-[10px] text-muted-foreground">
+                    {{ order.customerEmail }}
+                  </div>
+                </td>
                 <td class="p-2">
                   <Badge
                     :variant="order.status === 'PICKED_UP' ? 'default' : 'secondary'"
@@ -149,7 +154,9 @@ onMounted(() => {
             class="rounded-lg border p-2.5 text-xs"
             :class="{
               'border-emerald-300 bg-emerald-50/60': log.action === 'PICKUP_COMPLETED',
-              'border-red-300 bg-red-50/60': log.action === 'DUPLICATE_SCAN_BLOCKED',
+              'border-red-300 bg-red-50/60': log.action === 'DUPLICATE_SCAN_BLOCKED' || log.action === 'PARTIAL_REFUND',
+              'border-purple-300 bg-purple-50/60': log.action === 'DEFECTIVE_EXCHANGE',
+              'border-blue-300 bg-blue-50/60': log.action === 'INVENTORY_ADJUSTED',
             }"
           >
             <div class="flex flex-wrap items-center justify-between gap-1">

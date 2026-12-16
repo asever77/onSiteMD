@@ -1,7 +1,9 @@
 import { http, HttpResponse, delay } from 'msw'
 import type {
   AdminDashboardResponse,
-  OrderItem,
+  CsActionResponse,
+  InventoryMutationResponse,
+  InventoryResponse,
   PickupCompleteResponse,
   PickupVerifyResponse,
 } from '~/types/pickup'
@@ -10,38 +12,54 @@ import {
   createOrderInMockDb,
   findOrderByQrToken,
   loadMockDb,
+  moveBufferToSalesInMockDb,
+  moveSalesToBufferInMockDb,
+  processDefectiveExchangeInMockDb,
+  processPartialRefundInMockDb,
   recordDuplicateScanInMockDb,
   resetMockDb,
+  toggleForceSoldoutInMockDb,
+  type CreateOrderItemInput,
 } from './db'
 
 export const handlers = [
-  // 1) 고객: 주문 확정 & 1회성 픽업 QR 자동 발급
+  // 1) 고객: 주문 확정 & 1회성 픽업 QR 자동 발급 (4단계 재고 선점 연동)
   http.post('/api/v1/orders/confirm', async ({ request }) => {
     await delay(120)
     const body = (await request.json().catch(() => ({}))) as {
       customerName?: string
-      items?: OrderItem[]
+      customerEmail?: string
+      items?: CreateOrderItemInput[]
     }
 
-    const items: OrderItem[] =
+    const items: CreateOrderItemInput[] =
       Array.isArray(body.items) && body.items.length > 0
         ? body.items
         : [
             {
-              skuId: 'MD-LIGHTSTICK-01',
-              name: '공식 응원봉 Ver.3',
-              option: '단일옵션',
+              optionId: 'OPT-03-STD',
+              skuId: 'OPT-03-STD',
+              name: '스페셜 응원봉 Ver.2',
+              option: '단품',
               quantity: 1,
               unitPrice: 45000,
             },
           ]
 
-    const { order } = createOrderInMockDb({
-      customerName: body.customerName ?? '현장 팬',
+    const result = createOrderInMockDb({
+      customerName: body.customerName ?? 'Minji Kim',
+      customerEmail: body.customerEmail,
       items,
     })
 
-    return HttpResponse.json({ order }, { status: 201 })
+    if (result.error || !result.order) {
+      return HttpResponse.json(
+        { message: result.error ?? '주문을 생성할 수 없습니다.' },
+        { status: 409 },
+      )
+    }
+
+    return HttpResponse.json({ order: result.order }, { status: 201 })
   }),
 
   // 2) 공통: 주문 목록 조회
@@ -94,6 +112,18 @@ export const handlers = [
       )
     }
 
+    if (order.status === 'CANCELLED') {
+      return HttpResponse.json<PickupVerifyResponse>(
+        {
+          valid: false,
+          alreadyPickedUp: false,
+          message: `취소/환불 처리된 주문입니다. (${order.orderNumber})`,
+          order,
+        },
+        { status: 409 },
+      )
+    }
+
     if (order.status === 'PICKED_UP') {
       recordDuplicateScanInMockDb(order, staffId)
       return HttpResponse.json<PickupVerifyResponse>({
@@ -112,7 +142,7 @@ export const handlers = [
     })
   }),
 
-  // 5) 스태프: 수령 완료 확정 -> 고객 완료 알림 + 스태프/관리자 결과 전달
+  // 5) 스태프: 수령 완료 확정 -> 예약 재고 → 수령완료 이동 + 고객/관리자 전파
   http.post('/api/v1/staff/pickup/:orderId/complete', async ({ params, request }) => {
     await delay(120)
     const body = (await request.json().catch(() => ({}))) as {
@@ -148,10 +178,12 @@ export const handlers = [
     })
   }),
 
-  // 6) 관리자: 대시보드 집계 + 전체 주문 + 스캔/완료 감사 로그 조회
+  // 6) 관리자: 대시보드 집계 + 전체 주문 + 감사 로그 조회
   http.get('/api/v1/admin/dashboard', async () => {
     const db = loadMockDb()
-    const readyOrders = db.orders.filter(o => o.status === 'READY' || o.status === 'PAID' || o.status === 'PACKING').length
+    const readyOrders = db.orders.filter(
+      o => o.status === 'READY' || o.status === 'PAID' || o.status === 'PACKING' || o.status === 'PREPARING',
+    ).length
     const pickedUpOrders = db.orders.filter(o => o.status === 'PICKED_UP').length
     const completedRevenueKrw = db.orders
       .filter(o => o.status === 'PICKED_UP')
@@ -170,10 +202,106 @@ export const handlers = [
     return HttpResponse.json(response)
   }),
 
-  // 7) 개발/테스트용 Mock DB 초기화
+  // 7) WEB-04: 4단계 재고 현황 및 감사 로그 조회
+  http.get('/api/v1/inventory', async () => {
+    const db = loadMockDb()
+    const response: InventoryResponse = {
+      currentUser: db.currentUser,
+      purchasePass: db.purchasePass,
+      products: db.products,
+      inventoryLogs: db.inventoryLogs,
+    }
+    return HttpResponse.json(response)
+  }),
+
+  // 8) WEB-04: 잔여 버퍼 -> 판매 재고 전환
+  http.post('/api/v1/inventory/:optionId/buffer-to-sales', async ({ params, request }) => {
+    await delay(80)
+    const body = (await request.json().catch(() => ({}))) as {
+      qty?: number
+      staffId?: string
+    }
+    const result = moveBufferToSalesInMockDb(
+      String(params.optionId ?? ''),
+      body.qty ?? 1,
+      body.staffId ?? 'STAFF-MGR-01',
+    )
+    return HttpResponse.json<InventoryMutationResponse>(result, {
+      status: result.success ? 200 : 409,
+    })
+  }),
+
+  // 9) WEB-04: 판매 재고 -> 교환 버퍼 보충
+  http.post('/api/v1/inventory/:optionId/sales-to-buffer', async ({ params, request }) => {
+    await delay(80)
+    const body = (await request.json().catch(() => ({}))) as {
+      qty?: number
+      staffId?: string
+    }
+    const result = moveSalesToBufferInMockDb(
+      String(params.optionId ?? ''),
+      body.qty ?? 1,
+      body.staffId ?? 'STAFF-MGR-01',
+    )
+    return HttpResponse.json<InventoryMutationResponse>(result, {
+      status: result.success ? 200 : 409,
+    })
+  }),
+
+  // 10) WEB-04: 원클릭 즉시 품절 / 판매 재개 토글
+  http.post('/api/v1/inventory/:optionId/toggle-soldout', async ({ params, request }) => {
+    await delay(80)
+    const body = (await request.json().catch(() => ({}))) as {
+      staffId?: string
+    }
+    const result = toggleForceSoldoutInMockDb(
+      String(params.optionId ?? ''),
+      body.staffId ?? 'STAFF-MGR-01',
+    )
+    return HttpResponse.json<InventoryMutationResponse>(result, {
+      status: result.success ? 200 : 404,
+    })
+  }),
+
+  // 11) WEB-05: 현장 불량 1:1 교환 (버퍼 -1, 불량 +1 / 판매 재고 무영향)
+  http.post('/api/v1/cs/orders/:orderId/items/:itemId/exchange', async ({ params, request }) => {
+    await delay(100)
+    const body = (await request.json().catch(() => ({}))) as {
+      reason?: string
+      staffId?: string
+    }
+    const result = processDefectiveExchangeInMockDb(
+      String(params.orderId ?? ''),
+      String(params.itemId ?? ''),
+      body.reason,
+      body.staffId ?? 'STAFF-CS-01',
+    )
+    return HttpResponse.json<CsActionResponse>(result, {
+      status: result.success ? 200 : 409,
+    })
+  }),
+
+  // 12) WEB-05: 품목 부분 환불 처리 (PG 부분 취소 연동 자리)
+  http.post('/api/v1/cs/orders/:orderId/items/:itemId/refund', async ({ params, request }) => {
+    await delay(100)
+    const body = (await request.json().catch(() => ({}))) as {
+      reason?: string
+      staffId?: string
+    }
+    const result = processPartialRefundInMockDb(
+      String(params.orderId ?? ''),
+      String(params.itemId ?? ''),
+      body.reason,
+      body.staffId ?? 'STAFF-CS-01',
+    )
+    return HttpResponse.json<CsActionResponse>(result, {
+      status: result.success ? 200 : 409,
+    })
+  }),
+
+  // 13) 개발/테스트용 Mock DB 초기화
   http.post('/api/v1/dev/reset', async () => {
     resetMockDb()
     return HttpResponse.json({ ok: true })
   }),
 ]
-

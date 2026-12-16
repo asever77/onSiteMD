@@ -224,12 +224,12 @@ function toggleCamera() {
 
 useRealtimeSync(async (event) => {
   if (event.type === 'DB_RESET') {
-    recentOrders.value = []
     pendingOrder.value = null
     lastResult.value = {
       status: 'idle',
       message: 'Mock DB가 초기화되었습니다.',
     }
+    await fetchOrders()
     return
   }
   await fetchOrders()

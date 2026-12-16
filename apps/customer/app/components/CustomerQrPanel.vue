@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { onMounted, ref, watch } from 'vue'
+import { computed, onMounted, ref, watch } from 'vue'
 import QRCode from 'qrcode'
 import { ensureMswReady } from '~/mocks/browser'
 import { Button } from '~/components/ui/button'
@@ -12,31 +12,57 @@ import {
   CardHeader,
   CardTitle,
 } from '~/components/ui/card'
-import type { OrderItem, PickupOrder } from '~/types/pickup'
+import type { InventoryResponse, PickupOrder, Product, ProductOptionInventory } from '~/types/pickup'
 
-const SAMPLE_PRODUCTS: OrderItem[] = [
-  { skuId: 'MD-LS-01', name: '공식 응원봉 Ver.3', option: '단일', quantity: 1, unitPrice: 45000 },
-  { skuId: 'MD-HD-02', name: '투어 후드집업', option: 'L', quantity: 1, unitPrice: 89000 },
-  { skuId: 'MD-PC-03', name: '포토카드 세트', option: 'A타입', quantity: 1, unitPrice: 15000 },
-]
+interface SelectableOption {
+  productId: string
+  optionId: string
+  name: string
+  option: string
+  unitPrice: number
+  availableStock: number
+  isForceSoldout: boolean
+}
 
-const customerName = ref('김팬덤')
-const selectedSkus = ref<string[]>(['MD-LS-01', 'MD-PC-03'])
+const customerName = ref('Minji Kim')
+const customerEmail = ref('minji.kim@example.com')
+const products = ref<Product[]>([])
+const selectedOptionIds = ref<string[]>(['OPT-03-STD'])
 const loading = ref(false)
+const orderError = ref<string | null>(null)
 const activeOrder = ref<PickupOrder | null>(null)
 const recentOrders = ref<PickupOrder[]>([])
 const qrDataUrl = ref<string>('')
 const copied = ref(false)
 const completionNotice = ref<string | null>(null)
 
-function toggleProduct(skuId: string) {
-  if (selectedSkus.value.includes(skuId)) {
-    if (selectedSkus.value.length > 1) {
-      selectedSkus.value = selectedSkus.value.filter(id => id !== skuId)
+const selectableOptions = computed<SelectableOption[]>(() => {
+  return products.value.flatMap(product =>
+    product.options.map((opt: ProductOptionInventory) => ({
+      productId: product.id,
+      optionId: opt.optionId,
+      name: product.name,
+      option: opt.name,
+      unitPrice: product.price,
+      availableStock: opt.availableStock,
+      isForceSoldout: opt.isForceSoldout,
+    })),
+  )
+})
+
+function isOptionSoldOut(opt: SelectableOption): boolean {
+  return opt.isForceSoldout || opt.availableStock < 1
+}
+
+function toggleOption(opt: SelectableOption) {
+  if (isOptionSoldOut(opt)) return
+  if (selectedOptionIds.value.includes(opt.optionId)) {
+    if (selectedOptionIds.value.length > 1) {
+      selectedOptionIds.value = selectedOptionIds.value.filter(id => id !== opt.optionId)
     }
   }
   else {
-    selectedSkus.value = [...selectedSkus.value, skuId]
+    selectedOptionIds.value = [...selectedOptionIds.value, opt.optionId]
   }
 }
 
@@ -75,6 +101,26 @@ watch(
   { immediate: true },
 )
 
+async function fetchInventory() {
+  await ensureMswReady()
+  const res = await fetch('/api/v1/inventory')
+  if (!res.ok || !(res.headers.get('content-type') || '').includes('application/json')) return
+  const data = (await res.json()) as InventoryResponse
+  products.value = data.products
+
+  // 강제 품절 또는 품절로 전환된 옵션은 선택 목록에서 자동 해제
+  const availableIds = new Set(
+    selectableOptions.value.filter(o => !isOptionSoldOut(o)).map(o => o.optionId),
+  )
+  selectedOptionIds.value = selectedOptionIds.value.filter(id => availableIds.has(id))
+  if (selectedOptionIds.value.length === 0) {
+    const firstAvailable = selectableOptions.value.find(o => !isOptionSoldOut(o))
+    if (firstAvailable) {
+      selectedOptionIds.value = [firstAvailable.optionId]
+    }
+  }
+}
+
 async function fetchOrders() {
   await ensureMswReady()
   const res = await fetch('/api/v1/orders')
@@ -98,24 +144,50 @@ async function fetchOrders() {
 
 async function createOrderAndQr() {
   loading.value = true
+  orderError.value = null
   completionNotice.value = null
   try {
     await ensureMswReady()
-    const items = SAMPLE_PRODUCTS.filter(p => selectedSkus.value.includes(p.skuId))
+    const items = selectableOptions.value
+      .filter(opt => selectedOptionIds.value.includes(opt.optionId))
+      .map(opt => ({
+        productId: opt.productId,
+        optionId: opt.optionId,
+        skuId: opt.optionId,
+        name: opt.name,
+        option: opt.option,
+        quantity: 1,
+        unitPrice: opt.unitPrice,
+      }))
+
+    if (items.length === 0) {
+      orderError.value = '주문 가능한 상품을 1개 이상 선택해 주세요.'
+      return
+    }
+
     const res = await fetch('/api/v1/orders/confirm', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         customerName: customerName.value,
+        customerEmail: customerEmail.value,
         items,
       }),
     })
     if (!(res.headers.get('content-type') || '').includes('application/json')) {
       throw new Error('MSW Mock 응답을 받지 못했습니다. 페이지를 새로고침(F5)해 주세요.')
     }
-    const data = (await res.json()) as { order: PickupOrder }
+    const data = (await res.json()) as { order?: PickupOrder, message?: string }
+    if (!res.ok || !data.order) {
+      orderError.value = data.message || '주문 생성에 실패했습니다.'
+      await fetchInventory()
+      return
+    }
     activeOrder.value = data.order
-    await fetchOrders()
+    await Promise.all([fetchOrders(), fetchInventory()])
+  }
+  catch (err) {
+    orderError.value = err instanceof Error ? err.message : '주문 처리 중 오류가 발생했습니다.'
   }
   finally {
     loading.value = false
@@ -139,16 +211,18 @@ function downloadQrPng() {
   a.click()
 }
 
-// 스태프가 QR 스캔 후 완료 처리하면 실시간으로 고객 화면에 완료 메시지 반영
+// 스태프 픽업 완료 · WEB-04 재고 변경 · WEB-05 CS 처리 시 실시간 반영
 useRealtimeSync(async (event) => {
   if (event.type === 'DB_RESET') {
     activeOrder.value = null
     recentOrders.value = []
     completionNotice.value = null
+    orderError.value = null
+    await Promise.all([fetchOrders(), fetchInventory()])
     return
   }
 
-  await fetchOrders()
+  await Promise.all([fetchOrders(), fetchInventory()])
 
   if (
     event.type === 'ORDER_STATUS_CHANGED'
@@ -163,7 +237,7 @@ useRealtimeSync(async (event) => {
 })
 
 onMounted(() => {
-  fetchOrders()
+  Promise.all([fetchOrders(), fetchInventory()])
 })
 </script>
 
@@ -173,7 +247,7 @@ onMounted(() => {
       <div class="flex items-center justify-between gap-2">
         <div>
           <CardTitle class="text-lg">① 고객용 (Customer)</CardTitle>
-          <CardDescription>주문 확정 시 1회성 픽업 QR 자동생성 · 수령 완료 실시간 수신</CardDescription>
+          <CardDescription>판매 가용 재고 실시간 연동 · 1회성 픽업 QR 발급</CardDescription>
         </div>
         <Badge variant="outline">MSW: POST /orders/confirm</Badge>
       </div>
@@ -182,32 +256,50 @@ onMounted(() => {
     <CardContent class="space-y-4">
       <!-- 주문 생성 폼 -->
       <div class="space-y-3 rounded-lg border p-3">
-        <div class="flex items-center gap-2">
-          <label class="w-16 shrink-0 text-sm font-medium">고객명</label>
-          <Input v-model="customerName" placeholder="고객명 입력" class="h-8" />
+        <div class="grid grid-cols-1 gap-2 sm:grid-cols-2">
+          <div class="space-y-1">
+            <label class="text-xs font-medium text-muted-foreground">고객명 (글로벌 최소 정보)</label>
+            <Input v-model="customerName" placeholder="영문명/고객명" class="h-8 text-xs" />
+          </div>
+          <div class="space-y-1">
+            <label class="text-xs font-medium text-muted-foreground">이메일 (휴대폰 번호 미수집)</label>
+            <Input v-model="customerEmail" placeholder="email@example.com" class="h-8 text-xs" />
+          </div>
         </div>
 
         <div class="space-y-1.5">
-          <div class="text-xs font-medium text-muted-foreground">테스트 MD 상품 선택</div>
+          <div class="flex items-center justify-between text-xs text-muted-foreground">
+            <span class="font-medium">MD 상품 선택 (판매 가용 재고만 노출 · 버퍼 비노출)</span>
+          </div>
           <div class="flex flex-wrap gap-2">
             <button
-              v-for="item in SAMPLE_PRODUCTS"
-              :key="item.skuId"
+              v-for="opt in selectableOptions"
+              :key="opt.optionId"
               type="button"
-              class="rounded border px-2.5 py-1 text-xs transition"
+              :disabled="isOptionSoldOut(opt)"
+              class="rounded border px-2.5 py-1.5 text-left text-xs transition disabled:cursor-not-allowed disabled:opacity-50"
               :class="
-                selectedSkus.includes(item.skuId)
-                  ? 'border-primary bg-primary text-primary-foreground'
-                  : 'border-border bg-background hover:bg-muted'
+                isOptionSoldOut(opt)
+                  ? 'border-red-200 bg-red-50 text-red-700 line-through'
+                  : selectedOptionIds.includes(opt.optionId)
+                    ? 'border-primary bg-primary text-primary-foreground'
+                    : 'border-border bg-background hover:bg-muted'
               "
-              @click="toggleProduct(item.skuId)"
+              @click="toggleOption(opt)"
             >
-              {{ item.name }} (₩{{ item.unitPrice.toLocaleString() }})
+              <div>{{ opt.name }} ({{ opt.option }}) · ₩{{ opt.unitPrice.toLocaleString() }}</div>
+              <div class="text-[10px] opacity-80">
+                {{ isOptionSoldOut(opt) ? '품절 (구매 불가)' : `잔여 ${opt.availableStock}개` }}
+              </div>
             </button>
           </div>
         </div>
 
-        <Button :disabled="loading" class="w-full" @click="createOrderAndQr">
+        <p v-if="orderError" class="rounded bg-destructive/10 p-2 text-xs font-medium text-destructive">
+          {{ orderError }}
+        </p>
+
+        <Button :disabled="loading || selectedOptionIds.length === 0" class="w-full" @click="createOrderAndQr">
           {{ loading ? 'QR 발급 중...' : '주문 확정 & 픽업 QR 자동생성' }}
         </Button>
       </div>
@@ -234,7 +326,13 @@ onMounted(() => {
         <div class="flex items-center justify-between text-sm">
           <span class="font-bold">주문번호: {{ activeOrder.orderNumber }}</span>
           <Badge :variant="activeOrder.status === 'PICKED_UP' ? 'secondary' : 'default'">
-            {{ activeOrder.status === 'PICKED_UP' ? '수령완료 (QR 만료)' : '픽업대기 (스캔 가능)' }}
+            {{
+              activeOrder.status === 'PICKED_UP'
+                ? '수령완료 (QR 만료)'
+                : activeOrder.status === 'CANCELLED'
+                  ? '취소/환불됨'
+                  : '픽업대기 (스캔 가능)'
+            }}
           </Badge>
         </div>
 
@@ -251,15 +349,18 @@ onMounted(() => {
             class="absolute inset-0 flex flex-col items-center justify-center rounded-lg bg-black/15"
           >
             <span class="rounded bg-emerald-700 px-3 py-1 text-sm font-bold text-white shadow">
-              수령 완료 · QR 만료됨
+              {{ activeOrder.status === 'CANCELLED' ? '취소됨 · QR 만료' : '수령 완료 · QR 만료됨' }}
             </span>
           </div>
         </div>
 
         <div class="space-y-1 text-left text-xs">
           <div class="text-muted-foreground">
+            구매자: {{ activeOrder.customerName }} ({{ activeOrder.customerEmail }})
+          </div>
+          <div class="text-muted-foreground">
             품목:
-            {{ activeOrder.items.map(i => `${i.name} x${i.quantity}`).join(', ') }}
+            {{ activeOrder.items.map(i => `${i.name}(${i.option}) x${i.quantity}`).join(', ') }}
             · ₩{{ activeOrder.totalAmount.toLocaleString() }}
           </div>
           <div class="break-all rounded bg-muted p-2 font-mono text-[11px]">
@@ -293,11 +394,10 @@ onMounted(() => {
             class="h-7 text-xs"
             @click="activeOrder = order; completionNotice = null"
           >
-            {{ order.orderNumber }} ({{ order.status === 'PICKED_UP' ? '완료' : '대기' }})
+            {{ order.orderNumber }} ({{ order.status === 'PICKED_UP' ? '완료' : order.status === 'CANCELLED' ? '취소' : '대기' }})
           </Button>
         </div>
       </div>
     </CardContent>
   </Card>
 </template>
-

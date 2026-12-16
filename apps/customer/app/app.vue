@@ -53,6 +53,20 @@ const mswBadgeText = computed(() => {
           >
             ③ 관리자용
           </NuxtLink>
+          <NuxtLink
+            to="/web/inventory"
+            class="rounded-md border px-3 py-1.5 font-medium transition hover:bg-muted"
+            active-class="bg-primary text-primary-foreground border-primary hover:bg-primary/90"
+          >
+            WEB-04 재고 관제
+          </NuxtLink>
+          <NuxtLink
+            to="/web/cs-refund"
+            class="rounded-md border px-3 py-1.5 font-medium transition hover:bg-muted"
+            active-class="bg-primary text-primary-foreground border-primary hover:bg-primary/90"
+          >
+            WEB-05 현장 CS
+          </NuxtLink>
           <a
             href="/_storybook/"
             target="_blank"
