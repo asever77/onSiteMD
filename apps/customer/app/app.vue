@@ -2,6 +2,8 @@
 import { computed } from 'vue'
 import { mswDetail, mswMode } from '~/mocks/browser'
 
+const isDev = import.meta.dev
+
 const mswBadgeText = computed(() => {
   if (mswMode.value === 'service-worker') return 'MSW: ServiceWorker 활성'
   if (mswMode.value === 'fallback') return 'MSW: Fetch Fallback 활성'
@@ -68,6 +70,7 @@ const mswBadgeText = computed(() => {
             WEB-05 현장 CS
           </NuxtLink>
           <a
+            v-if="isDev"
             href="/_storybook/"
             target="_blank"
             class="rounded-md border border-dashed px-3 py-1.5 font-medium text-muted-foreground transition hover:bg-muted hover:text-foreground"

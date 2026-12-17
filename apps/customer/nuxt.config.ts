@@ -6,6 +6,17 @@ export default defineNuxtConfig({
   ssr: false,
   compatibilityDate: '2025-07-15',
   devtools: { enabled: true },
+
+  app: {
+    baseURL: process.env.NUXT_APP_BASE_URL || '/',
+  },
+
+  runtimeConfig: {
+    public: {
+      enableMsw: process.env.NUXT_PUBLIC_ENABLE_MSW ?? 'true',
+    },
+  },
+
   modules: [
     '@pinia/nuxt',
     'shadcn-nuxt',

@@ -18,6 +18,16 @@ function getWorker(): SetupWorker {
 
 let startPromise: Promise<MswMode> | null = null
 let fetchPatched = false
+let configuredBaseUrl = '/'
+
+function getMockServiceWorkerUrl(): string {
+  const nuxtBaseUrl =
+    (window as Window & { __NUXT__?: { config?: { app?: { baseURL?: string } } } })
+      .__NUXT__?.config?.app?.baseURL
+  const baseUrl = configuredBaseUrl !== '/' ? configuredBaseUrl : (nuxtBaseUrl || '/')
+  const normalizedBase = baseUrl.endsWith('/') ? baseUrl : `${baseUrl}/`
+  return `${normalizedBase}mockServiceWorker.js`
+}
 
 function isMockApiUrl(url: URL): boolean {
   return url.origin === window.location.origin && url.pathname.startsWith('/api/v1/')
@@ -78,7 +88,10 @@ function installFetchFallback() {
   }
 }
 
-export async function ensureMswReady(): Promise<MswMode> {
+export async function ensureMswReady(baseUrl?: string): Promise<MswMode> {
+  if (baseUrl) {
+    configuredBaseUrl = baseUrl
+  }
   if (typeof window === 'undefined') return 'idle'
   if (mswMode.value === 'service-worker' || mswMode.value === 'fallback') {
     return mswMode.value
@@ -109,7 +122,7 @@ export async function ensureMswReady(): Promise<MswMode> {
           worker.start({
             onUnhandledFrame: 'bypass',
             serviceWorker: {
-              url: '/mockServiceWorker.js',
+              url: getMockServiceWorkerUrl(),
             },
           }),
           new Promise<never>((_, reject) =>
