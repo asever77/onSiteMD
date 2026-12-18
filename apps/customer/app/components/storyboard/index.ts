@@ -1,3 +1,4 @@
+export { default as StoryboardViewer } from './StoryboardViewer.vue'
 export { default as StoryboardSlide } from './StoryboardSlide.vue'
 export { default as StoryboardHeader } from './StoryboardHeader.vue'
 export { default as StoryboardFlow } from './StoryboardFlow.vue'
@@ -27,8 +28,10 @@ export {
   isMetaSpecItem,
   parseInlineTokens,
   type InlineTextToken,
+  type StoryboardCommonData,
   type StoryboardContentMeta,
   type StoryboardDescriptionData,
+  type StoryboardDocumentData,
   type StoryboardFeedbackData,
   type StoryboardFeedbackItem,
   type StoryboardFlowData,

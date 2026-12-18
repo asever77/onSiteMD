@@ -1,297 +1,294 @@
-[
-  {
-    "id": "slide-admin-00",
-    "header": {
-      "logo": "Storyboard",
-      "docTitle": "ON-SITE MD 관리자페이지(Back-Office) 화면설계서 v1.1",
-      "pageTitle": "ADMIN-00 관리자 로그인",
-      "badge": "확정"
-    },
-    "flow": {
-      "title": "User Flow",
-      "nodes": [
-        {
-          "type": "pill",
-          "label": "admin.onsite-md.kr\n접속"
-        },
-        {
-          "type": "step",
-          "label": "이메일 / PW 입력\n(ADMIN-00)",
-          "active": true
-        },
-        {
-          "type": "decision",
-          "label": "계정·PW\n일치?",
-          "noBadge": "5회 실패",
-          "noText": "15분 자동잠금\n(마스터 해제)",
-          "nextLabel": "일치"
-        },
-        {
-          "type": "decision",
-          "label": "역할 체크",
-          "noBadge": "스태프",
-          "noText": "STAFF-01\n이동 안내",
-          "nextLabel": "MASTER/ADMIN"
-        },
-        {
-          "type": "decision",
-          "label": "최초/임시\nPW 여부?",
-          "noBadge": "YES",
-          "noText": "PW 변경 모달",
-          "nextLabel": "NO"
-        },
-        {
-          "type": "pill",
-          "label": "ADMIN-01\n대시보드 진입"
-        }
-      ]
-    },
-    "content": {
-      "screenId": "ADMIN_00_01",
-      "screenState": "기본 상태 / 잠금 / 스태프 분기 / PW 변경"
-    },
-    "description": {
-      "updateCodeLabel": "Update Code",
-      "updateCode": "0.1_261218",
-      "page": 1,
-      "specs": [
-        {
-          "no": "UX",
-          "element": "화면 구성",
-          "description": "백오피스(`apps/admin`) 진입 인증 화면. GNB/LNB 미노출, 중앙 단일 로그인 카드.\n[구성] 1. 로고 2. 이메일 입력 3. 비밀번호 입력 4. 로그인 버튼 5. 분실/잠금 안내 6. 스태프 분기 모달 7. PW 변경 모달."
-        },
-        {
-          "no": "기본값",
-          "element": "초기 상태",
-          "description": "이메일/비밀번호 모두 빈 값. `[로그인]` 버튼 비활성화(disabled). 이미 유효한 8시간 세션 보유 시 자동으로 `ADMIN-01` 리다이렉트."
-        },
-        {
-          "no": "1",
-          "element": "로고 / 타이틀",
-          "description": "서비스명 `ON-SITE MD` 및 `Back-Office` 문구 고정 표시."
-        },
-        {
-          "no": "2",
-          "element": "이메일(ID) 입력",
-          "description": "이메일 형식 검증(`zod.string().email()`). 앞뒤 공백 자동 trim. 엔터 키 입력 시 비밀번호 필드로 포커스 또는 폼 제출."
-        },
-        {
-          "no": "3",
-          "element": "비밀번호 입력",
-          "relatedNos": ["3-1"],
-          "description": "마스킹 처리 + 우측 눈 아이콘 클릭 시 평문 토글.\n`3-1` **5회 연속 실패 시 15분 자동 잠금**(`423 Locked`). 실패 횟수 및 잔여 잠금 시간(분:초) 표시. 정지된 계정(`SUSPENDED`)은 별도 정지 안내 출력."
-        },
-        {
-          "no": "4",
-          "element": "로그인 버튼",
-          "description": "이메일+비밀번호 입력 시 활성화. 클릭 시 로딩 스피너 표시 및 중복 클릭 방지.",
-          "bullets": [
-            "성공 시 세션 **8시간 유지**(미조작 단기 로그아웃 미적용) 및 **동시 접속 허용**(PC·태블릿 병행 열람 가능, IP/UA 감사 로그 기록)."
-          ]
-        },
-        {
-          "no": "5",
-          "element": "분실/잠금 해제 안내",
-          "description": "셀프 이메일 재설정 버튼 없음. 마스터가 `ADMIN-08`에서 `[임시 비밀번호 초기화]` 및 `[잠금 해제]` 직접 수행."
-        },
-        {
-          "no": "6",
-          "element": "현장 스태프 분기",
-          "description": "`PACKING_PICKUP` 또는 `CHECKIN_KIOSK` 계정으로 로그인 시 백오피스 진입 차단 후 `apps/staff`(`STAFF-01`) 이동 모달 노출."
-        },
-        {
-          "no": "7",
-          "element": "최초/임시 PW 변경",
-          "description": "최초 로그인 또는 마스터가 임시 비밀번호 발급 시(`mustChangePassword: true`) 닫기(X) 없는 강제 모달 노출. 변경 완료 후 대시보드 진입."
-        }
-      ],
-      "feedback": {
-        "label": "Dev / API",
-        "items": [
-          {
-            "label": "API",
-            "text": "`POST /api/v1/admin/auth/login` (Req: `email, password` → Res: `accessToken, expiresIn(28800), role, menuAcl, scope, mustChangePassword`), `POST /api/v1/admin/auth/change-password`."
-          },
-          {
-            "label": "감사 로그",
-            "text": "모든 로그인 성공/실패(일시 KST, 계정, IP, User-Agent)를 `audit_logs`에 자동 적재."
-          }
-        ]
-      }
-    }
+{
+  "common": {
+    "logo": "Storyboard",
+    "docTitle": "ON-SITE MD 관리자페이지(Back-Office) 화면설계서 v1.1",
+    "badge": "Confidential",
+    "updateCodeLabel": "Update Code"
   },
-  {
-    "id": "slide-admin-01",
-    "header": {
-      "logo": "Storyboard",
-      "docTitle": "ON-SITE MD 관리자페이지(Back-Office) 화면설계서 v1.1",
-      "pageTitle": "ADMIN-01 통합 운영 대시보드",
-      "badge": "Confidential"
-    },
-    "flow": {
-      "title": "User Flow",
-      "nodes": [
-        {
-          "type": "pill",
-          "label": "ADMIN-00\n로그인 완료"
-        },
-        {
-          "type": "step",
-          "label": "판매 일정 선택\n(고정 통화 로드)"
-        },
-        {
-          "type": "step",
-          "label": "ADMIN-01\n통합 운영 대시보드",
-          "active": true,
-          "branch": "30초 자동갱신"
-        },
-        {
-          "type": "step",
-          "label": "재고 경보 클릭\n→ ADMIN-04"
-        },
-        {
-          "type": "step",
-          "label": "미수령 클릭\n→ ADMIN-06"
-        },
-        {
-          "type": "step",
-          "label": "공지/QR 클릭\n→ ADMIN-07/05"
-        },
-        {
-          "type": "pill",
-          "label": "실시간 관제"
-        }
-      ]
-    },
-    "content": {
-      "screenId": "ADMIN_01_01",
-      "screenState": "단일 통화 실무 관제 기본 상태"
-    },
-    "description": {
-      "updateCodeLabel": "Update Code",
-      "updateCode": "1.1_261218",
-      "page": 4,
-      "specs": [
-        {
-          "no": "UX",
-          "element": "화면 구성",
-          "description": "공연·팝업 당일 현장 실무 관제 홈. **30초 자동 갱신** + 수동 새로고침.\n[구성] 1~4. KPI 카드 4종(단일 고정 통화) 5. 시간별 추이 그래프 6. 품절/교환재고 부족 경보 리스트 7. 공지 현황 8. QR 가동 현황."
-        },
-        {
-          "no": "기본값",
-          "element": "초기 상태",
-          "description": "진행 중(`ACTIVE`)인 판매 일정 자동 선택. 진행 일정이 없으면 가장 최근 일정 표시. 일정 0건 시 `ADMIN-02` 등록 유도 Empty State 노출."
-        },
-        {
-          "no": "1",
-          "element": "판매 금액 카드",
-          "description": "선택된 판매 일정의 **단일 고정 통화(KRW/EUR/USD)** 기준 실시간 순매출(결제완료 - 취소/환불). 3통화 동시 병기 제거."
-        },
-        {
-          "no": "2",
-          "element": "총 주문 / 픽업 완료",
-          "description": "`총 주문 N건 / 픽업 완료 M건` 표기. 하단에 잔여 진행중(`PAID+PACKING+READY`) 건수 및 수령률(%) 표시."
-        },
-        {
-          "no": "3",
-          "element": "사용자 수 카드",
-          "description": "현재 유효한 2시간 `Purchase Pass` 보유자 수 / 당일 누적 인증 사용자 수 표시."
-        },
-        {
-          "no": "4",
-          "element": "픽업 마감 카운트다운",
-          "description": "`ADMIN-02`에 설정된 동적 픽업 마감 시각(기본 `20:00 KST`)까지 매초 클라이언트 카운트다운(서버 시각 보정). 마감 30분 전 경고색 강조, `00:00:00` 도달 시 `마감 완료 · 미수령 처리 필요` 표시."
-        },
-        {
-          "no": "5",
-          "element": "시간별 운영 추이",
-          "description": "행사 오픈~마감 시간대별(1시간 단위 KST) **주문수 / 판매금액 / 픽업완료수** 멀티 지표 차트. 상단 칩 클릭으로 시리즈 토글 및 툴팁 상세 제공."
-        },
-        {
-          "no": "6",
-          "element": "재고 경보 리스트",
-          "description": "최우선 실무 영역. 정렬 우선순위: ① `SOLD OUT`(0개) ② **교환재고 부족(≤3개 또는 0개)** ③ 판매 가용 임박(≤10개).\n`[재고 관리 바로가기]` 클릭 시 `ADMIN-04`(품절/임박 필터 적용)로 이동."
-        },
-        {
-          "no": "7",
-          "element": "공지사항 현황",
-          "description": "앱 상단 긴급 배너 `ON/OFF` 상태, 최근 등록 국/영 문구 1줄 요약 및 최근 푸시 발송 시각 표시. `[공지 관리 바로가기]` → `ADMIN-07`."
-        },
-        {
-          "no": "8",
-          "element": "QR 가동 현황",
-          "description": "30초 TOTP 동적 QR 정상 여부(`LIVE`), 활성 Pass 수, 마지막 시드 회전 시각 표시. `[QR 관리 바로가기]` → `ADMIN-05`."
-        }
-      ],
-      "feedback": {
-        "label": "Dev / API",
-        "items": [
+  "slides": [
+    {
+      "id": "slide-admin-00",
+      "flow": {
+        "title": "User Flow",
+        "nodes": [
           {
-            "label": "API",
-            "text": "`GET /api/v1/admin/dashboard/summary?scheduleId={id}` (30초 폴링)."
+            "type": "pill",
+            "label": "admin.onsite-md.kr\n접속"
           },
           {
-            "label": "실시간(WS/SSE)",
-            "text": "`ORDER_CREATED`, `ORDER_STATUS_CHANGED`, `INVENTORY_UPDATED` 수신 시 카운터/경보 리스트 즉시 갱신."
+            "type": "step",
+            "label": "이메일 / PW 입력\n(ADMIN-00)",
+            "active": true
           },
           {
-            "label": "권한",
-            "text": "`ADMIN-01`은 조회 전용(`READ` 이상) 화면이며, 바로가기 버튼은 대상 메뉴가 `NONE`이면 비활성화."
+            "type": "decision",
+            "label": "계정·PW\n일치?",
+            "noBadge": "5회 실패",
+            "noText": "15분 자동잠금\n(마스터 해제)",
+            "nextLabel": "일치"
+          },
+          {
+            "type": "decision",
+            "label": "역할 체크",
+            "noBadge": "스태프",
+            "noText": "STAFF-01\n이동 안내",
+            "nextLabel": "MASTER/ADMIN"
+          },
+          {
+            "type": "decision",
+            "label": "최초/임시\nPW 여부?",
+            "noBadge": "YES",
+            "noText": "PW 변경 모달",
+            "nextLabel": "NO"
+          },
+          {
+            "type": "pill",
+            "label": "ADMIN-01\n대시보드 진입"
           }
         ]
-      }
-    }
-  },
-  {
-    "id": "slide-admin-toc",
-    "header": {
-      "logo": "Storyboard",
-      "docTitle": "ON-SITE MD 관리자페이지(Back-Office) 화면설계서 v1.1",
-      "pageTitle": "표지 · 화면 목차",
-      "badge": "Confidential"
-    },
-    "flow": null,
-    "content": {
-      "screenId": "ADMIN_TOC",
-      "screenState": "플로우 영역 생략 시 확장 레이아웃 예시"
-    },
-    "description": {
-      "updateCodeLabel": "Update Code",
-      "updateCode": "1.1_261218",
-      "page": 1,
-      "specs": [
-        {
-          "no": "개요",
-          "element": "문서 목적",
-          "description": "개발자(FE/BE)와 디자이너가 별도 구두 설명 없이 즉시 `apps/admin` 페이지를 설계·구현할 수 있도록 전 화면의 **박스 레이아웃, 번호별 인터랙션, 입력 검증, 권한(ACL), REST API**를 정의."
-        },
-        {
-          "no": "규칙",
-          "element": "5대 확정 정책",
-          "description": [
-            "**① 다국어(KO/EN 필수) & KST**: 모든 고객 노출 텍스트 국/영 필수, 시각은 KST 기준 통일.",
-            "**② 행사 지역 단일 통화 고정**: 한국(`KRW ₩`) / 유로존(`EUR €`) / 그외(`USD $`) 1개 통화·PG 자동 고정.",
-            "**③ 카드 단일 결제 & 원승인 PG**: 간편결제 제외, 환불 시 원승인 PG 자동 라우팅.",
-            "**④ GPS 미수집 · 30초 TOTP QR**: 2시간 유효 `Purchase Pass` 발급(지연 유예 10초).",
-            "**⑤ 검색창 없음 · 동적 마감**: 카테고리/상품 드래그 정렬, 1인 구매한도, 행사별 픽업 마감."
+      },
+      "content": {
+        "screenId": "ADMIN_00_01",
+        "pageTitle": "ADMIN-00 관리자 로그인",
+        "badge": "확정",
+        "screenState": "기본 상태 / 잠금 / 스태프 분기 / PW 변경"
+      },
+      "description": {
+        "updateCode": "0.1_261218",
+        "page": 1,
+        "specs": [
+          {
+            "no": "UX",
+            "element": "화면 구성",
+            "description": "백오피스(`apps/admin`) 진입 인증 화면. GNB/LNB 미노출, 중앙 단일 로그인 카드.\n[구성] 1. 로고 2. 이메일 입력 3. 비밀번호 입력 4. 로그인 버튼 5. 분실/잠금 안내 6. 스태프 분기 모달 7. PW 변경 모달."
+          },
+          {
+            "no": "기본값",
+            "element": "초기 상태",
+            "description": "이메일/비밀번호 모두 빈 값. `[로그인]` 버튼 비활성화(disabled). 이미 유효한 8시간 세션 보유 시 자동으로 `ADMIN-01` 리다이렉트."
+          },
+          {
+            "no": "1",
+            "element": "로고 / 타이틀",
+            "description": "서비스명 `ON-SITE MD` 및 `Back-Office` 문구 고정 표시."
+          },
+          {
+            "no": "2",
+            "element": "이메일(ID) 입력",
+            "description": "이메일 형식 검증(`zod.string().email()`). 앞뒤 공백 자동 trim. 엔터 키 입력 시 비밀번호 필드로 포커스 또는 폼 제출."
+          },
+          {
+            "no": "3",
+            "element": "비밀번호 입력",
+            "relatedNos": ["3-1"],
+            "description": "마스킹 처리 + 우측 눈 아이콘 클릭 시 평문 토글.\n`3-1` **5회 연속 실패 시 15분 자동 잠금**(`423 Locked`). 실패 횟수 및 잔여 잠금 시간(분:초) 표시. 정지된 계정(`SUSPENDED`)은 별도 정지 안내 출력.",
+            "updatedAt": "2026-12-18"
+          },
+          {
+            "no": "4",
+            "element": "로그인 버튼",
+            "description": "이메일+비밀번호 입력 시 활성화. 클릭 시 로딩 스피너 표시 및 중복 클릭 방지.",
+            "bullets": [
+              "성공 시 세션 **8시간 유지**(미조작 단기 로그아웃 미적용) 및 **동시 접속 허용**(PC·태블릿 병행 열람 가능, IP/UA 감사 로그 기록)."
+            ],
+            "updatedAt": "2026-12-18"
+          },
+          {
+            "no": "5",
+            "element": "분실/잠금 해제 안내",
+            "description": "셀프 이메일 재설정 버튼 없음. 마스터가 `ADMIN-08`에서 `[임시 비밀번호 초기화]` 및 `[잠금 해제]` 직접 수행."
+          },
+          {
+            "no": "6",
+            "element": "현장 스태프 분기",
+            "description": "`PACKING_PICKUP` 또는 `CHECKIN_KIOSK` 계정으로 로그인 시 백오피스 진입 차단 후 `apps/staff`(`STAFF-01`) 이동 모달 노출."
+          },
+          {
+            "no": "7",
+            "element": "최초/임시 PW 변경",
+            "description": "최초 로그인 또는 마스터가 임시 비밀번호 발급 시(`mustChangePassword: true`) 닫기(X) 없는 강제 모달 노출. 변경 완료 후 대시보드 진입."
+          }
+        ],
+        "feedback": {
+          "label": "Dev / API",
+          "updatedAt": "2026-12-18",
+          "items": [
+            {
+              "label": "API",
+              "text": "`POST /api/v1/admin/auth/login` (Req: `email, password` → Res: `accessToken, expiresIn(28800), role, menuAcl, scope, mustChangePassword`), `POST /api/v1/admin/auth/change-password`.",
+              "updatedAt": "2026-12-18"
+            },
+            {
+              "label": "감사 로그",
+              "text": "모든 로그인 성공/실패(일시 KST, 계정, IP, User-Agent)를 `audit_logs`에 자동 적재."
+            }
           ]
-        },
-        {
-          "no": "규칙",
-          "element": "레이아웃 옵션",
-          "description": "JSON 데이터에서 `flow: null`로 지정하면 좌측 플로우 영역이 숨겨지고 중앙 내용 영역이 넓게 확장됩니다."
         }
-      ],
-      "feedback": {
-        "label": "Dev / API",
-        "items": [
+      }
+    },
+    {
+      "id": "slide-admin-01",
+      "flow": {
+        "title": "User Flow",
+        "nodes": [
           {
-            "label": "공통 기술 표준(ADR-002)",
-            "text": "`Vue 3(Nuxt)`, `Tailwind CSS`, `shadcn-vue`, `Pinia`, `TanStack Query`, `vee-validate + zod`."
+            "type": "pill",
+            "label": "ADMIN-00\n로그인 완료"
+          },
+          {
+            "type": "step",
+            "label": "판매 일정 선택\n(고정 통화 로드)"
+          },
+          {
+            "type": "step",
+            "label": "ADMIN-01\n통합 운영 대시보드",
+            "active": true,
+            "branch": "30초 자동갱신"
+          },
+          {
+            "type": "step",
+            "label": "재고 경보 클릭\n→ ADMIN-04"
+          },
+          {
+            "type": "step",
+            "label": "미수령 클릭\n→ ADMIN-06"
+          },
+          {
+            "type": "step",
+            "label": "공지/QR 클릭\n→ ADMIN-07/05"
+          },
+          {
+            "type": "pill",
+            "label": "실시간 관제"
           }
         ]
+      },
+      "content": {
+        "screenId": "ADMIN_01_01",
+        "pageTitle": "ADMIN-01 통합 운영 대시보드",
+        "screenState": "단일 통화 실무 관제 기본 상태"
+      },
+      "description": {
+        "updateCode": "1.1_261218",
+        "page": 4,
+        "specs": [
+          {
+            "no": "UX",
+            "element": "화면 구성",
+            "description": "공연·팝업 당일 현장 실무 관제 홈. **30초 자동 갱신** + 수동 새로고침.\n[구성] 1~4. KPI 카드 4종(단일 고정 통화) 5. 시간별 추이 그래프 6. 품절/교환재고 부족 경보 리스트 7. 공지 현황 8. QR 가동 현황."
+          },
+          {
+            "no": "기본값",
+            "element": "초기 상태",
+            "description": "진행 중(`ACTIVE`)인 판매 일정 자동 선택. 진행 일정이 없으면 가장 최근 일정 표시. 일정 0건 시 `ADMIN-02` 등록 유도 Empty State 노출."
+          },
+          {
+            "no": "1",
+            "element": "판매 금액 카드",
+            "description": "선택된 판매 일정의 **단일 고정 통화(KRW/EUR/USD)** 기준 실시간 순매출(결제완료 - 취소/환불). 3통화 동시 병기 제거.",
+            "updatedAt": "2026-12-18"
+          },
+          {
+            "no": "2",
+            "element": "총 주문 / 픽업 완료",
+            "description": "`총 주문 N건 / 픽업 완료 M건` 표기. 하단에 잔여 진행중(`PAID+PACKING+READY`) 건수 및 수령률(%) 표시."
+          },
+          {
+            "no": "3",
+            "element": "사용자 수 카드",
+            "description": "현재 유효한 2시간 `Purchase Pass` 보유자 수 / 당일 누적 인증 사용자 수 표시."
+          },
+          {
+            "no": "4",
+            "element": "픽업 마감 카운트다운",
+            "description": "`ADMIN-02`에 설정된 동적 픽업 마감 시각(기본 `20:00 KST`)까지 매초 클라이언트 카운트다운(서버 시각 보정). 마감 30분 전 경고색 강조, `00:00:00` 도달 시 `마감 완료 · 미수령 처리 필요` 표시."
+          },
+          {
+            "no": "5",
+            "element": "시간별 운영 추이",
+            "description": "행사 오픈~마감 시간대별(1시간 단위 KST) **주문수 / 판매금액 / 픽업완료수** 멀티 지표 차트. 상단 칩 클릭으로 시리즈 토글 및 툴팁 상세 제공."
+          },
+          {
+            "no": "6",
+            "element": "재고 경보 리스트",
+            "description": "최우선 실무 영역. 정렬 우선순위: ① `SOLD OUT`(0개) ② **교환재고 부족(≤3개 또는 0개)** ③ 판매 가용 임박(≤10개).\n`[재고 관리 바로가기]` 클릭 시 `ADMIN-04`(품절/임박 필터 적용)로 이동."
+          },
+          {
+            "no": "7",
+            "element": "공지사항 현황",
+            "description": "앱 상단 긴급 배너 `ON/OFF` 상태, 최근 등록 국/영 문구 1줄 요약 및 최근 푸시 발송 시각 표시. `[공지 관리 바로가기]` → `ADMIN-07`."
+          },
+          {
+            "no": "8",
+            "element": "QR 가동 현황",
+            "description": "30초 TOTP 동적 QR 정상 여부(`LIVE`), 활성 Pass 수, 마지막 시드 회전 시각 표시. `[QR 관리 바로가기]` → `ADMIN-05`."
+          }
+        ],
+        "feedback": {
+          "label": "Dev / API",
+          "updatedAt": "2026-12-18",
+          "items": [
+            {
+              "label": "API",
+              "text": "`GET /api/v1/admin/dashboard/summary?scheduleId={id}` (30초 폴링)."
+            },
+            {
+              "label": "실시간(WS/SSE)",
+              "text": "`ORDER_CREATED`, `ORDER_STATUS_CHANGED`, `INVENTORY_UPDATED` 수신 시 카운터/경보 리스트 즉시 갱신."
+            },
+            {
+              "label": "권한",
+              "text": "`ADMIN-01`은 조회 전용(`READ` 이상) 화면이며, 바로가기 버튼은 대상 메뉴가 `NONE`이면 비활성화."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "slide-admin-toc",
+      "flow": null,
+      "content": {
+        "screenId": "ADMIN_TOC",
+        "pageTitle": "표지 · 화면 목차",
+        "screenState": "플로우 영역 생략 시 확장 레이아웃 예시"
+      },
+      "description": {
+        "updateCode": "1.1_261218",
+        "page": 1,
+        "specs": [
+          {
+            "no": "개요",
+            "element": "문서 목적",
+            "description": "개발자(FE/BE)와 디자이너가 별도 구두 설명 없이 즉시 `apps/admin` 페이지를 설계·구현할 수 있도록 전 화면의 **박스 레이아웃, 번호별 인터랙션, 입력 검증, 권한(ACL), REST API**를 정의."
+          },
+          {
+            "no": "규칙",
+            "element": "5대 확정 정책",
+            "description": [
+              "**① 다국어(KO/EN 필수) & KST**: 모든 고객 노출 텍스트 국/영 필수, 시각은 KST 기준 통일.",
+              "**② 행사 지역 단일 통화 고정**: 한국(`KRW ₩`) / 유로존(`EUR €`) / 그외(`USD $`) 1개 통화·PG 자동 고정.",
+              "**③ 카드 단일 결제 & 원승인 PG**: 간편결제 제외, 환불 시 원승인 PG 자동 라우팅.",
+              "**④ GPS 미수집 · 30초 TOTP QR**: 2시간 유효 `Purchase Pass` 발급(지연 유예 10초).",
+              "**⑤ 검색창 없음 · 동적 마감**: 카테고리/상품 드래그 정렬, 1인 구매한도, 행사별 픽업 마감."
+            ]
+          },
+          {
+            "no": "규칙",
+            "element": "레이아웃 옵션",
+            "description": "JSON 데이터에서 `flow: null`로 지정하면 좌측 플로우 영역이 숨겨지고 중앙 내용 영역이 넓게 확장됩니다."
+          }
+        ],
+        "feedback": {
+          "label": "Dev / API",
+          "updatedAt": "2026-12-18",
+          "items": [
+            {
+              "label": "공통 기술 표준(ADR-002)",
+              "text": "`Vue 3(Nuxt)`, `Tailwind CSS`, `shadcn-vue`, `Pinia`, `TanStack Query`, `vee-validate + zod`."
+            }
+          ]
+        }
       }
     }
-  }
-]
-
+  ]
+}

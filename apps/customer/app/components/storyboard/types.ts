@@ -1,3 +1,15 @@
+/** 문서 전체 공통 헤더/기본 설정 (sample.json 최상위 common 영역) */
+export interface StoryboardCommonData {
+  /** 좌측 공통 로고 텍스트 (기본값: 'Storyboard') */
+  logo?: string
+  /** 문서 전체 공통 제목 */
+  docTitle: string
+  /** 슬라이드별 content.badge 미지정 시 사용할 기본 배지 (선택) */
+  badge?: string
+  /** 우측 상단 업데이트 코드 라벨 기본값 (기본값: 'Update Code') */
+  updateCodeLabel?: string
+}
+
 export interface StoryboardHeaderData {
   /** 좌측 로고 텍스트 (기본값: 'Storyboard') */
   logo?: string
@@ -36,8 +48,12 @@ export interface StoryboardFlowData {
 }
 
 export interface StoryboardContentMeta {
-  /** 화면 ID (예: 'ADMIN_00_01') */
+  /** 화면 ID (예: 'ADMIN_00_01') — screens/<screenId>.vue 와이어프레임과 자동 매핑 */
   screenId: string
+  /** 현재 페이지/화면 제목 (헤더 영역에 표시) */
+  pageTitle: string
+  /** 우측 상태 배지 (예: '확정', '검토중', 'Confidential' — 생략 시 common.badge 사용) */
+  badge?: string
   /** 화면 상태 요약 (예: '기본 상태 / 잠금 / 스태프 분기 / PW 변경') */
   screenState?: string
 }
@@ -55,6 +71,8 @@ export interface StoryboardSpecItem {
   isMeta?: boolean
   /** 이 설명 행과 함께 연결할 하위/관련 번호 목록 (예: ['3-1']) */
   relatedNos?: (string | number)[]
+  /** 개별 항목 수정일 (예: '2026-12-18') */
+  updatedAt?: string
 }
 
 export interface StoryboardFeedbackItem {
@@ -62,6 +80,8 @@ export interface StoryboardFeedbackItem {
   label?: string
   /** 본문 텍스트 (**굵게**, `코드` 지원) */
   text: string
+  /** 개별 피드백 항목 수정일 (예: '2026-12-18') */
+  updatedAt?: string
 }
 
 export interface StoryboardFeedbackData {
@@ -71,6 +91,8 @@ export interface StoryboardFeedbackData {
   text?: string
   /** 줄 단위 항목 목록 */
   items?: StoryboardFeedbackItem[]
+  /** 피드백 영역 전체 수정일 (예: '2026-12-18') */
+  updatedAt?: string
 }
 
 export interface StoryboardDescriptionData {
@@ -89,14 +111,22 @@ export interface StoryboardDescriptionData {
 export interface StoryboardSlideData {
   /** 슬라이드 고유 ID (선택) */
   id?: string
-  /** 1. 제목 영역 */
-  header: StoryboardHeaderData
+  /** 1. 제목 영역 개별 덮어쓰기 (선택 — 기본은 common + content.pageTitle/badge 조합 사용) */
+  header?: Partial<StoryboardHeaderData>
   /** 2. 좌측 플로우 영역 (생략하거나 null이면 내용 영역이 넓게 확장됨) */
   flow?: StoryboardFlowData | null
-  /** 3. 중앙 내용 영역 메타 정보 (실제 와이어프레임 요소는 default slot으로 삽입) */
+  /** 3. 중앙 내용 영역 메타 정보 (실제 와이어프레임 요소는 screens/<screenId>.vue 자동 매핑) */
   content: StoryboardContentMeta
   /** 4. 우측 설명 영역 */
   description: StoryboardDescriptionData
+}
+
+/** sample.json 최상위 문서 구조 (공통 설정 + 슬라이드 배열) */
+export interface StoryboardDocumentData {
+  /** 문서 공통 헤더/기본 설정 */
+  common: StoryboardCommonData
+  /** 슬라이드 목록 */
+  slides: StoryboardSlideData[]
 }
 
 export type InlineTextToken =

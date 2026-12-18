@@ -176,6 +176,16 @@ watch(
                   <StoryboardRichText :text="bullet" variant="spec" />
                 </li>
               </ul>
+
+              <!-- 개별 항목 수정일 -->
+              <div
+                v-if="item.updatedAt"
+                class="mt-1 text-right"
+              >
+                <span class="inline-block rounded bg-gray-100 px-1.5 py-px font-mono text-[0.85rem] text-gray-500">
+                  수정 {{ item.updatedAt }}
+                </span>
+              </div>
             </td>
           </tr>
         </tbody>
@@ -191,7 +201,7 @@ watch(
       <div class="min-w-[5.4rem] shrink-0 whitespace-nowrap font-extrabold text-blue-700">
         {{ data.feedback.label || 'Dev / API' }}
       </div>
-      <div class="break-keep text-blue-900">
+      <div class="min-w-0 flex-1 break-keep text-blue-900">
         <div v-if="data.feedback.text">
           <StoryboardRichText :text="data.feedback.text" variant="feedback" />
         </div>
@@ -205,6 +215,21 @@ watch(
           </strong>
           {{ fbItem.label ? ' ' : '' }}
           <StoryboardRichText :text="fbItem.text" variant="feedback" />
+          <span
+            v-if="fbItem.updatedAt"
+            class="ml-1.5 inline-block rounded bg-blue-100/80 px-1 py-px font-mono text-[0.85rem] text-blue-700"
+          >
+            수정 {{ fbItem.updatedAt }}
+          </span>
+        </div>
+        <!-- 피드백 영역 전체 수정일 -->
+        <div
+          v-if="data.feedback.updatedAt"
+          class="mt-1 text-right"
+        >
+          <span class="inline-block rounded bg-blue-100/80 px-1.5 py-px font-mono text-[0.85rem] text-blue-700">
+            수정 {{ data.feedback.updatedAt }}
+          </span>
         </div>
       </div>
     </Flex>
