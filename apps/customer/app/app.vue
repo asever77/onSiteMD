@@ -88,7 +88,7 @@ const mswBadgeText = computed(() => {
       </div>
     </header>
 
-    <main class="mx-auto max-w-[1600px] p-4">
+    <main class="mx-auto p-4">
       <NuxtPage />
     </main>
   </div>

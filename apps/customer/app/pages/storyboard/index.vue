@@ -13,6 +13,8 @@ import { computed, ref, watch } from 'vue'
 // [프로젝트 내부 컴포넌트 / 타입] 이 프로젝트에서 직접 만든 공통 레이아웃 / 스토리보드 컴포넌트와 TypeScript 타입
 import { Flex, Grid } from '~/components/common/Layout'
 import {
+  getStoryboardScreen,
+  hasStoryboardScreen,
   StoryboardPin,
   StoryboardSlide,
   type DescriptionId,
@@ -60,10 +62,16 @@ const jsonError = ref<string | null>(null)
 //    * 의존하는 ref 값이 바뀔 때만 자동으로 다시 계산됩니다.
 // ============================================================================
 
-// [Vue 내장 함수: computed] 현재 선택된 슬라이드 객체 1개 반환
+// [Vue 내장 함수: computed] 현재 슬라이드 객체 1개 반환
 // slides 또는 selectedIndex가 바뀌면 자동으로 최신 슬라이드를 가리킵니다.
 const currentSlide = computed<StoryboardSlideData>(
   () => slides.value[selectedIndex.value] ?? slides.value[0]!,
+)
+
+// [Vue 내장 함수: computed] 현재 슬라이드의 screenId에 자동 매핑된 와이어프레임 컴포넌트
+// screens/<screenId>.vue 파일이 있으면 해당 컴포넌트를 반환하고, 없으면 null을 반환합니다.
+const currentScreenComponent = computed(() =>
+  getStoryboardScreen(currentSlide.value.content.screenId),
 )
 
 // [Vue 내장 함수: computed] 현재 슬라이드의 설명표(specs)에서 숫자로 시작하는 번호들을 뽑아
@@ -145,76 +153,7 @@ function resetSampleJson() {
   - v-model         : 입력값과 ref 상태를 양방향으로 자동 동기화
 -->
 <template>
-  <div class="space-y-4">
-    <!-- 상단 샘플 컨트롤 바 -->
-    <Flex
-      wrap
-      align="bwc"
-      gap="3"
-      class="rounded-lg border bg-zinc-900 px-4 py-2.5 text-zinc-100 shadow-sm"
-    >
-      <Flex wrap align="sc" gap="2">
-        <span class="text-sm font-bold text-white">Storyboard Component Sample</span>
-        <span class="rounded-full bg-blue-600 px-2 py-0.5 text-[1rem] font-bold text-white">
-          JSON Driven
-        </span>
-
-        <!--
-          [Vue 문법]
-          - v-for="(slide, idx) in slides" : slides 배열을 순회하며 버튼 반복 생성
-          - :key="..."                     : Vue가 각 항목을 효율적으로 추적하기 위한 고유 키
-          - :class="[...]"                 : 조건(selectedIndex === idx)에 따라 CSS 클래스 동적 적용
-          - @click="selectedIndex = idx"   : 클릭 시 선택된 슬라이드 인덱스 변경
-        -->
-        <Flex align="sc" gap="1.5" class="ml-2">
-          <button
-            v-for="(slide, idx) in slides"
-            :key="slide.id || idx"
-            type="button"
-            :class="[
-              'cursor-pointer rounded border px-2.5 py-1 text-xs font-semibold transition',
-              selectedIndex === idx
-                ? 'border-blue-500 bg-blue-600 text-white'
-                : 'border-zinc-700 bg-zinc-800 text-zinc-300 hover:bg-zinc-700 hover:text-white',
-            ]"
-            @click="selectedIndex = idx"
-          >
-            {{ slide.content.screenId }} · {{ slide.header.pageTitle }}
-          </button>
-        </Flex>
-      </Flex>
-
-      <Flex wrap align="sc" gap="2" class="text-xs">
-        <!-- 클릭 시 showPinDemo(true/false) 토글 -->
-        <button
-          type="button"
-          :class="[
-            'cursor-pointer rounded border px-2.5 py-1 font-semibold transition',
-            showPinDemo
-              ? 'border-amber-500 bg-amber-500/20 text-amber-300'
-              : 'border-zinc-700 bg-zinc-800 text-zinc-300 hover:bg-zinc-700',
-          ]"
-          @click="showPinDemo = !showPinDemo"
-        >
-          {{ showPinDemo ? '핀 연동 데모 ON' : '빈 슬롯 상태 보기' }}
-        </button>
-
-        <!-- 클릭 시 showJsonEditor(true/false) 토글 -->
-        <button
-          type="button"
-          :class="[
-            'cursor-pointer rounded border px-2.5 py-1 font-semibold transition',
-            showJsonEditor
-              ? 'border-emerald-500 bg-emerald-600 text-white'
-              : 'border-zinc-700 bg-zinc-800 text-zinc-300 hover:bg-zinc-700',
-          ]"
-          @click="showJsonEditor = !showJsonEditor"
-        >
-          {{ showJsonEditor ? 'JSON 편집기 닫기' : 'JSON 데이터 보기 / 편집' }}
-        </button>
-      </Flex>
-    </Flex>
-
+  <div class="space-y-4 w-full">
     <!--
       JSON 실시간 확인 / 편집 패널
       [Vue 문법] v-if="showJsonEditor": showJsonEditor가 true일 때만 DOM에 렌더링
@@ -267,93 +206,130 @@ function resetSampleJson() {
         class="w-full rounded-md border bg-zinc-950 p-3 font-mono text-xs text-zinc-100 focus:ring-2 focus:ring-blue-500 focus:outline-none"
       />
     </div>
-
-    <!-- 스토리보드 슬라이드 렌더 영역 -->
-    <div class="overflow-x-auto rounded-lg bg-zinc-600/90 p-5">
-      <Flex align="cs">
+    <Grid cols="30rem_1fr" gap="3">
+      <Flex dir="col" gap="1">
         <!--
-          [커스텀 컴포넌트] StoryboardSlide
-          - v-model:active-description="activeDescription"
-            : [Vue 문법] 자식 컴포넌트(StoryboardSlide)와 부모(이 페이지)가 activeDescription 값을 양방향 공유
-          - :data="currentSlide"
-            : [Vue 문법] computed로 계산된 현재 슬라이드 데이터를 자식 컴포넌트의 data prop으로 전달
+          [Vue 문법]
+          - v-for="(slide, idx) in slides" : slides 배열을 순회하며 버튼 반복 생성
+          - :key="..."                     : Vue가 각 항목을 효율적으로 추적하기 위한 고유 키
+          - :class="[...]"                 : 조건(selectedIndex === idx)에 따라 CSS 클래스 동적 적용
+          - @click="selectedIndex = idx"   : 클릭 시 선택된 슬라이드 인덱스 변경
         -->
-        <StoryboardSlide
-          v-model:active-description="activeDescription"
-          :data="currentSlide"
+        <button
+          v-for="(slide, idx) in slides"
+          :key="slide.id || idx"
+          type="button"
+          :class="[
+            'flex justify-between items-center cursor-pointer rounded border px-2.5 py-1 text-[1.1rem] font-normal transition text-left',
+            selectedIndex === idx
+              ? 'border-blue-500 bg-blue-600 text-white'
+              : 'border-zinc-700 bg-zinc-800 text-zinc-300 hover:bg-zinc-700 hover:text-white',
+          ]"
+          @click="selectedIndex = idx"
         >
-          <!--
-            [Vue 문법: Scoped Slot (범위 슬롯)]
-            - #default="{ isPinActive, toggleDescription }"
-              : StoryboardSlide 컴포넌트의 기본 슬롯(내용 영역)에 UI를 끼워 넣으면서,
-                자식 컴포넌트가 내부에서 만들어 노출해 준 사용자 정의 함수
-                (isPinActive: 핀 활성 여부 확인, toggleDescription: 핀 선택 토글)를 받아서 사용합니다.
-            - v-if 조건이 false이면 슬롯이 비어 있게 되어, StoryboardSlide에 정의된 기본 빈 화면이 보입니다.
-            - 추후 이 슬롯 자리에 실제 와이어프레임 요소 컴포넌트들을 배치할 예정입니다.
-          -->
-          <template v-if="showPinDemo && demoPins.length > 0" #default="{ isPinActive, toggleDescription }">
-            <Flex
-              dir="col"
-              gap="4"
-              class="flex-1 justify-between rounded border-[1.5px] border-dashed border-gray-300 bg-gray-50/70 p-5"
-            >
-              <div>
-                <div class="text-xs font-bold text-gray-800">
-                  내용 영역 (추후 와이어프레임 컴포넌트 배치 예정)
-                </div>
-                <p class="mt-1 text-[1.1rem] text-gray-500">
-                  아래 번호 핀(<code>&lt;StoryboardPin description="..." /&gt;</code>) 또는 우측 설명표의 번호 행을 클릭하면 양쪽이 서로 연결되어 활성화됩니다.
-                </p>
-
-                <!--
-                  demoPins(computed 배열)를 순회하며 데모 핀 카드 생성
-                  - @keydown.enter.prevent / @keydown.space.prevent
-                    : [Vue 이벤트 수식어] Enter/Space 키 입력 시 기본 동작(스크롤 등)을 막고 토글 실행
-                -->
-                <Grid cols="2" gap="2.5" class="mt-4">
-                  <Flex
-                    v-for="pin in demoPins"
-                    :key="pin.id"
-                    align="sc"
-                    gap="2"
-                    role="button"
-                    tabindex="0"
-                    :class="[
-                      'cursor-pointer rounded border px-3 py-2.5 text-left transition-all duration-150',
-                      isPinActive(pin.id)
-                        ? 'border-amber-500 bg-amber-50 shadow-sm ring-2 ring-amber-300/70'
-                        : 'border-gray-300 bg-white hover:border-blue-400 hover:bg-blue-50/40',
-                    ]"
-                    @click="toggleDescription(pin.id)"
-                    @keydown.enter.prevent="toggleDescription(pin.id)"
-                    @keydown.space.prevent="toggleDescription(pin.id)"
-                  >
-                    <!-- [커스텀 컴포넌트] 번호 핀 뱃지 표시 -->
-                    <StoryboardPin :description="pin.id" :inline="false" />
-                    <div class="min-w-0">
-                      <div class="truncate text-[1.1rem] font-bold text-gray-800">
-                        {{ pin.label }}
-                      </div>
-                      <div class="font-mono text-[0.95rem] text-gray-400">
-                        description="{{ pin.id }}"
-                      </div>
-                    </div>
-                  </Flex>
-                </Grid>
-              </div>
-
-              <div class="rounded border border-blue-200 bg-blue-50/70 px-3 py-2 text-[1.05rem] text-blue-900">
-                <strong>Tip:</strong>
-                우측 상단 <code>빈 슬롯 상태 보기</code> 버튼을 누르면 기본 슬롯 플레이스홀더를 확인할 수 있으며,
-                앞으로 만들 와이어프레임 요소 컴포넌트는
-                <code>useStoryboardDescription(() =&gt; props.description)</code>
-                또는 <code>&lt;StoryboardPin :description="props.description" /&gt;</code>를 통해 그대로 연결됩니다.
-              </div>
-            </Flex>
-          </template>
-        </StoryboardSlide>
+          <span><b>[{{ slide.content.screenId }}]</b> · {{ slide.header.pageTitle }}</span>
+          <span
+            v-if="hasStoryboardScreen(slide.content.screenId)"
+            class="inline-block size-1.5 rounded-full bg-emerald-400 align-middle"
+            title="와이어프레임 화면 연결됨"
+          />
+        </button>
       </Flex>
-    </div>
+      <!-- 스토리보드 슬라이드 렌더 영역 -->
+      <!--
+        [커스텀 컴포넌트] StoryboardSlide
+        - v-model:active-description="activeDescription"
+          : [Vue 문법] 자식 컴포넌트(StoryboardSlide)와 부모(이 페이지)가 activeDescription 값을 양방향 공유
+        - :data="currentSlide"
+          : [Vue 문법] computed로 계산된 현재 슬라이드 데이터를 자식 컴포넌트의 data prop으로 전달
+      -->
+      <StoryboardSlide
+        v-model:active-description="activeDescription"
+        :data="currentSlide"
+      >
+        <!--
+          [Vue 문법: Scoped Slot (범위 슬롯) + 동적 컴포넌트 <component :is>]
+          1) screens/<screenId>.vue 파일이 있으면:
+            <component :is="currentScreenComponent" :slide="currentSlide" /> 로 실제 와이어프레임 렌더링
+          2) 아직 화면 파일이 없고 demoPins가 있으면:
+            임시 핀 연동 데모 UI 렌더링
+          3) showPinDemo가 false이거나 둘 다 없으면:
+            슬롯이 비어 StoryboardSlide 기본 플레이스홀더 표시
+        -->
+        <template
+          v-if="showPinDemo && (currentScreenComponent || demoPins.length > 0)"
+          #default="{ isPinActive, toggleDescription }"
+        >
+          <!-- [Vue 내장 동적 컴포넌트] screenId에 자동 매핑된 실제 와이어프레임 화면 -->
+          <component
+            :is="currentScreenComponent"
+            v-if="currentScreenComponent"
+            :slide="currentSlide"
+          />
+
+          <!-- 아직 screens/<screenId>.vue 파일이 없는 화면용 데모 폴백 -->
+          <Flex
+            v-else
+            dir="col"
+            gap="4"
+            class="flex-1 justify-between rounded border-[1.5px] border-dashed border-gray-300 bg-gray-50/70 p-5"
+          >
+            <div>
+              <div class="text-xs font-bold text-gray-800">
+                내용 영역 (미구현 화면 · 핀 연동 데모)
+              </div>
+              <p class="mt-1 text-[1.1rem] text-gray-500">
+                <code>app/components/storyboard/screens/{{ currentSlide.content.screenId }}.vue</code>
+                파일을 생성하면 이 자리에 실제 와이어프레임 화면이 자동으로 연결됩니다.
+              </p>
+
+              <!--
+                demoPins(computed 배열)를 순회하며 데모 핀 카드 생성
+                - @keydown.enter.prevent / @keydown.space.prevent
+                  : [Vue 이벤트 수식어] Enter/Space 키 입력 시 기본 동작(스크롤 등)을 막고 토글 실행
+              -->
+              <Grid cols="2" gap="2.5" class="mt-4">
+                <Flex
+                  v-for="pin in demoPins"
+                  :key="pin.id"
+                  align="sc"
+                  gap="2"
+                  role="button"
+                  tabindex="0"
+                  :class="[
+                    'cursor-pointer rounded border px-3 py-2.5 text-left transition-all duration-150',
+                    isPinActive(pin.id)
+                      ? 'border-amber-500 bg-amber-50 shadow-sm ring-2 ring-amber-300/70'
+                      : 'border-gray-300 bg-white hover:border-blue-400 hover:bg-blue-50/40',
+                  ]"
+                  @click="toggleDescription(pin.id)"
+                  @keydown.enter.prevent="toggleDescription(pin.id)"
+                  @keydown.space.prevent="toggleDescription(pin.id)"
+                >
+                  <!-- [커스텀 컴포넌트] 번호 핀 뱃지 표시 -->
+                  <StoryboardPin :description="pin.id" :inline="false" />
+                  <div class="min-w-0">
+                    <div class="truncate text-[1.1rem] font-bold text-gray-800">
+                      {{ pin.label }}
+                    </div>
+                    <div class="font-mono text-[0.95rem] text-gray-400">
+                      description="{{ pin.id }}"
+                    </div>
+                  </div>
+                </Flex>
+              </Grid>
+            </div>
+
+            <div class="rounded border border-blue-200 bg-blue-50/70 px-3 py-2 text-[1.05rem] text-blue-900">
+              <strong>Tip:</strong>
+              <code>screens/ADMIN_00_01.vue</code>를 참고해 새 화면 파일을 만들고
+              <code>&lt;StoryboardPin description="번호" /&gt;</code> 또는
+              <code>useStoryboardContext()</code>를 사용하면 우측 설명표와 자동으로 양방향 연동됩니다.
+            </div>
+          </Flex>
+        </template>
+      </StoryboardSlide>
+    </Grid>
   </div>
 </template>
 

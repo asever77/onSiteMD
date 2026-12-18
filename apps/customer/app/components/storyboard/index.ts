@@ -16,6 +16,13 @@ export {
 } from './context'
 
 export {
+  STORYBOARD_SCREEN_REGISTRY,
+  getStoryboardScreen,
+  hasStoryboardScreen,
+  registeredScreenIds,
+} from './screens/registry'
+
+export {
   formatStoryboardPage,
   isMetaSpecItem,
   parseInlineTokens,
