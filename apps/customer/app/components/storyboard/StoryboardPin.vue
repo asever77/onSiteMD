@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { Flex } from '~/components/common/Layout'
 import { useStoryboardDescription, type DescriptionId } from './context'
 
 const props = withDefaults(
@@ -22,12 +23,15 @@ function handleClick(event: MouseEvent) {
 </script>
 
 <template>
-  <button
+  <Flex
+    tag="button"
+    inline
+    align="cc"
     type="button"
     :aria-pressed="isActive"
     :title="`설명 #${description} ${isActive ? '선택 해제' : '보기'}`"
     :class="[
-      'inline-flex h-[1.8rem] min-w-[1.8rem] shrink-0 cursor-pointer items-center justify-center rounded-full px-1 align-middle text-[0.95rem] font-extrabold leading-none transition-all duration-150 select-none',
+      'h-[1.8rem] min-w-[1.8rem] shrink-0 cursor-pointer rounded-full px-1 align-middle text-[0.95rem] font-extrabold leading-none transition-all duration-150 select-none',
       inline && 'mx-0.5',
       isActive
         ? 'scale-110 bg-amber-500 text-white shadow-md ring-[3px] ring-amber-300/80'
@@ -36,6 +40,6 @@ function handleClick(event: MouseEvent) {
     @click="handleClick"
   >
     {{ description }}
-  </button>
+  </Flex>
 </template>
 

@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
+import { Flex } from '~/components/common/Layout'
 import { useStoryboardContext } from './context'
 import type { StoryboardContentMeta } from './types'
 
@@ -35,17 +36,22 @@ function isPinActive(id: string | number) {
 </script>
 
 <template>
-  <main
+  <Flex
+    tag="main"
+    dir="col"
     :class="[
-      'flex min-w-0 flex-1 flex-col bg-white',
+      'min-w-0 flex-1 bg-white',
       props.wide ? 'px-5 py-3.5' : 'px-4 pt-3 pb-3.5',
     ]"
   >
     <!-- 상단 화면 ID / 상태 메타 바 -->
-    <div
-      class="mb-2.5 flex flex-wrap items-center justify-between gap-2 border-b border-dashed border-gray-200 pb-1.5"
+    <Flex
+      wrap
+      align="bwc"
+      gap="2"
+      class="mb-2.5 border-b border-dashed border-gray-200 pb-1.5"
     >
-      <div class="flex flex-wrap items-center gap-2.5">
+      <Flex wrap align="sc" gap="2.5">
         <span
           class="rounded-[0.3rem] border border-gray-300 bg-gray-100 px-[0.7rem] py-0.5 font-mono text-xs font-extrabold text-gray-800"
         >
@@ -57,12 +63,14 @@ function isPinActive(id: string | number) {
         >
           {{ meta.screenState }}
         </span>
-      </div>
+      </Flex>
 
       <!-- 활성화된 설명 번호 인디케이터 -->
-      <div
+      <Flex
         v-if="activeDescription"
-        class="flex items-center gap-1.5 rounded-full border border-amber-300 bg-amber-50 px-2.5 py-0.5 text-[1.05rem] font-bold text-amber-800"
+        align="sc"
+        gap="1.5"
+        class="rounded-full border border-amber-300 bg-amber-50 px-2.5 py-0.5 text-[1.05rem] font-bold text-amber-800"
       >
         <span>선택됨: #{{ activeDescription }}</span>
         <button
@@ -73,11 +81,11 @@ function isPinActive(id: string | number) {
         >
           ✕
         </button>
-      </div>
-    </div>
+      </Flex>
+    </Flex>
 
     <!-- 실제 와이어프레임 요소가 들어갈 캔버스 스테이지 (Slot) -->
-    <div class="flex flex-1 flex-col gap-2.5">
+    <Flex dir="col" gap="2.5" class="flex-1">
       <slot
         :active-description="activeDescription"
         :select-description="selectDescription"
@@ -86,8 +94,10 @@ function isPinActive(id: string | number) {
         :is-pin-active="isPinActive"
       >
         <!-- 슬롯이 비어있을 때 표시되는 기본 플레이스홀더 -->
-        <div
-          class="flex flex-1 flex-col items-center justify-center rounded border-[1.5px] border-dashed border-gray-300 bg-gray-50/70 p-8 text-center"
+        <Flex
+          dir="col"
+          align="cc"
+          class="flex-1 rounded border-[1.5px] border-dashed border-gray-300 bg-gray-50/70 p-8 text-center"
         >
           <p class="text-xs font-bold text-gray-500">
             콘텐츠 영역 (Slot)
@@ -97,9 +107,9 @@ function isPinActive(id: string | number) {
             <code class="rounded bg-gray-200/70 px-1 py-0.5 font-mono text-[1rem] text-gray-600">description</code>
             prop으로 우측 설명과 연결할 수 있습니다.
           </p>
-        </div>
+        </Flex>
       </slot>
-    </div>
-  </main>
+    </Flex>
+  </Flex>
 </template>
 

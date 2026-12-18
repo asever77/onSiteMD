@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { Flex } from '~/components/common/Layout'
 import type { StoryboardFlowData } from './types'
 
 defineProps<{
@@ -11,14 +12,16 @@ function splitLines(text: string): string[] {
 </script>
 
 <template>
-  <aside
-    class="flex w-[17.4rem] min-w-[17rem] shrink-0 flex-col border-r border-gray-200 bg-[#FFFDF0] px-[0.9rem] py-3"
+  <Flex
+    tag="aside"
+    dir="col"
+    class="w-[17.4rem] min-w-[17rem] shrink-0 border-r border-gray-200 bg-[#FFFDF0] px-[0.9rem] py-3"
   >
     <div class="mb-3 text-[1.1rem] font-bold text-blue-600">
       {{ data.title || 'User Flow' }}
     </div>
 
-    <div class="flex w-full flex-col items-center gap-0">
+    <Flex dir="col" align="sc" gap="0" class="w-full">
       <template v-for="(node, idx) in data.nodes" :key="idx">
         <!-- Pill 노드 (시작/종료) -->
         <div
@@ -31,15 +34,16 @@ function splitLines(text: string): string[] {
         </div>
 
         <!-- Step 노드 (일반 또는 현재 화면 강조) -->
-        <div
+        <Flex
           v-else-if="node.type === 'step'"
-          :class="
-            node.active
-              ? 'flex w-full flex-col items-center rounded-[0.4rem] border-[1.5px] border-dashed border-red-500 bg-red-500/[0.09] p-1.5'
-              : 'w-full'
-          "
+          dir="col"
+          align="sc"
+          :class="[
+            'w-full',
+            node.active && 'rounded-[0.4rem] border-[1.5px] border-dashed border-red-500 bg-red-500/[0.09] p-1.5',
+          ]"
         >
-          <div class="flex w-full items-center justify-center gap-1">
+          <Flex align="cc" gap="1" class="w-full">
             <div
               :class="[
                 'min-w-[11.2rem] max-w-[14.8rem] rounded-[0.2rem] bg-white px-2 py-1.5 text-center text-[1rem] leading-[1.3]',
@@ -53,7 +57,7 @@ function splitLines(text: string): string[] {
               </template>
             </div>
 
-            <div v-if="node.branch" class="flex items-center gap-0.5">
+            <Flex v-if="node.branch" align="sc" gap="0.5">
               <span class="text-[0.9rem] font-bold text-red-600">→</span>
               <span
                 class="rounded-[0.2rem] border border-gray-400 bg-white px-[0.5rem] py-0.5 text-[0.85rem] leading-[1.2] text-gray-700"
@@ -62,33 +66,37 @@ function splitLines(text: string): string[] {
                   <br v-if="lIdx > 0">{{ line }}
                 </template>
               </span>
-            </div>
-          </div>
-        </div>
+            </Flex>
+          </Flex>
+        </Flex>
 
         <!-- Decision 노드 (마름모 + 분기) -->
-        <div
+        <Flex
           v-else-if="node.type === 'decision'"
+          dir="col"
+          align="sc"
+          gap="1"
           :class="[
-            'flex w-full flex-col items-center gap-1',
-            node.active
-              ? 'rounded-[0.4rem] border-[1.5px] border-dashed border-red-500 bg-red-500/[0.09] p-1.5'
-              : '',
+            'w-full',
+            node.active && 'rounded-[0.4rem] border-[1.5px] border-dashed border-red-500 bg-red-500/[0.09] p-1.5',
           ]"
         >
-          <div
-            class="sb-uf-diamond flex min-h-9 min-w-[9.2rem] items-center justify-center border border-gray-600 bg-gray-200 px-2.5 py-1 text-center text-[0.95rem] font-bold leading-[1.25] text-gray-800"
+          <Flex
+            align="cc"
+            class="sb-uf-diamond min-h-9 min-w-[9.2rem] border border-gray-600 bg-gray-200 px-2.5 py-1 text-center text-[0.95rem] font-bold leading-[1.25] text-gray-800"
           >
             <span>
               <template v-for="(line, lIdx) in splitLines(node.label)" :key="lIdx">
                 <br v-if="lIdx > 0">{{ line }}
               </template>
             </span>
-          </div>
+          </Flex>
 
-          <div
+          <Flex
             v-if="node.noBadge || node.noText"
-            class="flex items-center gap-1 text-[0.9rem]"
+            align="sc"
+            gap="1"
+            class="text-[0.9rem]"
           >
             <span
               v-if="node.noBadge"
@@ -104,13 +112,15 @@ function splitLines(text: string): string[] {
                 <br v-if="lIdx > 0">{{ line }}
               </template>
             </span>
-          </div>
-        </div>
+          </Flex>
+        </Flex>
 
         <!-- 다음 노드로 연결되는 세로 화살표 -->
-        <div
+        <Flex
           v-if="idx < data.nodes.length - 1"
-          class="relative my-px flex flex-col items-center"
+          dir="col"
+          align="sc"
+          class="relative my-px"
         >
           <span
             v-if="node.nextLabel"
@@ -122,10 +132,10 @@ function splitLines(text: string): string[] {
           <div
             class="h-0 w-0 border-x-[0.35rem] border-t-[0.5rem] border-x-transparent border-t-gray-600"
           />
-        </div>
+        </Flex>
       </template>
-    </div>
-  </aside>
+    </Flex>
+  </Flex>
 </template>
 
 <style scoped>

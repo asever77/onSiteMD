@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, nextTick, ref, watch } from 'vue'
+import { Flex } from '~/components/common/Layout'
 import { useStoryboardContext } from './context'
 import StoryboardRichText from './StoryboardRichText.vue'
 import {
@@ -49,8 +50,10 @@ watch(
 </script>
 
 <template>
-  <aside
-    class="flex w-[45.2rem] min-w-[43rem] shrink-0 flex-col border-l-[1.5px] border-gray-300 bg-white"
+  <Flex
+    tag="aside"
+    dir="col"
+    class="w-[45.2rem] min-w-[43rem] shrink-0 border-l-[1.5px] border-gray-300 bg-white"
   >
     <!-- 우측 상단 Update Code / 페이지 번호 -->
     <table class="w-full border-collapse text-[1.1rem]">
@@ -121,17 +124,20 @@ watch(
                     : 'text-blue-700',
               ]"
             >
-              <span
+              <Flex
                 v-if="!isMetaSpecItem(item)"
+                tag="span"
+                inline
+                align="cc"
                 :class="[
-                  'inline-flex min-w-[2rem] items-center justify-center rounded-full px-1 py-0.5 text-[1rem] leading-none transition-all',
+                  'min-w-[2rem] rounded-full px-1 py-0.5 text-[1rem] leading-none transition-all',
                   isRowActive(item)
                     ? 'bg-amber-500 text-white shadow-sm ring-2 ring-amber-300/80'
                     : 'text-blue-700',
                 ]"
               >
                 {{ item.no }}
-              </span>
+              </Flex>
               <span v-else>{{ item.no }}</span>
             </td>
 
@@ -177,9 +183,10 @@ watch(
     </div>
 
     <!-- 하단 Dev / API / 피드백 영역 -->
-    <div
+    <Flex
       v-if="data.feedback && (data.feedback.text || data.feedback.items?.length)"
-      class="mt-auto flex gap-2 border-t-[1.5px] border-blue-200 bg-blue-50 px-2.5 py-2 text-[1rem] leading-[1.42]"
+      gap="2"
+      class="mt-auto border-t-[1.5px] border-blue-200 bg-blue-50 px-2.5 py-2 text-[1rem] leading-[1.42]"
     >
       <div class="min-w-[5.4rem] shrink-0 whitespace-nowrap font-extrabold text-blue-700">
         {{ data.feedback.label || 'Dev / API' }}
@@ -200,7 +207,7 @@ watch(
           <StoryboardRichText :text="fbItem.text" variant="feedback" />
         </div>
       </div>
-    </div>
-  </aside>
+    </Flex>
+  </Flex>
 </template>
 

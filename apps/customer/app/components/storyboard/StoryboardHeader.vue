@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { Flex } from '~/components/common/Layout'
 import type { StoryboardHeaderData } from './types'
 
 defineProps<{
@@ -7,10 +8,12 @@ defineProps<{
 </script>
 
 <template>
-  <header
-    class="flex h-10 min-h-10 items-center justify-between border-b-[1.5px] border-gray-300 bg-white px-4"
+  <Flex
+    tag="header"
+    align="bwc"
+    class="h-10 min-h-10 border-b-[1.5px] border-gray-300 bg-white px-4"
   >
-    <div class="flex min-w-0 items-center gap-2 text-xs">
+    <Flex align="sc" gap="2" class="min-w-0 text-xs">
       <span class="shrink-0 text-[1.3rem] font-extrabold text-gray-900">
         {{ data.logo || 'Storyboard' }}
       </span>
@@ -22,9 +25,9 @@ defineProps<{
       <span class="shrink-0 font-bold text-blue-700">
         {{ data.pageTitle }}
       </span>
-    </div>
+    </Flex>
 
-    <div class="flex shrink-0 items-center gap-2">
+    <Flex align="sc" gap="2" class="shrink-0">
       <slot name="right">
         <span
           v-if="data.badge"
@@ -33,7 +36,7 @@ defineProps<{
           {{ data.badge }}
         </span>
       </slot>
-    </div>
-  </header>
+    </Flex>
+  </Flex>
 </template>
 

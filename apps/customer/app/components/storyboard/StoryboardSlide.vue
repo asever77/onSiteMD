@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed } from 'vue'
+import { Flex } from '~/components/common/Layout'
 import { provideStoryboardContext, type DescriptionId } from './context'
 import StoryboardContent from './StoryboardContent.vue'
 import StoryboardDescription from './StoryboardDescription.vue'
@@ -31,11 +32,13 @@ defineExpose({
 </script>
 
 <template>
-  <section
+  <Flex
+    tag="section"
+    dir="col"
     :id="data.id"
     :data-screen="data.content.screenId"
     :data-title="data.header.pageTitle"
-    class="sb-slide flex min-h-[76rem] w-full min-w-[116rem] max-w-[142rem] flex-col overflow-hidden border border-zinc-700 bg-white text-xs leading-[1.45] text-gray-900 shadow-[0_12px_32px_rgba(0,0,0,0.22)]"
+    class="sb-slide min-h-[76rem] w-full min-w-[116rem] max-w-[142rem] overflow-hidden border border-zinc-700 bg-white text-xs leading-[1.45] text-gray-900 shadow-[0_12px_32px_rgba(0,0,0,0.22)]"
   >
     <!-- 1. 제목 영역 -->
     <slot name="header" :header="data.header">
@@ -47,7 +50,7 @@ defineExpose({
     </slot>
 
     <!-- 하단 3분할 본문 (플로우 + 내용 + 설명) -->
-    <div class="flex min-h-[72rem] flex-1">
+    <Flex class="min-h-[72rem] flex-1">
       <!-- 2. 좌측 플로우 영역 (선택) -->
       <slot v-if="hasFlow && data.flow" name="flow" :flow="data.flow">
         <StoryboardFlow :data="data.flow" />
@@ -64,8 +67,8 @@ defineExpose({
       <slot name="description" :description="data.description">
         <StoryboardDescription :data="data.description" />
       </slot>
-    </div>
-  </section>
+    </Flex>
+  </Flex>
 </template>
 
 <style scoped>
