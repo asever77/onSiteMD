@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ON-SITE MD 프론트엔드(고객 앱 · 스태프 웹) 화면설계서 v3.3 — Storyboard (p01~p27)</title>
+  <title>ON-SITE MD 프론트엔드(고객 앱 · 스태프 웹) 화면설계서 v3.3 — Storyboard (p01~p28)</title>
   <style>
 * { box-sizing: border-box; margin: 0; padding: 0; }
 :root {
@@ -291,6 +291,14 @@ body.mode-single .sb-slide.current { display: flex; }
 .tr-step.done { background: #E5E7EB; color: #111827; border-color: #6B7280; }
 .tr-step.now { background: #374151; color: #FFFFFF; border-color: #111827; }
 
+
+/* 1.1 Service Core Process Flowchart */
+.fc-title { font-size: 15px; font-weight: 800; color: #1E3A8A; letter-spacing: -0.3px; margin-bottom: 4px; }
+.fc-wrap { width: 100%; display: flex; flex-direction: column; flex: 1; justify-content: center; }
+.fc-svg { width: 100%; height: auto; display: block; }
+.fc-link { cursor: pointer; transition: filter 0.15s ease; }
+.fc-link:hover { filter: brightness(0.95) drop-shadow(0 2px 4px rgba(15, 23, 42, 0.15)); }
+
 @media print {
   @page { size: 15.5in 9.2in landscape; margin: 0.15in; }
   body { background: #FFFFFF !important; }
@@ -309,7 +317,7 @@ body.mode-single .sb-slide.current { display: flex; }
   <nav class="viewer-bar">
     <div class="vb-left">
       <span class="vb-title">ON-SITE MD Frontend Storyboard</span>
-      <span class="vb-pill">v3.3 · 27p</span>
+      <span class="vb-pill">v3.3 · 28p</span>
       <button class="vb-btn active" data-cat="all">전체</button>
       <button class="vb-btn" data-cat="app">고객 앱 (APP)</button>
       <button class="vb-btn" data-cat="staff">스태프 웹 (STAFF)</button>
@@ -317,34 +325,35 @@ body.mode-single .sb-slide.current { display: flex; }
     <div class="vb-center">
       <button class="vb-btn" id="btnPrev" title="이전 페이지 (←)">◀ 이전</button>
       <select class="vb-select" id="pageSelect"><option value="1">p 01 · FE_TOC — 표지 · 전체 화면 목차</option>
-<option value="2">p 02 · FE_COMMON — 프론트 공통 규칙 · 통화 · WS/SSE</option>
-<option value="3">p 03 · APP_01_01 — APP-01 스플래시 &amp; 로그인</option>
-<option value="4">p 04 · APP_02_01 — APP-02 행사 홈 &amp; 탐색</option>
-<option value="5">p 05 · APP_03_01 — APP-03 행사 상세 &amp; MD 상품 목록</option>
-<option value="6">p 06 · APP_04_01 — APP-04 상품 상세 &amp; 옵션 선택</option>
-<option value="7">p 07 · APP_05_01 — APP-05 현장 동적 QR 스캔</option>
-<option value="8">p 08 · APP_06_01 — APP-06 Purchase Pass 발급 완료</option>
-<option value="9">p 09 · APP_07_01 — APP-07 장바구니 (Pass 상태 분기)</option>
-<option value="10">p 10 · APP_08_01 — APP-08 주문서 &amp; 3PG 카드결제</option>
-<option value="11">p 11 · APP_09_01 — APP-09 주문 완료 목록</option>
-<option value="12">p 12 · APP_10_01 — APP-10 주문 상세 &amp; 픽업 QR</option>
-<option value="13">p 13 · APP_11_01 — APP-11 국/영문 전자영수증</option>
-<option value="14">p 14 · APP_12_01 — APP-12 주문 취소 신청</option>
-<option value="15">p 15 · APP_13_01 — APP-13 마이페이지</option>
-<option value="16">p 16 · APP_14_01 — APP-14 1:1 문의 목록</option>
-<option value="17">p 17 · APP_15_01 — APP-15 1:1 문의 작성</option>
-<option value="18">p 18 · APP_16_01 — APP-16 1:1 문의 상세</option>
-<option value="19">p 19 · APP_17_01 — APP-17 공지사항 &amp; FAQ</option>
-<option value="20">p 20 · APP_18_01 — APP-18 앱 내 알림함</option>
-<option value="21">p 21 · APP_19_01 — APP-19 계정·언어·약관·탈퇴</option>
-<option value="22">p 22 · STAFF_01_01 — STAFF-01 스태프 로그인 · 부스</option>
-<option value="23">p 23 · STAFF_02_01 — STAFF-02 입구 동적 QR 키오스크</option>
-<option value="24">p 24 · STAFF_03_01 — STAFF-03 실시간 주문·패킹판</option>
-<option value="25">p 25 · STAFF_04_01 — STAFF-04 픽업 QR 스캔·수령</option>
-<option value="26">p 26 · STAFF_05_01 — STAFF-05 현장 재고·품절 제어</option>
-<option value="27">p 27 · STAFF_06_01 — STAFF-06 현장 불량 1:1 교환</option></select>
+<option value="2">p 02 · FE_FLOW — 1.1 전체 서비스 핵심 프로세스 플로우차트</option>
+<option value="3">p 03 · FE_COMMON — 프론트 공통 규칙 · 통화 · WS/SSE</option>
+<option value="4">p 04 · APP_01_01 — APP-01 스플래시 &amp; 로그인</option>
+<option value="5">p 05 · APP_02_01 — APP-02 행사 홈 &amp; 탐색</option>
+<option value="6">p 06 · APP_03_01 — APP-03 행사 상세 &amp; MD 상품 목록</option>
+<option value="7">p 07 · APP_04_01 — APP-04 상품 상세 &amp; 옵션 선택</option>
+<option value="8">p 08 · APP_05_01 — APP-05 현장 동적 QR 스캔</option>
+<option value="9">p 09 · APP_06_01 — APP-06 Purchase Pass 발급 완료</option>
+<option value="10">p 10 · APP_07_01 — APP-07 장바구니 (Pass 상태 분기)</option>
+<option value="11">p 11 · APP_08_01 — APP-08 주문서 &amp; 3PG 카드결제</option>
+<option value="12">p 12 · APP_09_01 — APP-09 주문 완료 목록</option>
+<option value="13">p 13 · APP_10_01 — APP-10 주문 상세 &amp; 픽업 QR</option>
+<option value="14">p 14 · APP_11_01 — APP-11 국/영문 전자영수증</option>
+<option value="15">p 15 · APP_12_01 — APP-12 주문 취소 신청</option>
+<option value="16">p 16 · APP_13_01 — APP-13 마이페이지</option>
+<option value="17">p 17 · APP_14_01 — APP-14 1:1 문의 목록</option>
+<option value="18">p 18 · APP_15_01 — APP-15 1:1 문의 작성</option>
+<option value="19">p 19 · APP_16_01 — APP-16 1:1 문의 상세</option>
+<option value="20">p 20 · APP_17_01 — APP-17 공지사항 &amp; FAQ</option>
+<option value="21">p 21 · APP_18_01 — APP-18 앱 내 알림함</option>
+<option value="22">p 22 · APP_19_01 — APP-19 계정·언어·약관·탈퇴</option>
+<option value="23">p 23 · STAFF_01_01 — STAFF-01 스태프 로그인 · 부스</option>
+<option value="24">p 24 · STAFF_02_01 — STAFF-02 입구 동적 QR 키오스크</option>
+<option value="25">p 25 · STAFF_03_01 — STAFF-03 실시간 주문·패킹판</option>
+<option value="26">p 26 · STAFF_04_01 — STAFF-04 픽업 QR 스캔·수령</option>
+<option value="27">p 27 · STAFF_05_01 — STAFF-05 현장 재고·품절 제어</option>
+<option value="28">p 28 · STAFF_06_01 — STAFF-06 현장 불량 1:1 교환</option></select>
       <button class="vb-btn" id="btnNext" title="다음 페이지 (→)">다음 ▶</button>
-      <span class="vb-count" id="pageCounter">전체 27p</span>
+      <span class="vb-count" id="pageCounter">전체 28p</span>
     </div>
     <div class="vb-right">
       <input type="text" class="vb-search" id="searchInput" placeholder="화면/API/에러코드 검색..." />
@@ -384,16 +393,16 @@ body.mode-single .sb-slide.current { display: flex; }
         기준 문서: <b>CODE-APP/docs (01~06, v3.3 기반)</b> | 대상 앱: <code>apps/customer</code> (Nuxt SPA + Capacitor) · <code>apps/staff</code> (Nuxt 반응형 웹)
       </div>
       <div class="wf-grid-4" style="margin-top:8px;">
-        <div class="wf-kpi"><div class="wf-kpi-lbl">고객 앱 (APP)</div><div class="wf-kpi-val" style="font-size:11px;">19개 화면 (p03~p21)</div><div class="wf-kpi-sub">모바일 375×812 · iOS/Android</div></div>
-        <div class="wf-kpi"><div class="wf-kpi-lbl">스태프 웹 (STAFF)</div><div class="wf-kpi-val" style="font-size:11px;">6개 화면 (p22~p27)</div><div class="wf-kpi-sub">태블릿/키오스크 + USB 스캐너</div></div>
+        <div class="wf-kpi"><div class="wf-kpi-lbl">고객 앱 (APP)</div><div class="wf-kpi-val" style="font-size:11px;">19개 화면 (p04~p22)</div><div class="wf-kpi-sub">모바일 375×812 · iOS/Android</div></div>
+        <div class="wf-kpi"><div class="wf-kpi-lbl">스태프 웹 (STAFF)</div><div class="wf-kpi-val" style="font-size:11px;">6개 화면 (p23~p28)</div><div class="wf-kpi-sub">태블릿/키오스크 + USB 스캐너</div></div>
         <div class="wf-kpi"><div class="wf-kpi-lbl">공통 UI / 상태</div><div class="wf-kpi-val" style="font-size:11px;">Vue 3 · shadcn-vue</div><div class="wf-kpi-sub">Pinia · TanStack Query · MSW</div></div>
-        <div class="wf-kpi"><div class="wf-kpi-lbl">공통 규칙</div><div class="wf-kpi-val" style="font-size:11px;"><a href="#slide-02" onclick="goToSlide(2);return false;" style="color:#1D4ED8;">FE_COMMON (p 02)</a></div><div class="wf-kpi-sub">통화고정 · 에러코드 · WS/SSE</div></div>
+        <div class="wf-kpi"><div class="wf-kpi-lbl">플로우 · 공통 규칙</div><div class="wf-kpi-val" style="font-size:10.5px;"><a href="#slide-02" onclick="goToSlide(2);return false;" style="color:#1D4ED8;">플로우(p 02)</a> · <a href="#slide-03" onclick="goToSlide(3);return false;" style="color:#1D4ED8;">공통(p 03)</a></div><div class="wf-kpi-sub">핵심 프로세스 · 통화고정 · WS/SSE</div></div>
       </div>
     </div>
     <div class="wf-h">① 고객용 하이브리드 앱 (apps/customer — APP-01 ~ APP-19)</div>
-    <div class="toc-grid-3"><a class="toc-card" href="#slide-03" onclick="goToSlide(3); return false;"><div><div class="toc-id">APP-01</div><div class="toc-name">스플래시 & 로그인</div></div><span class="toc-pg">p 03</span></a><a class="toc-card" href="#slide-04" onclick="goToSlide(4); return false;"><div><div class="toc-id">APP-02</div><div class="toc-name">행사 홈 & 탐색</div></div><span class="toc-pg">p 04</span></a><a class="toc-card" href="#slide-05" onclick="goToSlide(5); return false;"><div><div class="toc-id">APP-03</div><div class="toc-name">행사 상세 & MD 목록</div></div><span class="toc-pg">p 05</span></a><a class="toc-card" href="#slide-06" onclick="goToSlide(6); return false;"><div><div class="toc-id">APP-04</div><div class="toc-name">상품 상세 & 옵션 선택</div></div><span class="toc-pg">p 06</span></a><a class="toc-card" href="#slide-07" onclick="goToSlide(7); return false;"><div><div class="toc-id">APP-05</div><div class="toc-name">현장 동적 QR 스캔</div></div><span class="toc-pg">p 07</span></a><a class="toc-card" href="#slide-08" onclick="goToSlide(8); return false;"><div><div class="toc-id">APP-06</div><div class="toc-name">Purchase Pass 발급</div></div><span class="toc-pg">p 08</span></a><a class="toc-card" href="#slide-09" onclick="goToSlide(9); return false;"><div><div class="toc-id">APP-07</div><div class="toc-name">장바구니 (Pass 분기)</div></div><span class="toc-pg">p 09</span></a><a class="toc-card" href="#slide-10" onclick="goToSlide(10); return false;"><div><div class="toc-id">APP-08</div><div class="toc-name">주문서 & 3PG 카드결제</div></div><span class="toc-pg">p 10</span></a><a class="toc-card" href="#slide-11" onclick="goToSlide(11); return false;"><div><div class="toc-id">APP-09</div><div class="toc-name">주문 완료 목록</div></div><span class="toc-pg">p 11</span></a><a class="toc-card" href="#slide-12" onclick="goToSlide(12); return false;"><div><div class="toc-id">APP-10</div><div class="toc-name">주문 상세 & 픽업 QR</div></div><span class="toc-pg">p 12</span></a><a class="toc-card" href="#slide-13" onclick="goToSlide(13); return false;"><div><div class="toc-id">APP-11</div><div class="toc-name">국/영문 전자영수증</div></div><span class="toc-pg">p 13</span></a><a class="toc-card" href="#slide-14" onclick="goToSlide(14); return false;"><div><div class="toc-id">APP-12</div><div class="toc-name">주문 취소 신청</div></div><span class="toc-pg">p 14</span></a><a class="toc-card" href="#slide-15" onclick="goToSlide(15); return false;"><div><div class="toc-id">APP-13</div><div class="toc-name">마이페이지</div></div><span class="toc-pg">p 15</span></a><a class="toc-card" href="#slide-16" onclick="goToSlide(16); return false;"><div><div class="toc-id">APP-14</div><div class="toc-name">1:1 문의 목록</div></div><span class="toc-pg">p 16</span></a><a class="toc-card" href="#slide-17" onclick="goToSlide(17); return false;"><div><div class="toc-id">APP-15</div><div class="toc-name">1:1 문의 작성</div></div><span class="toc-pg">p 17</span></a><a class="toc-card" href="#slide-18" onclick="goToSlide(18); return false;"><div><div class="toc-id">APP-16</div><div class="toc-name">1:1 문의 상세</div></div><span class="toc-pg">p 18</span></a><a class="toc-card" href="#slide-19" onclick="goToSlide(19); return false;"><div><div class="toc-id">APP-17</div><div class="toc-name">공지사항 & FAQ</div></div><span class="toc-pg">p 19</span></a><a class="toc-card" href="#slide-20" onclick="goToSlide(20); return false;"><div><div class="toc-id">APP-18</div><div class="toc-name">앱 내 알림함</div></div><span class="toc-pg">p 20</span></a><a class="toc-card" href="#slide-21" onclick="goToSlide(21); return false;"><div><div class="toc-id">APP-19</div><div class="toc-name">계정·언어·약관·탈퇴</div></div><span class="toc-pg">p 21</span></a></div>
+    <div class="toc-grid-3"><a class="toc-card" href="#slide-04" onclick="goToSlide(4); return false;"><div><div class="toc-id">APP-01</div><div class="toc-name">스플래시 & 로그인</div></div><span class="toc-pg">p 04</span></a><a class="toc-card" href="#slide-05" onclick="goToSlide(5); return false;"><div><div class="toc-id">APP-02</div><div class="toc-name">행사 홈 & 탐색</div></div><span class="toc-pg">p 05</span></a><a class="toc-card" href="#slide-06" onclick="goToSlide(6); return false;"><div><div class="toc-id">APP-03</div><div class="toc-name">행사 상세 & MD 목록</div></div><span class="toc-pg">p 06</span></a><a class="toc-card" href="#slide-07" onclick="goToSlide(7); return false;"><div><div class="toc-id">APP-04</div><div class="toc-name">상품 상세 & 옵션 선택</div></div><span class="toc-pg">p 07</span></a><a class="toc-card" href="#slide-08" onclick="goToSlide(8); return false;"><div><div class="toc-id">APP-05</div><div class="toc-name">현장 동적 QR 스캔</div></div><span class="toc-pg">p 08</span></a><a class="toc-card" href="#slide-09" onclick="goToSlide(9); return false;"><div><div class="toc-id">APP-06</div><div class="toc-name">Purchase Pass 발급</div></div><span class="toc-pg">p 09</span></a><a class="toc-card" href="#slide-10" onclick="goToSlide(10); return false;"><div><div class="toc-id">APP-07</div><div class="toc-name">장바구니 (Pass 분기)</div></div><span class="toc-pg">p 10</span></a><a class="toc-card" href="#slide-11" onclick="goToSlide(11); return false;"><div><div class="toc-id">APP-08</div><div class="toc-name">주문서 & 3PG 카드결제</div></div><span class="toc-pg">p 11</span></a><a class="toc-card" href="#slide-12" onclick="goToSlide(12); return false;"><div><div class="toc-id">APP-09</div><div class="toc-name">주문 완료 목록</div></div><span class="toc-pg">p 12</span></a><a class="toc-card" href="#slide-13" onclick="goToSlide(13); return false;"><div><div class="toc-id">APP-10</div><div class="toc-name">주문 상세 & 픽업 QR</div></div><span class="toc-pg">p 13</span></a><a class="toc-card" href="#slide-14" onclick="goToSlide(14); return false;"><div><div class="toc-id">APP-11</div><div class="toc-name">국/영문 전자영수증</div></div><span class="toc-pg">p 14</span></a><a class="toc-card" href="#slide-15" onclick="goToSlide(15); return false;"><div><div class="toc-id">APP-12</div><div class="toc-name">주문 취소 신청</div></div><span class="toc-pg">p 15</span></a><a class="toc-card" href="#slide-16" onclick="goToSlide(16); return false;"><div><div class="toc-id">APP-13</div><div class="toc-name">마이페이지</div></div><span class="toc-pg">p 16</span></a><a class="toc-card" href="#slide-17" onclick="goToSlide(17); return false;"><div><div class="toc-id">APP-14</div><div class="toc-name">1:1 문의 목록</div></div><span class="toc-pg">p 17</span></a><a class="toc-card" href="#slide-18" onclick="goToSlide(18); return false;"><div><div class="toc-id">APP-15</div><div class="toc-name">1:1 문의 작성</div></div><span class="toc-pg">p 18</span></a><a class="toc-card" href="#slide-19" onclick="goToSlide(19); return false;"><div><div class="toc-id">APP-16</div><div class="toc-name">1:1 문의 상세</div></div><span class="toc-pg">p 19</span></a><a class="toc-card" href="#slide-20" onclick="goToSlide(20); return false;"><div><div class="toc-id">APP-17</div><div class="toc-name">공지사항 & FAQ</div></div><span class="toc-pg">p 20</span></a><a class="toc-card" href="#slide-21" onclick="goToSlide(21); return false;"><div><div class="toc-id">APP-18</div><div class="toc-name">앱 내 알림함</div></div><span class="toc-pg">p 21</span></a><a class="toc-card" href="#slide-22" onclick="goToSlide(22); return false;"><div><div class="toc-id">APP-19</div><div class="toc-name">계정·언어·약관·탈퇴</div></div><span class="toc-pg">p 22</span></a></div>
     <div class="wf-h" style="margin-top:3px;">② 현장 스태프용 반응형 웹 (apps/staff — STAFF-01 ~ STAFF-06)</div>
-    <div class="toc-grid-3"><a class="toc-card" href="#slide-22" onclick="goToSlide(22); return false;"><div><div class="toc-id">STAFF-01</div><div class="toc-name">스태프 로그인·부스</div></div><span class="toc-pg">p 22</span></a><a class="toc-card" href="#slide-23" onclick="goToSlide(23); return false;"><div><div class="toc-id">STAFF-02</div><div class="toc-name">입구 동적 QR 키오스크</div></div><span class="toc-pg">p 23</span></a><a class="toc-card" href="#slide-24" onclick="goToSlide(24); return false;"><div><div class="toc-id">STAFF-03</div><div class="toc-name">실시간 주문·패킹판</div></div><span class="toc-pg">p 24</span></a><a class="toc-card" href="#slide-25" onclick="goToSlide(25); return false;"><div><div class="toc-id">STAFF-04</div><div class="toc-name">픽업 QR 스캔·수령</div></div><span class="toc-pg">p 25</span></a><a class="toc-card" href="#slide-26" onclick="goToSlide(26); return false;"><div><div class="toc-id">STAFF-05</div><div class="toc-name">현장 재고·품절 제어</div></div><span class="toc-pg">p 26</span></a><a class="toc-card" href="#slide-27" onclick="goToSlide(27); return false;"><div><div class="toc-id">STAFF-06</div><div class="toc-name">현장 불량 1:1 교환</div></div><span class="toc-pg">p 27</span></a></div>
+    <div class="toc-grid-3"><a class="toc-card" href="#slide-23" onclick="goToSlide(23); return false;"><div><div class="toc-id">STAFF-01</div><div class="toc-name">스태프 로그인·부스</div></div><span class="toc-pg">p 23</span></a><a class="toc-card" href="#slide-24" onclick="goToSlide(24); return false;"><div><div class="toc-id">STAFF-02</div><div class="toc-name">입구 동적 QR 키오스크</div></div><span class="toc-pg">p 24</span></a><a class="toc-card" href="#slide-25" onclick="goToSlide(25); return false;"><div><div class="toc-id">STAFF-03</div><div class="toc-name">실시간 주문·패킹판</div></div><span class="toc-pg">p 25</span></a><a class="toc-card" href="#slide-26" onclick="goToSlide(26); return false;"><div><div class="toc-id">STAFF-04</div><div class="toc-name">픽업 QR 스캔·수령</div></div><span class="toc-pg">p 26</span></a><a class="toc-card" href="#slide-27" onclick="goToSlide(27); return false;"><div><div class="toc-id">STAFF-05</div><div class="toc-name">현장 재고·품절 제어</div></div><span class="toc-pg">p 27</span></a><a class="toc-card" href="#slide-28" onclick="goToSlide(28); return false;"><div><div class="toc-id">STAFF-06</div><div class="toc-name">현장 불량 1:1 교환</div></div><span class="toc-pg">p 28</span></a></div>
   </div>
         </main>
         <aside class="sb-right">
@@ -423,7 +432,290 @@ body.mode-single .sb-slide.current { display: flex; }
     </section>
   
 
-    <section class="sb-slide" id="slide-02" data-page="2" data-cat="common" data-screen="FE_COMMON" data-title="프론트 공통 규칙">
+    
+    <section class="sb-slide" id="slide-02" data-page="2" data-cat="common" data-screen="FE_FLOW" data-title="1.1 전체 서비스 핵심 프로세스 플로우차트">
+      <header class="sb-header">
+        <div class="sb-header-left">
+          <span class="sb-logo">Storyboard</span>
+          <span class="sb-sep">|</span>
+          <span class="sb-doc-title">ON-SITE MD 프론트엔드(고객 앱 · 스태프 웹) 화면설계서 v3.3</span>
+          <span class="sb-sep">·</span>
+          <span class="sb-page-title">1.1 전체 서비스 핵심 프로세스 플로우차트</span>
+        </div>
+        <div class="sb-header-right">
+          <span class="sb-cat-badge sb-cat-common">COMMON</span>
+          <span class="sb-badge-conf">Confidential</span>
+        </div>
+      </header>
+      <div class="sb-main">
+        <main class="sb-center sb-center-wide">
+          <div class="canvas-meta">
+            <span class="screen-id">FE_FLOW</span>
+            <span class="screen-state">1.1 전체 서비스 핵심 프로세스 플로우차트 (End-to-End)</span>
+          </div>
+          <div class="canvas-stage">
+            <div class="fc-title">1.1 전체 서비스 핵심 프로세스 플로우차트</div>
+            <div class="fc-wrap">
+              <svg class="fc-svg" viewBox="0 0 1000 540" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="onSiteMD 전체 서비스 핵심 프로세스 플로우차트">
+                <defs>
+                  <marker id="fc-arr-gray" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                    <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#475569" />
+                  </marker>
+                  <marker id="fc-arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                    <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#059669" />
+                  </marker>
+                  <marker id="fc-arr-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                    <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#7C3AED" />
+                  </marker>
+                  <marker id="fc-arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                    <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#DC2626" />
+                  </marker>
+                  <marker id="fc-arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+                    <path d="M 0 1.2 L 9 5 L 0 8.8 z" fill="#2563EB" />
+                  </marker>
+                </defs>
+
+                <!-- 외곽 카드 -->
+                <rect x="6" y="6" width="988" height="528" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" />
+
+                <!-- 상단 우측 범례 -->
+                <g font-family="Pretendard, Malgun Gothic, Noto Sans KR, sans-serif" font-size="11" font-weight="600" fill="#334155">
+                  <rect x="652" y="20" width="324" height="30" rx="7" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1" />
+                  <rect x="664" y="28" width="14" height="14" rx="3" fill="#DBEAFE" stroke="#2563EB" stroke-width="1.5" />
+                  <text x="684" y="39">고객 앱</text>
+                  <rect x="734" y="28" width="14" height="14" rx="3" fill="#FFEDD5" stroke="#EA580C" stroke-width="1.5" />
+                  <text x="754" y="39">스태프 웹</text>
+                  <rect x="816" y="28" width="14" height="14" rx="3" fill="#F3E8FF" stroke="#9333EA" stroke-width="1.5" />
+                  <text x="836" y="39">백엔드/PG</text>
+                  <rect x="902" y="28" width="14" height="14" rx="3" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.5" />
+                  <text x="922" y="39">완료/종결</text>
+                </g>
+
+                <!-- ================= 연결선 (Arrows) ================= -->
+                <!-- Row 1: Box 1 -> Box 2 -> Diamond 3 -> Box 4 -> Box 5 -->
+                <line x1="200" y1="96" x2="230" y2="96" stroke="#475569" stroke-width="2" marker-end="url(#fc-arr-gray)" />
+                <line x1="410" y1="96" x2="438" y2="96" stroke="#475569" stroke-width="2" marker-end="url(#fc-arr-gray)" />
+                <line x1="574" y1="96" x2="616" y2="96" stroke="#475569" stroke-width="2" marker-end="url(#fc-arr-gray)" />
+                <text x="595" y="86" text-anchor="middle" font-size="10.5" font-weight="700" fill="#B45309">미보유</text>
+                <line x1="776" y1="96" x2="804" y2="96" stroke="#475569" stroke-width="2" marker-end="url(#fc-arr-gray)" />
+
+                <!-- Box 5 -> Diamond 3 (보라색 점선 리턴) -->
+                <path d="M 892 126 L 892 154 L 542 154 L 542 119" fill="none" stroke="#7C3AED" stroke-width="1.8" stroke-dasharray="6 4" marker-end="url(#fc-arr-purple)" />
+                <text x="726" y="147" text-anchor="middle" font-size="10.5" font-weight="700" fill="#7C3AED">인증 완료 → 주문서 진입</text>
+
+                <!-- Diamond 3 -> Row 2 Box 6 (유효) -->
+                <line x1="508" y1="132" x2="508" y2="184" stroke="#059669" stroke-width="2.2" marker-end="url(#fc-arr-green)" />
+                <text x="498" y="164" text-anchor="end" font-size="11" font-weight="700" fill="#047857">유효</text>
+
+                <!-- Row 2: Box 6 -> Diamond 7 -> Box 8 (실패) -->
+                <line x1="606" y1="218" x2="638" y2="218" stroke="#475569" stroke-width="2" marker-end="url(#fc-arr-gray)" />
+                <line x1="786" y1="218" x2="822" y2="218" stroke="#DC2626" stroke-width="2.2" marker-end="url(#fc-arr-red)" />
+                <text x="804" y="208" text-anchor="middle" font-size="10.5" font-weight="700" fill="#DC2626">실패</text>
+
+                <!-- Diamond 7 -> Row 3 Box 9 (카드 승인 확정) -->
+                <path d="M 714 254 L 714 282 L 270 282 L 270 304" fill="none" stroke="#059669" stroke-width="2.6" marker-end="url(#fc-arr-green)" />
+                <text x="492" y="275" text-anchor="middle" font-size="11" font-weight="700" fill="#047857">카드 승인 확정 → 주문완료 &amp; 픽업 QR 발급 (APP-09, 10)</text>
+
+                <!-- Row 3: Box 9 -> Diamond 10 -> Box 11 -> Box 12 -->
+                <line x1="358" y1="338" x2="390" y2="338" stroke="#475569" stroke-width="2" marker-end="url(#fc-arr-gray)" />
+                <line x1="542" y1="338" x2="586" y2="338" stroke="#2563EB" stroke-width="2.2" marker-end="url(#fc-arr-blue)" />
+                <text x="564" y="328" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1D4ED8">있음</text>
+                <line x1="764" y1="338" x2="794" y2="338" stroke="#475569" stroke-width="2" marker-end="url(#fc-arr-gray)" />
+
+                <!-- Diamond 10 -> Row 4 Box 13 (없음 / 취소 잠금) -->
+                <path d="M 468 372 L 468 394 L 108 394 L 108 410" fill="none" stroke="#475569" stroke-width="2.2" marker-end="url(#fc-arr-gray)" />
+                <text x="290" y="388" text-anchor="middle" font-size="10.5" font-weight="700" fill="#334155">없음 (패킹 시작 → 고객 취소 즉시 잠금)</text>
+
+                <!-- Row 4: Box 13 -> Box 14 -> Box 15 -> Box 16 -> Box 17 -->
+                <line x1="192" y1="444" x2="216" y2="444" stroke="#475569" stroke-width="2" marker-end="url(#fc-arr-gray)" />
+                <line x1="388" y1="444" x2="412" y2="444" stroke="#475569" stroke-width="2" marker-end="url(#fc-arr-gray)" />
+                <line x1="590" y1="444" x2="614" y2="444" stroke="#059669" stroke-width="2.2" marker-end="url(#fc-arr-green)" />
+                <line x1="792" y1="444" x2="816" y2="444" stroke="#DC2626" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#fc-arr-red)" />
+
+                <!-- ================= ROW 1 노드 ================= -->
+                <!-- 1. OS 언어 & 위치 통화 고정 -->
+                <g class="fc-link" onclick="goToSlide(3)">
+                  <rect x="24" y="66" width="176" height="60" rx="10" fill="#ECFDF5" stroke="#16A34A" stroke-width="2" />
+                  <text x="112" y="91" text-anchor="middle" font-size="12" font-weight="800" fill="#065F46">OS 언어 (수동변경 가능)</text>
+                  <text x="112" y="109" text-anchor="middle" font-size="10.8" font-weight="600" fill="#047857">&amp; 위치 통화 고정 🔒</text>
+                </g>
+
+                <!-- 2. 카테고리 MD 탐색/담기 -->
+                <g class="fc-link" onclick="goToSlide(10)">
+                  <rect x="234" y="66" width="176" height="60" rx="10" fill="#DBEAFE" stroke="#2563EB" stroke-width="2" />
+                  <text x="322" y="91" text-anchor="middle" font-size="12" font-weight="800" fill="#1E3A8A">카테고리 MD 탐색/담기</text>
+                  <text x="322" y="109" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1D4ED8">검색제외 · [주문하기] APP-07</text>
+                </g>
+
+                <!-- 3. 유효한 Pass 보유 여부? -->
+                <g>
+                  <polygon points="508,60 574,96 508,132 442,96" fill="#FFFBEB" stroke="#B45309" stroke-width="2" />
+                  <text x="508" y="93" text-anchor="middle" font-size="11.5" font-weight="800" fill="#92400E">유효한 Pass</text>
+                  <text x="508" y="109" text-anchor="middle" font-size="11" font-weight="700" fill="#92400E">보유 여부?</text>
+                </g>
+
+                <!-- 4. 입구 동적 QR 스캔 -->
+                <g class="fc-link" onclick="goToSlide(8)">
+                  <rect x="620" y="66" width="156" height="60" rx="10" fill="#DBEAFE" stroke="#2563EB" stroke-width="2" />
+                  <text x="698" y="91" text-anchor="middle" font-size="12" font-weight="800" fill="#1E3A8A">입구 동적 QR 스캔</text>
+                  <text x="698" y="109" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1D4ED8">APP-05 ↔ STAFF-02</text>
+                </g>
+
+                <!-- 5. TOTP 검증 & Pass -->
+                <g class="fc-link" onclick="goToSlide(9)">
+                  <rect x="808" y="66" width="168" height="60" rx="10" fill="#F3E8FF" stroke="#9333EA" stroke-width="2" />
+                  <text x="892" y="91" text-anchor="middle" font-size="12" font-weight="800" fill="#581C87">TOTP 검증 &amp; Pass</text>
+                  <text x="892" y="109" text-anchor="middle" font-size="10.5" font-weight="600" fill="#7E22CE">2시간 JWT (APP-06)</text>
+                </g>
+
+                <!-- ================= ROW 2 노드 ================= -->
+                <!-- 6. Redis 5분 Soft Lock -->
+                <g class="fc-link" onclick="goToSlide(11)">
+                  <rect x="410" y="188" width="196" height="60" rx="10" fill="#F3E8FF" stroke="#9333EA" stroke-width="2" />
+                  <text x="508" y="213" text-anchor="middle" font-size="12" font-weight="800" fill="#581C87">Redis 5분 Soft Lock</text>
+                  <text x="508" y="231" text-anchor="middle" font-size="10.5" font-weight="600" fill="#7E22CE">고정 통화별 PG 자동 분기</text>
+                </g>
+
+                <!-- 7. KRW/USD/EUR 카드 PG 승인? -->
+                <g>
+                  <polygon points="714,182 786,218 714,254 642,218" fill="#ECFDF5" stroke="#16A34A" stroke-width="2" />
+                  <text x="714" y="215" text-anchor="middle" font-size="11.2" font-weight="800" fill="#065F46">KRW/USD/EUR</text>
+                  <text x="714" y="231" text-anchor="middle" font-size="11" font-weight="700" fill="#065F46">카드 PG 승인?</text>
+                </g>
+
+                <!-- 8. 락 해제·재고 원복 -->
+                <g class="fc-link" onclick="goToSlide(11)">
+                  <rect x="826" y="188" width="150" height="60" rx="10" fill="#FEE2E2" stroke="#DC2626" stroke-width="2" />
+                  <text x="901" y="213" text-anchor="middle" font-size="12" font-weight="800" fill="#991B1B">락 해제·재고 원복</text>
+                  <text x="901" y="231" text-anchor="middle" font-size="10.5" font-weight="600" fill="#B91C1C">장바구니 복귀</text>
+                </g>
+
+                <!-- ================= ROW 3 노드 ================= -->
+                <!-- 9. 스태프 실시간 주문 접수 -->
+                <g class="fc-link" onclick="goToSlide(25)">
+                  <rect x="182" y="308" width="176" height="60" rx="10" fill="#FFEDD5" stroke="#EA580C" stroke-width="2" />
+                  <text x="270" y="333" text-anchor="middle" font-size="12" font-weight="800" fill="#9A3412">스태프 실시간 주문 접수</text>
+                  <text x="270" y="351" text-anchor="middle" font-size="10.5" font-weight="600" fill="#C2410C">STAFF-03 (KRW/USD/EUR)</text>
+                </g>
+
+                <!-- 10. 패킹 시작 전 취소 요청? -->
+                <g>
+                  <polygon points="468,304 542,338 468,372 394,338" fill="#FFFBEB" stroke="#B45309" stroke-width="2" />
+                  <text x="468" y="335" text-anchor="middle" font-size="11.5" font-weight="800" fill="#92400E">패킹 시작 전</text>
+                  <text x="468" y="351" text-anchor="middle" font-size="11" font-weight="700" fill="#92400E">취소 요청?</text>
+                </g>
+
+                <!-- 11. 전체/부분 취소 신청 -->
+                <g class="fc-link" onclick="goToSlide(15)">
+                  <rect x="590" y="308" width="174" height="60" rx="10" fill="#DBEAFE" stroke="#2563EB" stroke-width="2" />
+                  <text x="677" y="333" text-anchor="middle" font-size="12" font-weight="800" fill="#1E3A8A">전체/부분 취소 신청</text>
+                  <text x="677" y="351" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1D4ED8">APP-12 (결제완료만)</text>
+                </g>
+
+                <!-- 12. 원승인 PG 자동환불 -->
+                <g class="fc-link" onclick="goToSlide(15)">
+                  <rect x="798" y="308" width="178" height="60" rx="10" fill="#F3E8FF" stroke="#9333EA" stroke-width="2" />
+                  <text x="887" y="333" text-anchor="middle" font-size="12" font-weight="800" fill="#581C87">원승인 PG 자동환불</text>
+                  <text x="887" y="351" text-anchor="middle" font-size="10.5" font-weight="600" fill="#7E22CE">&amp; 재고 즉시 원복</text>
+                </g>
+
+                <!-- ================= ROW 4 노드 ================= -->
+                <!-- 13. 패킹완료 -> 픽업호출 -->
+                <g class="fc-link" onclick="goToSlide(25)">
+                  <rect x="24" y="414" width="168" height="60" rx="10" fill="#FFEDD5" stroke="#EA580C" stroke-width="2" />
+                  <text x="108" y="439" text-anchor="middle" font-size="11.5" font-weight="800" fill="#9A3412">패킹완료 → 픽업호출</text>
+                  <text x="108" y="457" text-anchor="middle" font-size="10" font-weight="600" fill="#C2410C">국/영 FCM 푸시 (STAFF-03)</text>
+                </g>
+
+                <!-- 14. 픽업 QR 제시 -->
+                <g class="fc-link" onclick="goToSlide(13)">
+                  <rect x="220" y="414" width="168" height="60" rx="10" fill="#DBEAFE" stroke="#2563EB" stroke-width="2" />
+                  <text x="304" y="439" text-anchor="middle" font-size="12" font-weight="800" fill="#1E3A8A">픽업 QR 제시</text>
+                  <text x="304" y="457" text-anchor="middle" font-size="10.5" font-weight="600" fill="#1D4ED8">오프라인 캐싱 (APP-10)</text>
+                </g>
+
+                <!-- 15. 스태프 QR 스캔·대조 -->
+                <g class="fc-link" onclick="goToSlide(26)">
+                  <rect x="416" y="414" width="174" height="60" rx="10" fill="#FFEDD5" stroke="#EA580C" stroke-width="2" />
+                  <text x="503" y="439" text-anchor="middle" font-size="11.5" font-weight="800" fill="#9A3412">스태프 QR 스캔·대조</text>
+                  <text x="503" y="457" text-anchor="middle" font-size="10.5" font-weight="600" fill="#C2410C">중복 차단 (STAFF-04)</text>
+                </g>
+
+                <!-- 16. 수령 완료 (PICKED_UP) -->
+                <g class="fc-link" onclick="goToSlide(14)">
+                  <rect x="618" y="414" width="174" height="60" rx="10" fill="#DCFCE7" stroke="#16A34A" stroke-width="2" />
+                  <text x="705" y="439" text-anchor="middle" font-size="11.5" font-weight="800" fill="#065F46">수령 완료 (PICKED_UP)</text>
+                  <text x="705" y="457" text-anchor="middle" font-size="10.5" font-weight="600" fill="#047857">국/영 영수증 (APP-11)</text>
+                </g>
+
+                <!-- 17. 예외 · 미수령 마감 -->
+                <g class="fc-link" onclick="goToSlide(28)">
+                  <rect x="820" y="414" width="156" height="60" rx="10" fill="#FEE2E2" stroke="#DC2626" stroke-width="2" />
+                  <text x="898" y="439" text-anchor="middle" font-size="11.5" font-weight="800" fill="#991B1B">예외 · 미수령 마감</text>
+                  <text x="898" y="457" text-anchor="middle" font-size="10.5" font-weight="600" fill="#B91C1C">교환/부분·일괄환불</text>
+                </g>
+
+                <!-- 하단 캡션 -->
+                <text x="500" y="512" text-anchor="middle" font-size="12.5" font-weight="800" fill="#475569">[그림 1] onSiteMD 전체 서비스 핵심 프로세스 플로우 (언어 수동전환 · 통화 고정 · TOTP QR · 3PG)</text>
+              </svg>
+            </div>
+            <div class="wf-tiny" style="text-align:right; color:#6B7280;">※ 각 프로세스 박스를 클릭하면 해당 상세 화면 슬라이드로 바로 이동합니다.</div>
+          </div>
+        </main>
+        <aside class="sb-right">
+          <table class="spec-header-tbl">
+            <tr>
+              <th class="sh-blue" style="width:98px;">Update Code</th>
+              <td class="sh-val">3.3_261218</td>
+              <td class="sh-page">p 02</td>
+            </tr>
+          </table>
+          <table class="spec-tbl">
+            <thead>
+              <tr>
+                <th style="width:40px;">No.</th>
+                <th style="width:92px;">단계</th>
+                <th>핵심 프로세스 설명</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="spec-no spec-no-meta">범례</td>
+                <td class="spec-el">주체별 구분</td>
+                <td class="spec-desc"><ul><li><b>파란색</b>: 고객 앱(<code>APP-01~19</code>)</li><li><b>주황색</b>: 현장 스태프 웹(<code>STAFF-01~06</code>)</li><li><b>보라색</b>: 백엔드·Redis·3PG 처리</li><li><b>초록/빨강</b>: 정상 완료·종결 / 실패·예외·마감</li></ul></td>
+              </tr>
+              <tr>
+                <td class="spec-no">1</td>
+                <td class="spec-el">진입 · 탐색 · Pass 인증</td>
+                <td class="spec-desc">OS 언어 자동 적용(<code>KO/EN</code> 수동전환 가능) + 위치 기반 통화 고정(<code>KRW/USD/EUR 🔒</code>). 검색창 없이 카테고리 탐색 후 <code>APP-07</code> <code>[주문하기]</code> 클릭 시 <code>Purchase Pass</code> 유효성을 검사하고, 미보유/만료면 입구 30초 TOTP QR(<code>APP-05 ↔ STAFF-02</code>) 스캔으로 2시간 JWT 발급(<code>APP-06</code>).</td>
+              </tr>
+              <tr>
+                <td class="spec-no">2</td>
+                <td class="spec-el">5분 Soft Lock · 3PG 결제</td>
+                <td class="spec-desc">유효 Pass 보유 시 Redis <b>5분 재고 선점(Soft Lock)</b> 후 고정 통화에 맞는 카드 PG(<code>KRW/USD/EUR</code>)로 자동 분기.<br/>• 실패·만료 시 락 즉시 해제 + 재고 원복 후 장바구니 복귀.<br/>• 승인 확정 시 주문 완료 및 오프라인 캐시 픽업 QR 발급(<code>APP-09, 10</code>).</td>
+              </tr>
+              <tr>
+                <td class="spec-no">3</td>
+                <td class="spec-el">실시간 접수 · 취소 잠금</td>
+                <td class="spec-desc"><code>STAFF-03</code> 실시간 패킹판에 즉시 주문 접수. <b>결제완료(PAID)</b> 상태에서만 고객이 <code>APP-12</code> 전체/부분 취소 가능(원승인 PG 자동환불 + 재고 즉시 원복). 스태프가 패킹을 시작하면 고객 취소 버튼은 <b>즉시 잠금</b>.</td>
+              </tr>
+              <tr>
+                <td class="spec-no">4</td>
+                <td class="spec-el">픽업 호출 · 수령 · 예외</td>
+                <td class="spec-desc">패킹 완료 시 국/영 FCM 푸시 호출(<code>STAFF-03</code>) → 고객 오프라인 캐시 QR 제시(<code>APP-10</code>) → 스태프 QR 스캔·품목 대조 및 중복 차단(<code>STAFF-04</code>) → <code>PICKED_UP</code> 완료 및 국/영 전자영수증(<code>APP-11</code>). 불량 시 현장 1:1 교환(<code>STAFF-06</code>), 20:00 KST 미수령 건은 일괄 환불 마감.</td>
+              </tr>
+            </tbody>
+          </table>
+          <div class="sb-feedback">
+            <div class="fb-label">Dev / API</div>
+            <div class="fb-body"><b>연동 흐름</b>: <code>GET /bootstrap/region</code> → <code>POST /auth/purchase-pass/verify-qr</code> → <code>POST /orders/lock</code> → <code>POST /orders/{id}/confirm</code> → <code>PATCH /staff/orders/{id}/status</code> → <code>POST /staff/pickup/verify</code>.</div>
+          </div>
+        </aside>
+      </div>
+    </section>
+  
+
+    <section class="sb-slide" id="slide-03" data-page="3" data-cat="common" data-screen="FE_COMMON" data-title="프론트 공통 규칙">
       <header class="sb-header">
         <div class="sb-header-left">
           <span class="sb-logo">Storyboard</span>
@@ -516,7 +808,7 @@ body.mode-single .sb-slide.current { display: flex; }
             <tr>
               <th class="sh-blue" style="width:98px;">Update Code</th>
               <td class="sh-val">3.3_261218</td>
-              <td class="sh-page">p 02</td>
+              <td class="sh-page">p 03</td>
             </tr>
           </table>
           <table class="spec-tbl">
@@ -538,7 +830,7 @@ body.mode-single .sb-slide.current { display: flex; }
     </section>
   
 
-    <section class="sb-slide" id="slide-03" data-page="3" data-cat="app" data-screen="APP_01_01" data-title="APP-01 스플래시 &amp; 로그인">
+    <section class="sb-slide" id="slide-04" data-page="4" data-cat="app" data-screen="APP_01_01" data-title="APP-01 스플래시 &amp; 로그인">
       <header class="sb-header">
         <div class="sb-header-left">
           <span class="sb-logo">Storyboard</span>
@@ -636,7 +928,7 @@ body.mode-single .sb-slide.current { display: flex; }
             <tr>
               <th class="sh-blue" style="width:98px;">Update Code</th>
               <td class="sh-val">3.3_261218</td>
-              <td class="sh-page">p 03</td>
+              <td class="sh-page">p 04</td>
             </tr>
           </table>
           <table class="spec-tbl">
@@ -658,7 +950,7 @@ body.mode-single .sb-slide.current { display: flex; }
     </section>
   
 
-    <section class="sb-slide" id="slide-04" data-page="4" data-cat="app" data-screen="APP_02_01" data-title="APP-02 행사 홈 &amp; 탐색">
+    <section class="sb-slide" id="slide-05" data-page="5" data-cat="app" data-screen="APP_02_01" data-title="APP-02 행사 홈 &amp; 탐색">
       <header class="sb-header">
         <div class="sb-header-left">
           <span class="sb-logo">Storyboard</span>
@@ -750,7 +1042,7 @@ body.mode-single .sb-slide.current { display: flex; }
             <tr>
               <th class="sh-blue" style="width:98px;">Update Code</th>
               <td class="sh-val">3.3_261218</td>
-              <td class="sh-page">p 04</td>
+              <td class="sh-page">p 05</td>
             </tr>
           </table>
           <table class="spec-tbl">
@@ -772,7 +1064,7 @@ body.mode-single .sb-slide.current { display: flex; }
     </section>
   
 
-    <section class="sb-slide" id="slide-05" data-page="5" data-cat="app" data-screen="APP_03_01" data-title="APP-03 MD 상품 목록">
+    <section class="sb-slide" id="slide-06" data-page="6" data-cat="app" data-screen="APP_03_01" data-title="APP-03 MD 상품 목록">
       <header class="sb-header">
         <div class="sb-header-left">
           <span class="sb-logo">Storyboard</span>
@@ -879,7 +1171,7 @@ body.mode-single .sb-slide.current { display: flex; }
             <tr>
               <th class="sh-blue" style="width:98px;">Update Code</th>
               <td class="sh-val">3.3_261218</td>
-              <td class="sh-page">p 05</td>
+              <td class="sh-page">p 06</td>
             </tr>
           </table>
           <table class="spec-tbl">
@@ -901,7 +1193,7 @@ body.mode-single .sb-slide.current { display: flex; }
     </section>
   
 
-    <section class="sb-slide" id="slide-06" data-page="6" data-cat="app" data-screen="APP_04_01" data-title="APP-04 상품 상세">
+    <section class="sb-slide" id="slide-07" data-page="7" data-cat="app" data-screen="APP_04_01" data-title="APP-04 상품 상세">
       <header class="sb-header">
         <div class="sb-header-left">
           <span class="sb-logo">Storyboard</span>
@@ -1001,7 +1293,7 @@ body.mode-single .sb-slide.current { display: flex; }
             <tr>
               <th class="sh-blue" style="width:98px;">Update Code</th>
               <td class="sh-val">3.3_261218</td>
-              <td class="sh-page">p 06</td>
+              <td class="sh-page">p 07</td>
             </tr>
           </table>
           <table class="spec-tbl">
@@ -1023,7 +1315,7 @@ body.mode-single .sb-slide.current { display: flex; }
     </section>
   
 
-    <section class="sb-slide" id="slide-07" data-page="7" data-cat="app" data-screen="APP_05_01" data-title="APP-05 현장 동적 QR 스캔">
+    <section class="sb-slide" id="slide-08" data-page="8" data-cat="app" data-screen="APP_05_01" data-title="APP-05 현장 동적 QR 스캔">
       <header class="sb-header">
         <div class="sb-header-left">
           <span class="sb-logo">Storyboard</span>
@@ -1115,7 +1407,7 @@ body.mode-single .sb-slide.current { display: flex; }
             <tr>
               <th class="sh-blue" style="width:98px;">Update Code</th>
               <td class="sh-val">3.3_261218</td>
-              <td class="sh-page">p 07</td>
+              <td class="sh-page">p 08</td>
             </tr>
           </table>
           <table class="spec-tbl">
@@ -1137,7 +1429,7 @@ body.mode-single .sb-slide.current { display: flex; }
     </section>
   
 
-    <section class="sb-slide" id="slide-08" data-page="8" data-cat="app" data-screen="APP_06_01" data-title="APP-06 Purchase Pass">
+    <section class="sb-slide" id="slide-09" data-page="9" data-cat="app" data-screen="APP_06_01" data-title="APP-06 Purchase Pass">
       <header class="sb-header">
         <div class="sb-header-left">
           <span class="sb-logo">Storyboard</span>
@@ -1223,7 +1515,7 @@ body.mode-single .sb-slide.current { display: flex; }
             <tr>
               <th class="sh-blue" style="width:98px;">Update Code</th>
               <td class="sh-val">3.3_261218</td>
-              <td class="sh-page">p 08</td>
+              <td class="sh-page">p 09</td>
             </tr>
           </table>
           <table class="spec-tbl">
@@ -1245,7 +1537,7 @@ body.mode-single .sb-slide.current { display: flex; }
     </section>
   
 
-    <section class="sb-slide" id="slide-09" data-page="9" data-cat="app" data-screen="APP_07_01" data-title="APP-07 장바구니">
+    <section class="sb-slide" id="slide-10" data-page="10" data-cat="app" data-screen="APP_07_01" data-title="APP-07 장바구니">
       <header class="sb-header">
         <div class="sb-header-left">
           <span class="sb-logo">Storyboard</span>
@@ -1354,7 +1646,7 @@ body.mode-single .sb-slide.current { display: flex; }
             <tr>
               <th class="sh-blue" style="width:98px;">Update Code</th>
               <td class="sh-val">3.3_261218</td>
-              <td class="sh-page">p 09</td>
+              <td class="sh-page">p 10</td>
             </tr>
           </table>
           <table class="spec-tbl">
@@ -1376,7 +1668,7 @@ body.mode-single .sb-slide.current { display: flex; }
     </section>
   
 
-    <section class="sb-slide" id="slide-10" data-page="10" data-cat="app" data-screen="APP_08_01" data-title="APP-08 주문서 · 카드결제">
+    <section class="sb-slide" id="slide-11" data-page="11" data-cat="app" data-screen="APP_08_01" data-title="APP-08 주문서 · 카드결제">
       <header class="sb-header">
         <div class="sb-header-left">
           <span class="sb-logo">Storyboard</span>
@@ -1487,7 +1779,7 @@ body.mode-single .sb-slide.current { display: flex; }
             <tr>
               <th class="sh-blue" style="width:98px;">Update Code</th>
               <td class="sh-val">3.3_261218</td>
-              <td class="sh-page">p 10</td>
+              <td class="sh-page">p 11</td>
             </tr>
           </table>
           <table class="spec-tbl">
@@ -1509,7 +1801,7 @@ body.mode-single .sb-slide.current { display: flex; }
     </section>
   
 
-    <section class="sb-slide" id="slide-11" data-page="11" data-cat="app" data-screen="APP_09_01" data-title="APP-09 주문 완료 목록">
+    <section class="sb-slide" id="slide-12" data-page="12" data-cat="app" data-screen="APP_09_01" data-title="APP-09 주문 완료 목록">
       <header class="sb-header">
         <div class="sb-header-left">
           <span class="sb-logo">Storyboard</span>
@@ -1611,7 +1903,7 @@ body.mode-single .sb-slide.current { display: flex; }
             <tr>
               <th class="sh-blue" style="width:98px;">Update Code</th>
               <td class="sh-val">3.3_261218</td>
-              <td class="sh-page">p 11</td>
+              <td class="sh-page">p 12</td>
             </tr>
           </table>
           <table class="spec-tbl">
@@ -1633,7 +1925,7 @@ body.mode-single .sb-slide.current { display: flex; }
     </section>
   
 
-    <section class="sb-slide" id="slide-12" data-page="12" data-cat="app" data-screen="APP_10_01" data-title="APP-10 주문 상세 · 픽업 QR">
+    <section class="sb-slide" id="slide-13" data-page="13" data-cat="app" data-screen="APP_10_01" data-title="APP-10 주문 상세 · 픽업 QR">
       <header class="sb-header">
         <div class="sb-header-left">
           <span class="sb-logo">Storyboard</span>
@@ -1730,7 +2022,7 @@ body.mode-single .sb-slide.current { display: flex; }
             <tr>
               <th class="sh-blue" style="width:98px;">Update Code</th>
               <td class="sh-val">3.3_261218</td>
-              <td class="sh-page">p 12</td>
+              <td class="sh-page">p 13</td>
             </tr>
           </table>
           <table class="spec-tbl">
@@ -1752,7 +2044,7 @@ body.mode-single .sb-slide.current { display: flex; }
     </section>
   
 
-    <section class="sb-slide" id="slide-13" data-page="13" data-cat="app" data-screen="APP_11_01" data-title="APP-11 전자영수증 조회">
+    <section class="sb-slide" id="slide-14" data-page="14" data-cat="app" data-screen="APP_11_01" data-title="APP-11 전자영수증 조회">
       <header class="sb-header">
         <div class="sb-header-left">
           <span class="sb-logo">Storyboard</span>
@@ -1844,7 +2136,7 @@ body.mode-single .sb-slide.current { display: flex; }
             <tr>
               <th class="sh-blue" style="width:98px;">Update Code</th>
               <td class="sh-val">3.3_261218</td>
-              <td class="sh-page">p 13</td>
+              <td class="sh-page">p 14</td>
             </tr>
           </table>
           <table class="spec-tbl">
@@ -1866,7 +2158,7 @@ body.mode-single .sb-slide.current { display: flex; }
     </section>
   
 
-    <section class="sb-slide" id="slide-14" data-page="14" data-cat="app" data-screen="APP_12_01" data-title="APP-12 주문 취소 신청">
+    <section class="sb-slide" id="slide-15" data-page="15" data-cat="app" data-screen="APP_12_01" data-title="APP-12 주문 취소 신청">
       <header class="sb-header">
         <div class="sb-header-left">
           <span class="sb-logo">Storyboard</span>
@@ -1977,7 +2269,7 @@ body.mode-single .sb-slide.current { display: flex; }
             <tr>
               <th class="sh-blue" style="width:98px;">Update Code</th>
               <td class="sh-val">3.3_261218</td>
-              <td class="sh-page">p 14</td>
+              <td class="sh-page">p 15</td>
             </tr>
           </table>
           <table class="spec-tbl">
@@ -1999,7 +2291,7 @@ body.mode-single .sb-slide.current { display: flex; }
     </section>
   
 
-    <section class="sb-slide" id="slide-15" data-page="15" data-cat="app" data-screen="APP_13_01" data-title="APP-13 마이페이지">
+    <section class="sb-slide" id="slide-16" data-page="16" data-cat="app" data-screen="APP_13_01" data-title="APP-13 마이페이지">
       <header class="sb-header">
         <div class="sb-header-left">
           <span class="sb-logo">Storyboard</span>
@@ -2094,7 +2386,7 @@ body.mode-single .sb-slide.current { display: flex; }
             <tr>
               <th class="sh-blue" style="width:98px;">Update Code</th>
               <td class="sh-val">3.3_261218</td>
-              <td class="sh-page">p 15</td>
+              <td class="sh-page">p 16</td>
             </tr>
           </table>
           <table class="spec-tbl">
@@ -2116,7 +2408,7 @@ body.mode-single .sb-slide.current { display: flex; }
     </section>
   
 
-    <section class="sb-slide" id="slide-16" data-page="16" data-cat="app" data-screen="APP_14_01" data-title="APP-14 1:1 문의 목록">
+    <section class="sb-slide" id="slide-17" data-page="17" data-cat="app" data-screen="APP_14_01" data-title="APP-14 1:1 문의 목록">
       <header class="sb-header">
         <div class="sb-header-left">
           <span class="sb-logo">Storyboard</span>
@@ -2196,7 +2488,7 @@ body.mode-single .sb-slide.current { display: flex; }
             <tr>
               <th class="sh-blue" style="width:98px;">Update Code</th>
               <td class="sh-val">3.3_261218</td>
-              <td class="sh-page">p 16</td>
+              <td class="sh-page">p 17</td>
             </tr>
           </table>
           <table class="spec-tbl">
@@ -2218,7 +2510,7 @@ body.mode-single .sb-slide.current { display: flex; }
     </section>
   
 
-    <section class="sb-slide" id="slide-17" data-page="17" data-cat="app" data-screen="APP_15_01" data-title="APP-15 1:1 문의 작성">
+    <section class="sb-slide" id="slide-18" data-page="18" data-cat="app" data-screen="APP_15_01" data-title="APP-15 1:1 문의 작성">
       <header class="sb-header">
         <div class="sb-header-left">
           <span class="sb-logo">Storyboard</span>
@@ -2306,7 +2598,7 @@ body.mode-single .sb-slide.current { display: flex; }
             <tr>
               <th class="sh-blue" style="width:98px;">Update Code</th>
               <td class="sh-val">3.3_261218</td>
-              <td class="sh-page">p 17</td>
+              <td class="sh-page">p 18</td>
             </tr>
           </table>
           <table class="spec-tbl">
@@ -2328,7 +2620,7 @@ body.mode-single .sb-slide.current { display: flex; }
     </section>
   
 
-    <section class="sb-slide" id="slide-18" data-page="18" data-cat="app" data-screen="APP_16_01" data-title="APP-16 1:1 문의 상세">
+    <section class="sb-slide" id="slide-19" data-page="19" data-cat="app" data-screen="APP_16_01" data-title="APP-16 1:1 문의 상세">
       <header class="sb-header">
         <div class="sb-header-left">
           <span class="sb-logo">Storyboard</span>
@@ -2435,7 +2727,7 @@ body.mode-single .sb-slide.current { display: flex; }
             <tr>
               <th class="sh-blue" style="width:98px;">Update Code</th>
               <td class="sh-val">3.3_261218</td>
-              <td class="sh-page">p 18</td>
+              <td class="sh-page">p 19</td>
             </tr>
           </table>
           <table class="spec-tbl">
@@ -2457,7 +2749,7 @@ body.mode-single .sb-slide.current { display: flex; }
     </section>
   
 
-    <section class="sb-slide" id="slide-19" data-page="19" data-cat="app" data-screen="APP_17_01" data-title="APP-17 공지사항 · FAQ">
+    <section class="sb-slide" id="slide-20" data-page="20" data-cat="app" data-screen="APP_17_01" data-title="APP-17 공지사항 · FAQ">
       <header class="sb-header">
         <div class="sb-header-left">
           <span class="sb-logo">Storyboard</span>
@@ -2534,7 +2826,7 @@ body.mode-single .sb-slide.current { display: flex; }
             <tr>
               <th class="sh-blue" style="width:98px;">Update Code</th>
               <td class="sh-val">3.3_261218</td>
-              <td class="sh-page">p 19</td>
+              <td class="sh-page">p 20</td>
             </tr>
           </table>
           <table class="spec-tbl">
@@ -2556,7 +2848,7 @@ body.mode-single .sb-slide.current { display: flex; }
     </section>
   
 
-    <section class="sb-slide" id="slide-20" data-page="20" data-cat="app" data-screen="APP_18_01" data-title="APP-18 앱 내 알림함">
+    <section class="sb-slide" id="slide-21" data-page="21" data-cat="app" data-screen="APP_18_01" data-title="APP-18 앱 내 알림함">
       <header class="sb-header">
         <div class="sb-header-left">
           <span class="sb-logo">Storyboard</span>
@@ -2650,7 +2942,7 @@ body.mode-single .sb-slide.current { display: flex; }
             <tr>
               <th class="sh-blue" style="width:98px;">Update Code</th>
               <td class="sh-val">3.3_261218</td>
-              <td class="sh-page">p 20</td>
+              <td class="sh-page">p 21</td>
             </tr>
           </table>
           <table class="spec-tbl">
@@ -2672,7 +2964,7 @@ body.mode-single .sb-slide.current { display: flex; }
     </section>
   
 
-    <section class="sb-slide" id="slide-21" data-page="21" data-cat="app" data-screen="APP_19_01" data-title="APP-19 계정·약관·탈퇴">
+    <section class="sb-slide" id="slide-22" data-page="22" data-cat="app" data-screen="APP_19_01" data-title="APP-19 계정·약관·탈퇴">
       <header class="sb-header">
         <div class="sb-header-left">
           <span class="sb-logo">Storyboard</span>
@@ -2778,7 +3070,7 @@ body.mode-single .sb-slide.current { display: flex; }
             <tr>
               <th class="sh-blue" style="width:98px;">Update Code</th>
               <td class="sh-val">3.3_261218</td>
-              <td class="sh-page">p 21</td>
+              <td class="sh-page">p 22</td>
             </tr>
           </table>
           <table class="spec-tbl">
@@ -2800,7 +3092,7 @@ body.mode-single .sb-slide.current { display: flex; }
     </section>
   
 
-    <section class="sb-slide" id="slide-22" data-page="22" data-cat="staff" data-screen="STAFF_01_01" data-title="STAFF-01 스태프 로그인">
+    <section class="sb-slide" id="slide-23" data-page="23" data-cat="staff" data-screen="STAFF_01_01" data-title="STAFF-01 스태프 로그인">
       <header class="sb-header">
         <div class="sb-header-left">
           <span class="sb-logo">Storyboard</span>
@@ -2888,7 +3180,7 @@ body.mode-single .sb-slide.current { display: flex; }
             <tr>
               <th class="sh-blue" style="width:98px;">Update Code</th>
               <td class="sh-val">3.3_261218</td>
-              <td class="sh-page">p 22</td>
+              <td class="sh-page">p 23</td>
             </tr>
           </table>
           <table class="spec-tbl">
@@ -2910,7 +3202,7 @@ body.mode-single .sb-slide.current { display: flex; }
     </section>
   
 
-    <section class="sb-slide" id="slide-23" data-page="23" data-cat="staff" data-screen="STAFF_02_01" data-title="STAFF-02 입구 QR 키오스크">
+    <section class="sb-slide" id="slide-24" data-page="24" data-cat="staff" data-screen="STAFF_02_01" data-title="STAFF-02 입구 QR 키오스크">
       <header class="sb-header">
         <div class="sb-header-left">
           <span class="sb-logo">Storyboard</span>
@@ -3017,7 +3309,7 @@ body.mode-single .sb-slide.current { display: flex; }
             <tr>
               <th class="sh-blue" style="width:98px;">Update Code</th>
               <td class="sh-val">3.3_261218</td>
-              <td class="sh-page">p 23</td>
+              <td class="sh-page">p 24</td>
             </tr>
           </table>
           <table class="spec-tbl">
@@ -3039,7 +3331,7 @@ body.mode-single .sb-slide.current { display: flex; }
     </section>
   
 
-    <section class="sb-slide" id="slide-24" data-page="24" data-cat="staff" data-screen="STAFF_03_01" data-title="STAFF-03 실시간 주문 현황판">
+    <section class="sb-slide" id="slide-25" data-page="25" data-cat="staff" data-screen="STAFF_03_01" data-title="STAFF-03 실시간 주문 현황판">
       <header class="sb-header">
         <div class="sb-header-left">
           <span class="sb-logo">Storyboard</span>
@@ -3152,7 +3444,7 @@ body.mode-single .sb-slide.current { display: flex; }
             <tr>
               <th class="sh-blue" style="width:98px;">Update Code</th>
               <td class="sh-val">3.3_261218</td>
-              <td class="sh-page">p 24</td>
+              <td class="sh-page">p 25</td>
             </tr>
           </table>
           <table class="spec-tbl">
@@ -3174,7 +3466,7 @@ body.mode-single .sb-slide.current { display: flex; }
     </section>
   
 
-    <section class="sb-slide" id="slide-25" data-page="25" data-cat="staff" data-screen="STAFF_04_01" data-title="STAFF-04 픽업 QR 스캔">
+    <section class="sb-slide" id="slide-26" data-page="26" data-cat="staff" data-screen="STAFF_04_01" data-title="STAFF-04 픽업 QR 스캔">
       <header class="sb-header">
         <div class="sb-header-left">
           <span class="sb-logo">Storyboard</span>
@@ -3289,7 +3581,7 @@ body.mode-single .sb-slide.current { display: flex; }
             <tr>
               <th class="sh-blue" style="width:98px;">Update Code</th>
               <td class="sh-val">3.3_261218</td>
-              <td class="sh-page">p 25</td>
+              <td class="sh-page">p 26</td>
             </tr>
           </table>
           <table class="spec-tbl">
@@ -3311,7 +3603,7 @@ body.mode-single .sb-slide.current { display: flex; }
     </section>
   
 
-    <section class="sb-slide" id="slide-26" data-page="26" data-cat="staff" data-screen="STAFF_05_01" data-title="STAFF-05 현장 재고 제어">
+    <section class="sb-slide" id="slide-27" data-page="27" data-cat="staff" data-screen="STAFF_05_01" data-title="STAFF-05 현장 재고 제어">
       <header class="sb-header">
         <div class="sb-header-left">
           <span class="sb-logo">Storyboard</span>
@@ -3424,7 +3716,7 @@ body.mode-single .sb-slide.current { display: flex; }
             <tr>
               <th class="sh-blue" style="width:98px;">Update Code</th>
               <td class="sh-val">3.3_261218</td>
-              <td class="sh-page">p 26</td>
+              <td class="sh-page">p 27</td>
             </tr>
           </table>
           <table class="spec-tbl">
@@ -3446,7 +3738,7 @@ body.mode-single .sb-slide.current { display: flex; }
     </section>
   
 
-    <section class="sb-slide" id="slide-27" data-page="27" data-cat="staff" data-screen="STAFF_06_01" data-title="STAFF-06 현장 불량 1:1 교환">
+    <section class="sb-slide" id="slide-28" data-page="28" data-cat="staff" data-screen="STAFF_06_01" data-title="STAFF-06 현장 불량 1:1 교환">
       <header class="sb-header">
         <div class="sb-header-left">
           <span class="sb-logo">Storyboard</span>
@@ -3551,7 +3843,7 @@ body.mode-single .sb-slide.current { display: flex; }
             <tr>
               <th class="sh-blue" style="width:98px;">Update Code</th>
               <td class="sh-val">3.3_261218</td>
-              <td class="sh-page">p 27</td>
+              <td class="sh-page">p 28</td>
             </tr>
           </table>
           <table class="spec-tbl">

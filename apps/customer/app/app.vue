@@ -69,6 +69,13 @@ const mswBadgeText = computed(() => {
           >
             WEB-05 현장 CS
           </NuxtLink>
+          <NuxtLink
+            to="/storyboard"
+            class="rounded-md border px-3 py-1.5 font-medium transition hover:bg-muted"
+            active-class="bg-primary text-primary-foreground border-primary hover:bg-primary/90"
+          >
+            스토리보드 샘플
+          </NuxtLink>
           <a
             v-if="isDev"
             href="/_storybook/"
