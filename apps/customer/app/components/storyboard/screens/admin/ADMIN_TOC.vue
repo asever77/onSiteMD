@@ -1,0 +1,92 @@
+<script setup lang="ts">
+import { Flex, Grid } from '~/components/common/Layout'
+import StoryboardPin from '../../StoryboardPin.vue'
+import type { StoryboardSlideData } from '../../types'
+import { useScreenPin } from '../useScreenPin'
+
+defineProps<{ slide: StoryboardSlideData }>()
+const { toggle, boxClass } = useScreenPin()
+</script>
+
+<template>
+  <Flex dir="col" gap="3" class="flex-1">
+    <div class="rounded-lg border border-gray-900 bg-gray-900 p-4 text-white">
+      <div class="text-[1rem] font-semibold tracking-wider text-emerald-300 uppercase">
+        ON-SITE MD · Back-Office &amp; Staff Unified Storyboard v1.0
+      </div>
+      <div class="mt-1 text-[1.9rem] font-extrabold tracking-tight">
+        관리자·스태프 통합페이지 (apps/admin) 화면설계서
+      </div>
+      <div class="mt-1.5 flex flex-wrap gap-1.5 text-[0.95rem]">
+        <span class="rounded bg-white/15 px-2 py-0.5">전 화면 반응형 웹</span>
+        <span class="rounded bg-white/15 px-2 py-0.5">권한별 메뉴/랜딩 분기</span>
+        <span class="rounded bg-white/15 px-2 py-0.5">3분할 재고 (판매·보류·불량)</span>
+        <span class="rounded bg-white/15 px-2 py-0.5">[환불]/[교환] 2탭 분리</span>
+        <span class="rounded bg-white/15 px-2 py-0.5">GPS 예외 QR 스캔 승인</span>
+        <span class="rounded bg-white/15 px-2 py-0.5">세금 포함 정산 엑셀(.xlsx)</span>
+      </div>
+    </div>
+
+    <Grid cols="3" gap="2.5" class="flex-1">
+      <Flex
+        dir="col"
+        gap="1.5"
+        role="button"
+        tabindex="0"
+        :class="['cursor-pointer rounded-lg border p-3 transition', boxClass('1')]"
+        @click="toggle('1')"
+      >
+        <Flex align="sc" gap="1.5">
+          <StoryboardPin description="1" :inline="false" />
+          <span class="text-[1.12rem] font-extrabold text-gray-900">1. 관제 · 행사 · 상품 · 재고 (5종)</span>
+        </Flex>
+        <ul class="space-y-1 text-[0.98rem] text-gray-700">
+          <li><strong>ADMIN-00</strong> 통합 로그인 (권한별 랜딩)</li>
+          <li><strong>ADMIN-01</strong> 통합 운영 대시보드</li>
+          <li><strong>ADMIN-02</strong> 행사 · GPS(예외) · 타임존/세율</li>
+          <li><strong>ADMIN-03</strong> 카테고리(`아티스트&gt;굿즈`) · 상품</li>
+          <li><strong>ADMIN-04</strong> 3분할 재고 (`Hold↔Sale` · 불량)</li>
+        </ul>
+      </Flex>
+
+      <Flex
+        dir="col"
+        gap="1.5"
+        role="button"
+        tabindex="0"
+        :class="['cursor-pointer rounded-lg border p-3 transition', boxClass('2', 'border-blue-300 bg-blue-50/40')]"
+        @click="toggle('2')"
+      >
+        <Flex align="sc" gap="1.5">
+          <StoryboardPin description="2" :inline="false" />
+          <span class="text-[1.12rem] font-extrabold text-blue-950">2. 주문 · 정산 · 현장 작업 (2종)</span>
+        </Flex>
+        <ul class="space-y-1.5 text-[0.98rem] text-gray-800">
+          <li><strong>ADMIN-05</strong> 주문 · `[환불]`/`[교환]` 2탭 · 미수령 마감 · <strong>상품·일자별 정산 엑셀</strong></li>
+          <li><strong>ADMIN-06 [현장 핵심]</strong> ① 현장결제 ② 패킹 ③ QR 카메라 픽업 ④ 현장 교환·환불 + GPS 예외 스캔 승인</li>
+        </ul>
+      </Flex>
+
+      <Flex
+        dir="col"
+        gap="1.5"
+        role="button"
+        tabindex="0"
+        :class="['cursor-pointer rounded-lg border p-3 transition', boxClass('3')]"
+        @click="toggle('3')"
+      >
+        <Flex align="sc" gap="1.5">
+          <StoryboardPin description="3" :inline="false" />
+          <span class="text-[1.12rem] font-extrabold text-gray-900">3. 푸시 · 회원 · 권한 · 설정 (5종)</span>
+        </Flex>
+        <ul class="space-y-1 text-[0.98rem] text-gray-700">
+          <li><strong>ADMIN-07</strong> 결제순 구간 푸시 · 공지 · FAQ</li>
+          <li><strong>ADMIN-08</strong> 회원 · GPS 예외 · 구매 이력</li>
+          <li><strong>ADMIN-09</strong> 관리자·스태프 계정 · ACL</li>
+          <li><strong>ADMIN-10</strong> 1:1 고객 문의(CS) 게시판</li>
+          <li><strong>ADMIN-11</strong> 약관 · 공통 규정 · 감사로그</li>
+        </ul>
+      </Flex>
+    </Grid>
+  </Flex>
+</template>

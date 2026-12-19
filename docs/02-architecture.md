@@ -1,6 +1,8 @@
-# 02. 시스템 및 프론트엔드 아키텍처
+# 02. 시스템 및 프론트엔드 아키텍처 (v1.0)
 
-본 문서는 **Vue 3 (`Nuxt` + `Tailwind CSS` + `shadcn-vue` + `Storybook`)** 기반의 3서비스 모노레포 구조와 **기획 → 디자인 → 개발 AI 연결 파이프라인**을 정의합니다.
+> **문서 버전**: v1.0 (1차 확정본 — 2원화 모노레포 · 반응형 관리자/스태프 통합 · 결제 시 GPS/예외 QR · 3분할 재고 반영) | **최종 수정일**: 2026. 12. 19
+
+본 문서는 **Vue 3 (`Nuxt` + `Tailwind CSS` + `shadcn-vue` + `Storybook`)** 기반의 **2서비스 모노레포 구조(`apps/customer` + `apps/admin`)**와 **기획 → 디자인 → 개발 AI 연결 파이프라인**을 정의합니다.
 
 ---
 
@@ -17,18 +19,17 @@ flowchart LR
         P -- "AI 컨텍스트 직접 참조" --> U
     end
 
-    subgraph Monorepo["pnpm + Turborepo 모노레포"]
-        UI["packages/ui<br/>공용 컴포넌트 + Storybook"]
-        SH["packages/shared<br/>TS 타입 · i18n · 통화유틸 · MSW"]
-        C["apps/customer<br/>고객용 하이브리드 앱<br/>(Nuxt SPA + Capacitor)"]
-        S["apps/staff<br/>현장 스태프용 웹<br/>(Nuxt 반응형)"]
-        A["apps/admin<br/>관리자 백오피스 웹<br/>(Nuxt PC 대시보드)"]
-        UI --> C & S & A
-        SH --> C & S & A
+    subgraph Monorepo["pnpm + Turborepo 모노레포 (2원화)"]
+        UI["packages/ui<br/>공용 컴포넌트 + Storybook<br/>(2탭 환불/교환 · QR 뷰어 · 블러 오버레이)"]
+        SH["packages/shared<br/>TS 타입 · i18n · 타임존/통화/세율 유틸 · MSW"]
+        C["apps/customer<br/>사용자 페이지<br/>(Nuxt SPA · 모바일 웹 / Capacitor)"]
+        A["apps/admin<br/>관리자·스태프 통합 반응형 웹<br/>(PC · 태블릿 · 스마트폰 카메라 QR)"]
+        UI --> C & A
+        SH --> C & A
     end
 
     subgraph Backend["백엔드 & 외부 연동 (Backend Team)"]
-        API["REST API + WebSocket/SSE<br/>Redis Soft Lock · RDB"]
+        API["REST API + WebSocket/SSE<br/>원자적 3분할 재고 · GPS 검증 · RBAC"]
         PG1["KRW 국내 PG"]
         PG2["USD 글로벌 PG (3DS2)"]
         PG3["EUR 글로벌 PG (3DS2)"]
@@ -37,35 +38,34 @@ flowchart LR
     end
 
     U --> UI
-    C & S & A --> API
+    C & A --> API
 ```
 
 ---
 
-## 2. 모노레포 디렉터리 구조 (Phase 2 구축 목표)
+## 2. 모노레포 디렉터리 구조
 
 ```text
 onSiteMD/
 ├── docs/                        # 팀 공유 기획·설계·API·결정 문서 (Single Source of Truth)
 ├── packages/
 │   ├── ui/                      # Tailwind CSS + shadcn-vue(Reka UI) + Storybook
-│   │   ├── src/components/      # Button, Badge, Modal, OrderTracker, CurrencyLockBadge 등
+│   │   ├── src/components/      # Button, Modal, BlurredQrOverlay, RefundExchangeTabs, OrderTracker 등
 │   │   ├── src/tokens/          # 디자인 확정 시 테마만 교체할 CSS 변수 토큰
-│   │   └── .storybook/          # 앱/웹 공용 UI 카탈로그 (Pages 배포 가능)
-│   ├── shared/                  # 3개 서비스 공용 로직 & 계약
-│   │   ├── src/types/           # 백엔드와 합의한 Domain/API TypeScript 타입
+│   │   └── .storybook/          # 공용 UI 카탈로그 (Pages 배포 가능)
+│   ├── shared/                  # 사용자·관리자 공용 로직 & 계약
+│   │   ├── src/types/           # 백엔드와 합의한 Domain/API TypeScript 타입 (v2.2)
 │   │   ├── src/i18n/            # KO / EN 번역 리소스 & 언어 규칙
-│   │   ├── src/utils/           # KRW/USD/EUR 포맷터, KST 시각 유틸, QR 페이로드 파서
+│   │   ├── src/utils/           # KRW/USD/EUR + 판매세 계산기, 행사 IANA 타임존 포맷터, QR 파서
 │   │   ├── src/api/             # Typed API Client & PG Adapter 인터페이스
 │   │   └── src/mocks/           # MSW(Mock Service Worker) 핸들러 & 시나리오 데이터
 │   └── config/                  # 공통 ESLint, Prettier, TypeScript, Tailwind 설정
 └── apps/
-    ├── customer/                # ① 고객용 하이브리드 앱 (Nuxt ssr:false + Capacitor)
-    │   ├── ios/                 # Capacitor iOS 네이티브 프로젝트 (App Store)
-    │   └── android/             # Capacitor Android 네이티브 프로젝트 (Google Play)
-    ├── staff/                   # ② 현장 스태프용 웹 (Nuxt 반응형 — 태블릿/키오스크/PC)
-    └── admin/                   # ③ 본사 관리자용 웹 (Nuxt PC 백오피스 대시보드)
+    ├── customer/                # ① 사용자 페이지 (Nuxt SPA — 모바일 웹 / Capacitor 확장 가능)
+    └── admin/                   # ② 관리자·스태프 통합 페이지 (Nuxt 전 화면 반응형 웹 — PC/태블릿/모바일)
 ```
+
+*(※ 구 v3.3의 `apps/staff` 디렉터리는 폐지되고 `apps/admin`의 `ADMIN-06` 현장 작업 모듈로 통합되었습니다.)*
 
 ---
 
@@ -73,45 +73,42 @@ onSiteMD/
 
 | 영역 | 선택 기술 | 선정 이유 |
 | :--- | :--- | :--- |
-| **코어 프레임워크** | **Vue 3 + Nuxt** | 백엔드 팀 요청 스택 통일, 파일 기반 라우팅, SSR/SPA 모드 선택 가능, 서버 미들웨어 활용 |
-| **스타일 & UI** | **Tailwind CSS + `shadcn-vue`** | 디자인이 후순위인 현재 단계에서 표준 접근성(Reka UI) 컴포넌트를 소유하고, 추후 CSS 토큰만으로 디자인 일괄 적용 |
-| **UI 검증·공유** | **Storybook (Vue 3 Vite)** | 3개 앱의 공용 컴포넌트(고정 통화 배지, 4단계 트래커, 고대비 QR 등)를 백엔드 없이 독립 검증 및 팀 공유 |
-| **하이브리드 앱** | **Capacitor** *(협의 후 확정)* | `apps/customer`의 Vue/Nuxt 코드를 그대로 iOS/Android 앱스토어 배포 + 네이티브 카메라(플래시), FCM 푸시, Apple 로그인, 오프라인 스토리지 지원 |
-| **상태 및 서버 캐시** | **Pinia + TanStack Query (Vue Query)** | 클라이언트 상태(장바구니, Pass 타이머, 언어/통화)와 서버 상태(재고/주문 실시간 동기화) 명확히 분리 |
-| **다국어 (i18n)** | **`@nuxtjs/i18n`** | `KO / EN` 자동 감지 + 수동 스위처, 통화 상태와 완전 독립 운영 |
-| **폼 검증** | **`vee-validate` + `zod`** | 이메일 필수 검증, 1:1 문의/관리자 상품·FAQ CRUD 스키마 타입 안전성 확보 |
-| **프론트 선행 개발** | **MSW (Mock Service Worker)** | 백엔드 구축 전에도 5분 Soft Lock, TOTP 검증, 3통화 PG 분기, 패킹 취소 잠금을 로컬에서 실제처럼 시뮬레이션 |
+| **코어 프레임워크** | **Vue 3 + Nuxt** | 백엔드 팀 요청 스택 통일, 파일 기반 라우팅, 반응형 SPA/SSR 유연 지원 |
+| **스타일 & UI** | **Tailwind CSS + `shadcn-vue`** | 표준 접근성(Reka UI) 컴포넌트 소유, CSS 토큰으로 추후 디자인 일괄 적용 및 반응형(PC·태블릿·모바일) 최적화 |
+| **UI 검증·공유** | **Storybook (Vue 3 Vite)** | 공용 핵심 컴포넌트(`블러 더미 QR 오버레이`, `[환불]/[교환]` 2탭 1:1 행 UI, `GPS 예외 요청 QR`, `4단계 트래커`) 독립 검증 |
+| **상태 및 서버 캐시** | **Pinia + TanStack Query (Vue Query)** | 클라이언트 상태(장바구니, 언어, 권한 ACL)와 서버 상태(3분할 재고, 주문, GPS 예외 상태) 명확히 분리 |
+| **다국어 · 타임존** | **`@nuxtjs/i18n` + `Intl.DateTimeFormat`** | `KO / EN` 자동 감지·수동 전환, 행사별 IANA 타임존(`Asia/Seoul`, `America/Phoenix`, `Europe/Berlin`) 정밀 렌더링 |
+| **폼 검증** | **`vee-validate` + `zod`** | 필수 3종 회원가입, 행사/세율 설정, 3분할 재고 모달, `[환불]`/`[교환]` 폼 스키마 타입 안전성 확보 |
+| **프론트 선행 개발** | **MSW (Mock Service Worker)** | 백엔드 구축 전에도 GPS 검증/예외 QR, 현장결제 블러 QR 전환, 3분할 재고(`판매→보류`), 2탭 환불/교환 로컬 시뮬레이션 |
 
 ---
 
-## 4. 도메인 특화 핵심 기술 전략
+## 4. 도메인 특화 핵심 기술 전략 (v2.2)
 
-### 4.1 위치 기반 통화 고정 (`KRW / USD / EUR`)
-- **원칙**: GPS 정밀 좌표는 수집하지 않으며, 국가코드(`KR` / `EU` 국가 리스트 / 기타)만 판별.
-- **프론트 처리**: 앱/웹 초기 부팅 시 서버의 `/api/v1/bootstrap/region` (GeoIP 기반) 호출 → 반환된 `lockedCurrency`를 Pinia에 읽기 전용으로 고정.
-- **포맷 규칙**: `Intl.NumberFormat` 기반 유틸(`KRW`: 소수점 0자리 `₩24,000`, `USD`: `$32.00 USD`, `EUR`: `€52.00 EUR`).
+### 4.1 행사별 현지 타임존 · 고정 통화 · 가변 판매세율 (`timezone` · `salesTaxRate`)
+- **타임존**: 모든 행사는 IANA 타임존(`event.timezone`)을 보유하며, `eventDate` 당일 오픈 판정, 판매·픽업 마감 카운트다운, 주문 시각, 정산 일자 집계를 **행사 현지 타임존 기준**으로 계산합니다.
+- **통화 & 세율**: 행사 설정에 고정된 `currency`(`KRW` / `USD` / `EUR`)와 `salesTaxRate`(예: `10.0`, `9.2`), `taxInclusive`(`true`/`false`)를 기반으로 세전 금액·판매세·세후 최종 결제액을 산출합니다.
 
-### 4.2 3통화 상이한 PG사 분기 (Adapter 패턴)
-주문서(`APP-08`) UI가 3개 PG사 SDK 코드에 종속되지 않도록 **전략(Adapter) 패턴**으로 추상화합니다.
-1. 프론트가 `/api/v1/orders/prepare` 호출 (Redis 5분 Soft Lock 획득).
-2. 백엔드가 고정 통화에 맞는 `{ pgProvider: 'KRW_PG' | 'USD_PG' | 'EUR_PG', merchantId, authParams, signature }` 반환.
-3. 프론트는 `pgProvider`에 매핑된 어댑터(`KrwPgAdapter`, `UsdPgAdapter`, `EurPgAdapter`)의 `requestPayment(params)`만 호출.
+### 4.2 결제 시점 GPS 반경 검증 & 고객 요청 QR 1인 예외 승인 (`Exemption GPS`)
+- **결제 게이트 (`APP-07/08`)**: 사용자가 `[결제하기]`를 누르면 브라우저 Geolocation API(`navigator.geolocation.getCurrentPosition`)로 좌표를 획득해 서버로 전송, Haversine 반경 검증을 수행합니다. *(이미 해당 행사에 예외 등록된 회원은 위치 조회 실패 시에도 서버에서 예외 통과 처리)*
+- **고객 예외 요청 QR**: GPS 반경 외·기기 오류 시 `[현장 GPS 예외 요청]` 클릭 → 서버가 **15분 만료** `PENDING` 토큰 발급 → 화면에 `예외 요청 QR` + 짧은 코드(`G-014`) 표시 → 스태프가 `ADMIN-06` 카메라로 스캔해 1인 승인하면 `GPS_EXEMPTION_APPROVED` 실시간 이벤트(및 수동 `[새로고침]`)로 `[결제 계속하기]`가 즉시 열립니다.
 
-### 4.3 오프라인 픽업 QR 캐싱 (`APP-10`)
-- 공연장 네트워크 마비/로밍 데이터 소진 시에도 픽업 QR을 제시할 수 있어야 합니다.
-- 주문 확정 시 발급된 픽업 QR 페이로드(서명된 1회성 토큰)와 주문 요약(주문번호, 부스, 품목 리스트)을 **로컬 스토리지(Capacitor Preferences/SQLite 또는 IndexedDB)**에 암호화 캐싱.
-- 화면 진입 시 **Screen Wake Lock API** (또는 Capacitor Brightness 플러그인)로 화면 꺼짐 방지 및 최대 밝기 유도.
+### 4.3 듀얼 결제 (3PG Adapter + 현장결제 블러 QR 오버레이)
+- **온라인 카드결제 (`ONLINE`)**: 백엔드가 행사 고정 통화에 맞는 `{ pgProvider: 'KRW_DOMESTIC_PG' | 'USD_GLOBAL_PG' | 'EUR_GLOBAL_PG', pgParams }` 반환 → 프론트 PG 어댑터가 결제 호출 → 승인 확정 순간 `판매 재고` 차감 + 결제순번(`#N`) 부여 + 실제 1회성 교환 QR 발급.
+- **현장결제 (`ONSITE`)**:
+  - 주문 생성 시 `status: 'PAYMENT_PENDING'`, `pickupQrToken: null` 반환.
+  - `APP-10`은 정적 더미 QR 이미지(CSS `blur`) 위에 고대비 **`현장결제 코드(A-042)` 카드**를 전면 오버레이로 표시.
+  - `ADMIN-06 ①`에서 스태프가 `[결제완료]` 클릭 → `판매 재고` 원자적 차감 + 결제순번(`#N`) + 실제 1회성 교환 QR 발급 + `ONSITE_PAYMENT_CONFIRMED` 전송 → 고객 화면 블러/오버레이 즉시 해제 및 로컬 암호화 캐시 저장(오프라인 대비 + Screen Wake Lock).
 
-### 4.4 실시간 동기화 (WebSocket / SSE)
-다음 4가지 이벤트는 새로고침 없이 즉시 UI에 반영되어야 합니다.
-1. `ORDER_STATUS_CHANGED`: 스태프가 `준비중`으로 전환 → 고객 앱 `APP-09/10`의 **[주문 취소] 버튼 즉시 잠금**.
-2. `STOCK_UPDATED / ITEM_SOLD_OUT`: 스태프가 품절 토글 → 고객 앱 `APP-03/04/07` 즉시 **SOLD OUT** 반영.
-3. `NEW_ORDER_CREATED`: 고객 결제 완료 → 스태프 웹 `STAFF-03` 주문 현황판에 실시간 카드 추가.
-4. `URGENT_NOTICE_PUBLISHED`: 관리자 긴급 공지 게시 → 고객 앱 상단 배너 즉시 노출.
+### 4.4 반응형 관리자·스태프 카메라 QR 스캔 & USB 스캐너 (`apps/admin` `ADMIN-06`)
+- **모바일·태블릿 카메라 스캔 (HTTPS 필수)**: `navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } })` + `playsinline` + `@zxing/browser` 또는 `html5-qrcode`.
+  - 하나의 카메라 스캐너에서 **교환(픽업) QR**, **고객 GPS 예외 요청 QR**, **현장 교환/환불용 주문 QR**을 토큰 프리픽스(`PICKUP:`, `GPS_EXEMPT:`, `ORDER:`)로 자동 분기 처리 가능.
+  - 중복 수령(`alreadyPickedUp: true`) 스캔 시 적색 경고 모달 + **Web Audio API 경고음** 출력, 카메라 불가 시 `[주문번호 직접 입력]` 폴백 제공.
+- **USB/블루투스 바코드 스캐너 (HID 키보드 웨지)**: PC·태블릿 `ADMIN-06 ①` 현장결제 검색창에서 바코드/QR 스캐너 키보드 입력(Enter 종료) 즉시 인식.
 
-### 4.5 현장 스태프 하드웨어 대응 (`apps/staff`)
-- **입구 키오스크 (`STAFF-02`)**: Fullscreen API + Screen Wake Lock + PIN 해제 잠금 모드. 30초 TOTP 타이머는 서버 시간 오프셋(`serverTimeOffset`)으로 보정.
-- **픽업 QR 스캔 (`STAFF-04`)**:
-  - **USB 바코드 스캐너 (HID 키보드 웨지 모드)**: 포커스 없이도 고속 연속 입력(Enter 종료)을 감지하는 전역 리스너 구현.
-  - **웹캠 스캔**: `@zxing/browser` 또는 `html5-qrcode` fallback + 기기 방전 대비 수동 주문번호/이메일 조회 지원.
-  - **중복 수령 경고**: 이미 `PICKED_UP` 상태인 QR 스캔 시 시각적 경고 모달 + **Web Audio API 비프음** 즉시 출력.
+### 4.5 실시간 동기화 (`WebSocket / SSE`)
+1. `ONSITE_PAYMENT_CONFIRMED`: 현장결제 완료 → `APP-10` 블러·코드 오버레이 즉시 해제 & 실제 1회성 교환 QR 활성화.
+2. `GPS_EXEMPTION_APPROVED`: 스태프 예외 요청 QR 승인 → 해당 고객 1명에게만 `[결제 계속하기]` 즉시 활성화.
+3. `ORDER_STATUS_CHANGED`: 패킹 시작(취소 잠금) · 픽업 준비 완료 · 수령 완료 · 교환/환불 완료 상태 실시간 반영.
+4. `INVENTORY_UPDATED`: 결제 완료 · `Hold↔Sale` 전환 · 교환/환불 · 강제 품절 시 `판매/보류/불량` 재고 실시간 동기화 *(고객 화면은 `판매 재고` 기준 노출)*.
+5. `EVENT_VISIBILITY_UPDATED` / `URGENT_NOTICE_UPDATED`: 행사 노출 변경 및 상단 긴급 공지 배너 실시간 반영.

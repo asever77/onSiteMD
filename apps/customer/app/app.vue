@@ -74,7 +74,7 @@ const mswBadgeText = computed(() => {
             class="rounded-md border px-3 py-1.5 font-medium transition hover:bg-muted"
             active-class="bg-primary text-primary-foreground border-primary hover:bg-primary/90"
           >
-            스토리보드 샘플
+            스토리보드 (v1.0)
           </NuxtLink>
           <a
             v-if="isDev"
