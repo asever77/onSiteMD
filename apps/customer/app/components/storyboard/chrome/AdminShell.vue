@@ -11,6 +11,8 @@ const props = withDefaults(
       | 'ADMIN-04'
       | 'ADMIN-05'
       | 'ADMIN-06'
+      | 'ADMIN-06-ONSITE'
+      | 'ADMIN-06-PICKUP'
       | 'ADMIN-07'
       | 'ADMIN-08'
       | 'ADMIN-09'
@@ -40,7 +42,8 @@ const eventMenus: Array<{ id: typeof props.activeMenu; label: string; staffOnly?
   { id: 'ADMIN-01', label: '01 행사 대시보드' },
   { id: 'ADMIN-04', label: '04 3분할 재고' },
   { id: 'ADMIN-05', label: '05 주문·정산' },
-  { id: 'ADMIN-06', label: '06 현장 작업', staffOnly: true },
+  { id: 'ADMIN-06-ONSITE', label: '06-1 💳 현장결제', staffOnly: true },
+  { id: 'ADMIN-06-PICKUP', label: '06-2 📷 픽업 QR 스캔', staffOnly: true },
   { id: 'ADMIN-07', label: '07 푸시·공지' },
   { id: 'ADMIN-10', label: '10 1:1 문의' },
 ]

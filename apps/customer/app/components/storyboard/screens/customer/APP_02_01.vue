@@ -46,8 +46,8 @@ const { toggle, boxClass } = useScreenPin()
           </Flex>
           <span class="rounded bg-gray-900 px-1.5 py-0.5 text-[0.85rem] font-bold text-white">USD $ 🔒</span>
         </Flex>
-        <div class="flex w-full aspect-[16/9] items-center justify-center rounded bg-gradient-to-r from-gray-800 to-gray-700 text-[0.98rem] font-bold text-white">
-          [16:9 행사 대표 배너] 2025 ATEEZ GLENDALE
+        <div class="mx-auto flex aspect-square w-36 items-center justify-center rounded bg-gradient-to-r from-gray-800 to-gray-700 text-center text-[0.9rem] font-bold text-white">
+          [1:1 행사 대표 이미지]<br>2025 ATEEZ GLENDALE
         </div>
         <div class="text-[0.92rem]">
           <div class="font-bold text-gray-900">[Glendale] 2025 WORLD TOUR POPUP</div>

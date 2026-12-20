@@ -54,16 +54,29 @@ const { toggle, boxClass } = useScreenPin()
         :class="['cursor-pointer rounded-lg border p-2.5 text-[0.9rem] transition', boxClass('2')]"
         @click="toggle('2')"
       >
-        <Flex align="sc" gap="1.5" class="font-bold">
-          <StoryboardPin description="2" :inline="false" />
-          <span>행사 기본 6대 설정 (지역·기간·기본언어·아티스트 상품 자동연동·운영진/스태프)</span>
+        <Flex align="bwc" class="font-bold">
+          <Flex align="sc" gap="1.5">
+            <StoryboardPin description="2" :inline="false" />
+            <span>행사 기본 설정 (배너 이미지 · 지역/기간/언어 · 아티스트 · 투입 인력)</span>
+          </Flex>
+          <span class="rounded-full bg-emerald-600 px-2 py-0.5 text-[0.72rem] font-bold text-white">프론트 노출 ON</span>
         </Flex>
-        <Grid cols="3" gap="1.5" class="text-[0.82rem]">
-          <div class="rounded border border-gray-200 bg-gray-50 px-2 py-1">지역·기간: <strong>US Glendale · 08.11~12</strong></div>
-          <div class="rounded border border-blue-200 bg-blue-50 px-2 py-1 font-bold text-blue-800">IANA: America/Phoenix ▾</div>
-          <div class="rounded border border-gray-200 bg-gray-50 px-2 py-1">기본 언어: <strong>EN (English) ▾</strong></div>
+        <!-- 프론트 노출 행사 이미지 (1:1) + 우측 4행 기본 정보 -->
+        <Grid cols="0.85fr 1.65fr" gap="1.5" class="text-[0.78rem]">
+          <Flex dir="col" align="cc" gap="1.5" class="rounded border border-dashed border-gray-400 bg-gray-100 p-2">
+            <div class="flex h-20 w-20 items-center justify-center rounded bg-gray-800 text-center text-[0.74rem] font-bold text-white">
+              1:1 행사<br>이미지
+            </div>
+            <span class="rounded border border-gray-400 bg-white px-2 py-0.5 text-[0.72rem] font-bold text-gray-800">이미지 등록 (1:1)</span>
+          </Flex>
+          <Flex dir="col" gap="1">
+            <div class="rounded border border-gray-200 bg-gray-50 px-2 py-1">지역 · 기간: <strong>US Glendale · 08.11~12</strong></div>
+            <div class="rounded border border-blue-200 bg-blue-50 px-2 py-1 font-bold text-blue-800">IANA 타임존: America/Phoenix ▾</div>
+            <div class="rounded border border-gray-200 bg-gray-50 px-2 py-1">기본 언어: <strong>EN (English) ▾</strong></div>
+            <div class="rounded border border-gray-200 bg-gray-50 px-2 py-1">행사 장소: <strong>Desert Diamond Arena</strong></div>
+          </Flex>
         </Grid>
-        <Flex align="bwc" class="rounded border border-violet-200 bg-violet-50/50 px-2 py-1 text-[0.82rem]">
+        <Flex align="bwc" class="rounded border border-violet-200 bg-violet-50/50 px-2 py-1 text-[0.78rem]">
           <Flex align="sc" gap="1">
             <span class="font-bold text-violet-900">참여 아티스트:</span>
             <span class="rounded bg-gray-900 px-1.5 py-0.5 font-bold text-white">ATEEZ ×</span>
@@ -71,9 +84,9 @@ const { toggle, boxClass } = useScreenPin()
           </Flex>
           <span class="rounded border border-dashed border-violet-400 bg-white px-1.5 py-0.5 font-semibold text-violet-700">+ 아티스트 추가</span>
         </Flex>
-        <Flex align="bwc" class="rounded border border-emerald-200 bg-emerald-50/50 px-2 py-1 text-[0.8rem]">
-          <span><strong>투입 인력:</strong> 정직원 운영진 2명(홍길동·박지민) + 현장 스태프 8명(staff01~08) 배정</span>
-          <span class="font-bold text-emerald-800">생성 즉시 행사 대시보드 자동 오픈</span>
+        <Flex align="bwc" class="rounded border border-emerald-200 bg-emerald-50/50 px-2 py-1 text-[0.78rem]">
+          <span><strong>투입 인력:</strong> 정직원 2명(홍길동·박지민) · 스태프 8명(staff01~08)</span>
+          <span class="rounded bg-emerald-700 px-2 py-0.5 text-[0.74rem] font-bold text-white">투입 인력 설정 (등록 인력 선택)</span>
         </Flex>
       </Flex>
 

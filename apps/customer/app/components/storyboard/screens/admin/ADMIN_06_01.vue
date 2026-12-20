@@ -6,131 +6,160 @@ import type { StoryboardSlideData } from '../../types'
 import { useScreenPin } from '../useScreenPin'
 
 defineProps<{ slide: StoryboardSlideData }>()
-const { toggle, boxClass, darkBoxClass } = useScreenPin()
+const { toggle, boxClass, darkBoxClass, dangerBoxClass } = useScreenPin()
 </script>
 
 <template>
-  <AdminShell active-menu="ADMIN-06" :show-staff-switch="true">
-  <Flex dir="col" gap="2" class="flex-1">
-    <!-- 1. 권한별 3탭 (방식 B: 패킹 주문판 제거) & 상단 GPS 예외 영역 -->
-    <Flex
-      align="bwc"
-      wrap
-      gap="1.5"
-      role="button"
-      tabindex="0"
-      :class="['cursor-pointer rounded-lg border px-2.5 py-1.5 text-[0.9rem] font-bold transition', boxClass('1')]"
-      @click="toggle('1')"
-    >
-      <Flex align="sc" gap="1">
-        <StoryboardPin description="1" :inline="false" />
-        <span class="rounded bg-gray-900 px-2 py-0.5 text-white">① 현장결제 확인</span>
-        <span class="rounded bg-emerald-100 px-2 py-0.5 text-emerald-900">② QR 카메라 즉석 픽업</span>
-        <span class="rounded bg-blue-100 px-2 py-0.5 text-blue-900">③ 현장 교환·환불</span>
+  <AdminShell active-menu="ADMIN-06-ONSITE" :show-staff-switch="true">
+  <Grid cols="1.25fr 1fr" gap="3" class="flex-1">
+    <!-- 좌측: Step 1~3 현장결제 코드 입력 → 타임슬롯·선차감 재고 확인 → 완료 클릭 -->
+    <Flex dir="col" gap="1.5" class="rounded-xl border-2 border-gray-800 bg-gray-50 p-3 shadow-sm">
+      <Flex align="bwc" class="border-b border-gray-200 pb-1.5">
+        <span class="text-[1.04rem] font-extrabold text-gray-900">ADMIN-06 ① 현장결제 확인 (결제 데스크)</span>
+        <span class="rounded bg-emerald-100 px-1.5 py-0.5 text-[0.78rem] font-bold text-emerald-800">주문 시 재고 선차감 · 타임슬롯 연동</span>
       </Flex>
-      <span class="rounded-full border border-dashed border-amber-400 bg-amber-100 px-2 py-0.5 text-[0.84rem] font-extrabold text-amber-900">📍 GPS 예외 처리 (방식 논의중)</span>
-    </Flex>
 
-    <!-- 2·3·4·5: 현장 스태프 3대 탭 + GPS 예외 영역 -->
-    <Grid cols="2" gap="2" class="flex-1">
-      <!-- 2. ① 현장결제 확인 -->
+      <!-- 1. 현장결제 코드 입력 & 타임슬롯 유효성 조회 -->
+      <Flex
+        dir="col"
+        gap="1"
+        role="button"
+        tabindex="0"
+        :class="['cursor-pointer rounded-lg border p-2 transition', boxClass('1')]"
+        @click="toggle('1')"
+      >
+        <Flex align="bwc">
+          <Flex align="sc" gap="1.5">
+            <StoryboardPin description="1" :inline="false" />
+            <span class="text-[0.92rem] font-extrabold text-gray-900">Step 1. 현장결제 코드 입력 · 타임슬롯 확인</span>
+          </Flex>
+          <span class="rounded bg-blue-100 px-1.5 py-0.5 text-[0.76rem] font-bold text-blue-800">순번 #42 · 1타임 유효</span>
+        </Flex>
+        <Flex gap="1.5">
+          <Flex align="bwc" class="flex-1 rounded border-2 border-gray-900 bg-white px-2.5 py-1">
+            <span class="font-mono text-[1.18rem] font-black tracking-wider text-gray-900">A-042</span>
+            <span class="rounded bg-emerald-600 px-1.5 py-0.5 text-[0.74rem] font-bold text-white">1타임 10:00~11:00 유효 ✓</span>
+          </Flex>
+          <div class="flex items-center rounded bg-gray-900 px-3.5 text-[0.9rem] font-bold text-white">조회</div>
+        </Flex>
+      </Flex>
+
+      <!-- 2. 선차감 품목 · 타임슬롯 잔여시간 & POS 수납 총 결제금액 -->
       <Flex
         dir="col"
         gap="1.5"
         role="button"
         tabindex="0"
-        :class="['cursor-pointer rounded-lg border p-2.5 text-[0.88rem] transition', boxClass('2')]"
+        :class="['flex-1 cursor-pointer rounded-lg border p-2.5 transition', boxClass('2', 'border-blue-300 bg-white')]"
         @click="toggle('2')"
       >
-        <Flex align="bwc" class="font-extrabold">
-          <Flex align="sc" gap="1">
+        <Flex align="bwc">
+          <Flex align="sc" gap="1.5">
             <StoryboardPin description="2" :inline="false" />
-            <span>① 현장결제 확인 (→ ADMIN_06_02 상세)</span>
+            <span class="text-[0.92rem] font-extrabold text-gray-900">Step 2. 선차감 품목 · 마감시간 &amp; 결제금액</span>
           </Flex>
-          <span class="font-mono text-orange-600">코드: A-042</span>
+          <span class="rounded bg-emerald-600 px-1.5 py-0.5 text-[0.76rem] font-bold text-white">✓ 재고 선차감 완료</span>
         </Flex>
-        <div class="rounded border border-gray-200 bg-gray-50 px-2 py-1 text-gray-600">코드 입력 → 품목·판매세·총 결제금액($98.28) 확인 → POS 수납</div>
-        <div class="text-[0.82rem] text-gray-500">※ 완료 클릭 시 재고 차감 · #N 부여 · 고객 교환 QR 생성</div>
-        <div :class="['mt-auto rounded border py-1 text-center font-bold', darkBoxClass('2')]">
+
+        <Flex align="bwc" class="rounded bg-orange-50 px-2 py-1 text-[0.8rem] text-orange-950">
+          <span><strong>구매순번 #42</strong> · 1타임(10:00~11:00) · 미결제 시 11:00 자동취소</span>
+          <span class="font-mono font-bold text-red-600">남은 시간 18:24</span>
+        </Flex>
+
+        <div class="space-y-0.5 rounded border border-gray-200 px-2.5 py-1.5 text-[0.84rem]">
+          <Flex align="bwc"><span>Tour T-Shirt (Black / M) × 1</span><span class="font-bold">$45.00</span></Flex>
+          <Flex align="bwc"><span>Tour T-Shirt (Black / L) × 1</span><span class="font-bold">$45.00</span></Flex>
+        </div>
+
+        <!-- 대형 결제 금액 박스 -->
+        <div class="rounded-lg border-2 border-blue-600 bg-blue-50/70 p-2">
+          <Flex align="bwc" class="text-[0.82rem] text-gray-600">
+            <span>세전 $90.00 + 현지 판매세(9.2%) $8.28</span>
+            <span class="text-[0.76rem] text-blue-800">POS $0.01 차이 시 낮은 세액</span>
+          </Flex>
+          <Flex align="bwc" class="mt-1 border-t border-blue-200 pt-1">
+            <span class="text-[0.95rem] font-extrabold text-blue-950">현장 수납 총 결제금액</span>
+            <span class="font-mono text-[1.45rem] font-black text-blue-700">$98.28</span>
+          </Flex>
+        </div>
+      </Flex>
+
+      <!-- 3. POS 수납 완료 후 결제 확정 · 교환 QR 생성 CTA -->
+      <Flex
+        dir="col"
+        gap="1"
+        role="button"
+        tabindex="0"
+        :class="['cursor-pointer rounded-lg border p-2 transition', boxClass('3')]"
+        @click="toggle('3')"
+      >
+        <Flex align="sc" gap="1.5" class="text-[0.82rem] font-bold text-gray-700">
+          <StoryboardPin description="3" :inline="false" />
+          <span>Step 3. POS 수납 완료 → 결제 확정(PAID) · 교환 QR 생성</span>
+        </Flex>
+        <div :class="['rounded-lg border py-2 text-center text-[0.98rem] font-extrabold', darkBoxClass('3')]">
           ✓ 현장결제 완료 · 교환 QR 생성
         </div>
       </Flex>
+    </Flex>
 
-      <!-- 3. ② QR 카메라 스캔 즉석 픽업 -->
+    <!-- 우측: 분기 A (배정 시간 초과 자동취소 차단) + 분기 B (완료 & 고객 앱 실시간 전환) -->
+    <Flex dir="col" gap="2">
+      <!-- 4. 예외 분기: 배정 시간 초과 자동취소(EXPIRED) 차단 -->
       <Flex
         dir="col"
         gap="1.5"
         role="button"
         tabindex="0"
-        :class="['cursor-pointer rounded-lg border p-2.5 text-[0.88rem] transition', boxClass('3')]"
-        @click="toggle('3')"
-      >
-        <Flex align="bwc" class="font-extrabold">
-          <Flex align="sc" gap="1">
-            <StoryboardPin description="3" :inline="false" />
-            <span>② QR 카메라 스캔 즉석 픽업</span>
-          </Flex>
-          <span class="rounded bg-emerald-100 px-1.5 py-0.5 text-[0.8rem] text-emerald-800">스캔 즉시 취소잠금</span>
-        </Flex>
-        <Flex align="bwc" class="rounded bg-gray-900 px-2.5 py-1.5 text-white">
-          <span>📷 [풀스크린 QR 스캔 → 품목 즉석 꺼내기]</span>
-          <span class="text-[0.78rem] text-emerald-300">중복 비프음 차단</span>
-        </Flex>
-        <Flex align="bwc" class="rounded border border-sky-300 bg-sky-50 px-2 py-1 text-[0.78rem] font-bold text-sky-950">
-          <span>🎁 사은품 대상 (포토카드 1종 · $50+)</span>
-          <span class="rounded bg-sky-600 px-2 py-0.5 text-[0.74rem] text-white">고객 화면 [사은품 교환] 활성 → 스태프 클릭</span>
-        </Flex>
-        <Flex align="bwc" class="mt-auto text-[0.82rem] font-bold">
-          <span class="rounded bg-gray-100 px-2 py-0.5 text-gray-700">[☑] 품목·수량 대조</span>
-          <span class="rounded bg-emerald-600 px-2 py-0.5 text-white">수령 완료 확정</span>
-          <span class="rounded border border-gray-300 px-1.5 py-0.5">바로 교환/환불</span>
-        </Flex>
-      </Flex>
-
-      <!-- 4. ③ 현장 교환·환불 (2탭 공통 UI) -->
-      <Flex
-        dir="col"
-        gap="1"
-        role="button"
-        tabindex="0"
-        :class="['cursor-pointer rounded-lg border p-2.5 text-[0.88rem] transition', boxClass('4', 'border-blue-300 bg-blue-50/30')]"
+        :class="['cursor-pointer rounded-xl border-2 p-3 transition', dangerBoxClass('4')]"
         @click="toggle('4')"
       >
-        <Flex align="bwc" class="font-extrabold text-blue-950">
-          <Flex align="sc" gap="1">
+        <Flex align="bwc">
+          <Flex align="sc" gap="1.5">
             <StoryboardPin description="4" :inline="false" />
-            <span>③ 현장 교환 · 환불 (2탭 터치 UI)</span>
+            <span class="text-[0.98rem] font-extrabold">분기 A — 배정 시간 초과 자동취소 (EXPIRED)</span>
           </Flex>
-          <span class="text-[0.8rem] text-blue-700">권한 분리</span>
+          <span class="rounded bg-red-600 px-1.5 py-0.5 text-[0.76rem] font-bold text-white">결제 차단</span>
         </Flex>
-        <div>주문 QR 스캔 / 뒷 4자리 검색 → [교환] / [환불] 1:1 행 체크</div>
-        <div class="rounded border border-gray-200 bg-white px-2 py-1 text-[0.84rem]">
-          [☑] L · <span class="font-bold text-red-600">불량</span> → <span class="font-mono font-bold">XL (가능 5·보류)</span>
+        <div class="rounded border border-red-200 bg-white p-2 text-[0.83rem] text-gray-800">
+          <div>• <strong>주문 A-042 (#42)</strong>: 배정 1타임(10:00~11:00) 경과</div>
+          <div>• <strong class="text-red-600">11:00 자동취소 완료</strong> · 선차감 재고(`saleStock`) 즉시 원복됨</div>
+        </div>
+        <div class="rounded bg-red-700 py-1.5 text-center text-[0.88rem] font-extrabold text-white">
+          ⛔ 만료된 현장결제 주문 — 고객 앱에서 신규 주문 안내
+        </div>
+        <div class="text-[0.78rem] font-semibold">
+          ※ 온라인 결제(`PAID`)는 배정 시간 경과 시에도 자동취소되지 않으며 마감 전 픽업 가능
         </div>
       </Flex>
 
-      <!-- 5. 현장 GPS 예외 처리 (방식 미정 · 논의 필요) -->
+      <!-- 5. 정상 완료 확정 & 고객 앱 실시간 동기화 -->
       <Flex
         dir="col"
-        gap="1"
+        gap="1.5"
         role="button"
         tabindex="0"
-        :class="['cursor-pointer rounded-lg border-2 border-dashed p-2.5 text-[0.88rem] transition', boxClass('5', 'border-amber-400 bg-amber-50/50')]"
+        :class="['flex-1 cursor-pointer rounded-xl border-2 p-3 transition', boxClass('5', 'border-emerald-500 bg-emerald-50/40')]"
         @click="toggle('5')"
       >
-        <Flex align="bwc" class="font-extrabold text-amber-950">
-          <Flex align="sc" gap="1">
+        <Flex align="bwc">
+          <Flex align="sc" gap="1.5">
             <StoryboardPin description="5" :inline="false" />
-            <span>현장 GPS 예외 처리 (온라인·현장 공통)</span>
+            <span class="text-[0.98rem] font-extrabold text-emerald-950">분기 B — 결제완료 확정 &amp; 고객 실시간 연동</span>
           </Flex>
-          <span class="rounded bg-amber-200 px-1.5 py-0.5 text-[0.8rem] text-amber-900">방식 미정 · 논의 필요</span>
+          <span class="rounded bg-emerald-600 px-1.5 py-0.5 text-[0.76rem] font-bold text-white">PAID · #42</span>
         </Flex>
-        <div class="text-amber-950">결제 시(온라인·현장 공통) GPS 실패 예외 요청·승인 방식 추후 확정 (TBD)</div>
-        <div class="mt-auto rounded border border-dashed border-amber-500 bg-white py-1 text-center font-bold text-amber-900">
-          현장 예외 승인 플로우 확정 후 UI 반영 예정
+
+        <div class="space-y-1 rounded-lg border border-emerald-200 bg-white p-2.5 text-[0.83rem] text-gray-700">
+          <div><strong>① 스태프 확정</strong>: 상태 `PAYMENT_PENDING` → `PAID` 전환(기존 순번 <strong>#42</strong> 유지) + 1회성 교환 QR 생성</div>
+          <div><strong>② 고객 앱 (`ONSITE_PAYMENT_CONFIRMED`)</strong>: 전역 교환타임 바 상태 자동 갱신(현장결제 대기 → 교환 QR 준비 완료) &amp; <code>APP-10</code> 블러 해제·실제 교환 QR 즉시 활성화</div>
+        </div>
+
+        <div class="mt-auto rounded bg-gray-900 py-1.5 text-center text-[0.9rem] font-bold text-white">
+          다음 현장결제 코드 입력하기
         </div>
       </Flex>
-    </Grid>
-  </Flex>
+    </Flex>
+  </Grid>
   </AdminShell>
 </template>

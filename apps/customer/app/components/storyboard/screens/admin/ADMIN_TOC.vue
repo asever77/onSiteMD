@@ -44,7 +44,7 @@ const { toggle, boxClass } = useScreenPin()
           <li><strong>ADMIN-00</strong> 통합 로그인 (권한별 랜딩)</li>
           <li><strong>ADMIN-01</strong> 전체 통합 · 행사 대시보드 (2p)</li>
           <li><strong>ADMIN-02</strong> 행사 등록(6대설정)·GPS·세율</li>
-          <li><strong>ADMIN-03</strong> 아티스트별 상품 마스터 · 자동연동</li>
+          <li><strong>ADMIN-03</strong> 아티스트·상품목록·상품등록 (3p)</li>
           <li><strong>ADMIN-04</strong> 3분할 재고 (`Hold↔Sale` · 불량)</li>
         </ul>
       </Flex>
@@ -62,8 +62,8 @@ const { toggle, boxClass } = useScreenPin()
           <span class="text-[1.12rem] font-extrabold text-blue-950">2. 주문 · 정산 · 현장 작업 (2종)</span>
         </Flex>
         <ul class="space-y-1.5 text-[0.98rem] text-gray-800">
-          <li><strong>ADMIN-05</strong> 주문 · `[환불]`/`[교환]` 2탭 · 미수령 마감 · <strong>상품·일자별 정산 엑셀</strong></li>
-          <li><strong>ADMIN-06 [현장 핵심 · 2p]</strong> ① 현장결제 확인(코드→타임슬롯·선차감 확인→QR 생성) ② QR 카메라 즉석 픽업 ③ 현장 교환·환불</li>
+          <li><strong>ADMIN-05 (2p)</strong> 전체 주문 목록(카드/테이블) · 상세 팝업(`[환불]`/`[교환]`) · <strong>정산 엑셀</strong></li>
+          <li><strong>ADMIN-06 [현장 독립 메뉴 · 2p]</strong> 06-1 현장결제 확인 · 06-2 <strong>픽업 상품 QR 스캔(불량교환·옵션변경)</strong></li>
         </ul>
       </Flex>
 

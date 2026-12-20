@@ -6,99 +6,133 @@ import type { StoryboardSlideData } from '../../types'
 import { useScreenPin } from '../useScreenPin'
 
 defineProps<{ slide: StoryboardSlideData }>()
-const { toggle, boxClass } = useScreenPin()
+const { toggle, boxClass, darkBoxClass } = useScreenPin()
 </script>
 
 <template>
   <AdminShell active-menu="ADMIN-03" scope-mode="global">
-  <Flex dir="col" gap="2.5" class="flex-1">
-    <!-- 1. 하위 탭 & 상품 복제 -->
-    <Flex
-      align="bwc"
-      role="button"
-      tabindex="0"
-      :class="['cursor-pointer rounded-lg border px-3 py-2 text-[0.95rem] font-bold transition', boxClass('1')]"
-      @click="toggle('1')"
-    >
-      <Flex align="sc" gap="1.5">
-        <StoryboardPin description="1" :inline="false" />
-        <span class="rounded bg-gray-900 px-2.5 py-0.5 text-white">아티스트별 상품 마스터 (사전 등록)</span>
-        <span class="rounded bg-gray-100 px-2.5 py-0.5 text-gray-600">선택 행사 연동 상품</span>
-        <span class="rounded bg-gray-100 px-2.5 py-0.5 text-gray-600">아티스트 · 공용 굿즈 마스터</span>
-      </Flex>
-      <span class="rounded bg-blue-600 px-2.5 py-0.5 text-[0.88rem] text-white">상품 복제 (다음 일자 1초 복제)</span>
-    </Flex>
-
-    <Grid cols="1.15fr 1fr" gap="2.5" class="flex-1">
-      <!-- 2. 카테고리 & 다중 이미지 -->
+    <Flex dir="col" gap="2" class="flex-1">
+      <!-- 1. 3탭 헤더 (① 아티스트·카테고리 관리 활성) -->
       <Flex
-        dir="col"
-        gap="1.5"
+        align="bwc"
         role="button"
         tabindex="0"
-        :class="['cursor-pointer rounded-lg border p-3 text-[0.92rem] transition', boxClass('2')]"
-        @click="toggle('2')"
+        :class="['cursor-pointer rounded-lg border px-3 py-1.5 text-[0.86rem] transition', boxClass('1')]"
+        @click="toggle('1')"
       >
-        <Flex align="sc" gap="1.5" class="font-bold">
-          <StoryboardPin description="2" :inline="false" />
-          <span>분류 · 국/영 상품명 · 다중 이미지(최대 8장)</span>
+        <Flex align="sc" gap="3">
+          <StoryboardPin description="1" :inline="false" />
+          <span class="border-b-2 border-gray-900 pb-1 font-extrabold text-gray-900">① 아티스트 · 카테고리 관리</span>
+          <span class="pb-1 font-semibold text-gray-500">② 상품 목록</span>
+          <span class="pb-1 font-semibold text-gray-500">③ 상품 등록</span>
         </Flex>
-        <div class="rounded border border-emerald-200 bg-emerald-50/60 px-2 py-1 text-[0.84rem]">
-          <strong>아티스트별 사전 마스터:</strong> 행사 생성(`ADMIN-02`) 시 해당 아티스트 선택하면 관련 상품 자동 연동!
-        </div>
-        <Grid cols="2" gap="1.5">
-          <div class="rounded border border-violet-200 bg-violet-50/60 px-2 py-1">참여 아티스트: <strong>ATEEZ ▾</strong></div>
-          <div class="rounded border border-blue-200 bg-blue-50/60 px-2 py-1">공용 굿즈 분류: <strong>의류 ▾</strong></div>
-        </Grid>
-        <div class="rounded border border-gray-200 bg-gray-50 px-2 py-1">KO: 투어 반팔 티셔츠 / EN: Tour Short Sleeve T-Shirt</div>
-        <Flex gap="1.5">
-          <div class="rounded border-2 border-blue-600 bg-blue-50 px-3 py-2 text-[0.85rem] font-bold text-blue-800">1번(대표)</div>
-          <div class="rounded border border-gray-300 bg-gray-100 px-3 py-2 text-[0.85rem]">이미지 2</div>
-          <div class="rounded border border-dashed border-gray-400 px-3 py-2 text-[0.85rem] text-gray-500">+ 추가(최대 8)</div>
-        </Flex>
-        <div class="mt-auto rounded border border-gray-200 bg-gray-50 p-2 text-[0.88rem] text-gray-600">
-          [국문 상세] | [영문 상세] — 이미지 업로드 또는 HTML 입력
-        </div>
+        <span class="rounded bg-violet-100 px-2 py-0.5 text-[0.76rem] font-bold text-violet-900">아티스트(1차) &gt; 굿즈 카테고리(2차)</span>
       </Flex>
 
-      <!-- 3. 옵션·초기 판매/보류 재고 + 4. 가격/판매세/한도 -->
-      <Flex dir="col" gap="2">
+      <Grid cols="1.25fr 1fr" gap="2.5" class="flex-1">
+        <!-- 2. 아티스트 등록 & 목록 (1차 분류) -->
         <Flex
           dir="col"
           gap="1.5"
           role="button"
           tabindex="0"
-          :class="['flex-1 cursor-pointer rounded-lg border p-3 text-[0.9rem] transition', boxClass('3')]"
-          @click="toggle('3')"
+          :class="['cursor-pointer rounded-lg border p-3 text-[0.82rem] transition', boxClass('2')]"
+          @click="toggle('2')"
         >
-          <Flex align="sc" gap="1.5" class="font-bold">
-            <StoryboardPin description="3" :inline="false" />
-            <span>옵션 &amp; 초기 입고 / 보류 재고 배정</span>
+          <Flex align="bwc" class="border-b border-gray-200 pb-1 font-extrabold text-gray-900">
+            <Flex align="sc" gap="1.5">
+              <StoryboardPin description="2" :inline="false" />
+              <span>아티스트 등록 · 관리 (1차 분류)</span>
+            </Flex>
+            <span :class="['rounded border px-2 py-0.5 text-[0.76rem]', darkBoxClass('2')]">+ 아티스트 등록</span>
           </Flex>
-          <div class="space-y-1 font-mono text-[0.86rem]">
-            <Flex align="bwc" class="rounded bg-gray-50 px-2 py-1"><span>Black / M</span><span>입고 100 = <strong>판매 90</strong> + <strong>보류 10</strong></span></Flex>
-            <Flex align="bwc" class="rounded bg-gray-50 px-2 py-1"><span>Black / L</span><span>입고 150 = <strong>판매 135</strong> + <strong>보류 15</strong></span></Flex>
-            <Flex align="bwc" class="rounded bg-gray-50 px-2 py-1"><span>Black / XL</span><span>입고 80 = <strong>판매 70</strong> + <strong>보류 10</strong></span></Flex>
+
+          <!-- 신규 아티스트 즉시 등록 폼 -->
+          <div class="space-y-1.5 rounded-lg border border-violet-200 bg-violet-50/40 p-2">
+            <Flex align="sc" gap="2">
+              <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded border border-dashed border-violet-400 bg-white text-[0.7rem] font-bold text-violet-800">
+                1:1 로고
+              </div>
+              <Grid cols="2" gap="1" class="flex-1">
+                <div class="rounded border border-gray-300 bg-white px-2 py-1 text-[0.76rem]">국문명 *: <strong>에이티즈</strong></div>
+                <div class="rounded border border-gray-300 bg-white px-2 py-1 text-[0.76rem]">영문명 *: <strong>ATEEZ</strong></div>
+              </Grid>
+            </Flex>
+          </div>
+
+          <!-- 등록된 아티스트 리스트 -->
+          <div class="flex-1 space-y-1.5">
+            <Flex align="bwc" class="rounded border border-gray-200 bg-white px-2.5 py-1.5">
+              <Flex align="sc" gap="2">
+                <div class="flex h-8 w-8 items-center justify-center rounded bg-gray-900 text-[0.68rem] font-bold text-white">ATZ</div>
+                <div>
+                  <div class="font-extrabold text-gray-900">ATEEZ (에이티즈)</div>
+                  <div class="text-[0.74rem] text-gray-500">등록 상품 <strong>14종</strong> · 행사 자동 연동 대상</div>
+                </div>
+              </Flex>
+              <Flex align="sc" gap="1.5" class="text-[0.74rem] font-bold">
+                <span class="rounded bg-emerald-100 px-1.5 py-0.5 text-emerald-800">사용중</span>
+                <span class="rounded border border-gray-300 px-1.5 py-0.5 text-gray-700">수정</span>
+              </Flex>
+            </Flex>
+
+            <Flex align="bwc" class="rounded border border-gray-200 bg-white px-2.5 py-1.5">
+              <Flex align="sc" gap="2">
+                <div class="flex h-8 w-8 items-center justify-center rounded bg-blue-700 text-[0.68rem] font-bold text-white">ART2</div>
+                <div>
+                  <div class="font-extrabold text-gray-900">ARTIST B (아티스트 B)</div>
+                  <div class="text-[0.74rem] text-gray-500">등록 상품 <strong>8종</strong> · 합동 행사 시 탭 자동 노출</div>
+                </div>
+              </Flex>
+              <Flex align="sc" gap="1.5" class="text-[0.74rem] font-bold">
+                <span class="rounded bg-emerald-100 px-1.5 py-0.5 text-emerald-800">사용중</span>
+                <span class="rounded border border-gray-300 px-1.5 py-0.5 text-gray-700">수정</span>
+              </Flex>
+            </Flex>
           </div>
         </Flex>
 
+        <!-- 3. 공용 굿즈 카테고리 관리 (2차 분류) -->
         <Flex
           dir="col"
-          gap="1"
+          gap="1.5"
           role="button"
           tabindex="0"
-          :class="['cursor-pointer rounded-lg border p-3 text-[0.9rem] transition', boxClass('4')]"
-          @click="toggle('4')"
+          :class="['cursor-pointer rounded-lg border p-3 text-[0.82rem] transition', boxClass('3')]"
+          @click="toggle('3')"
         >
-          <Flex align="sc" gap="1.5" class="font-bold">
-            <StoryboardPin description="4" :inline="false" />
-            <span>가격 · 행사 판매세 · 한도 · 상태</span>
+          <Flex align="bwc" class="border-b border-gray-200 pb-1 font-extrabold text-gray-900">
+            <Flex align="sc" gap="1.5">
+              <StoryboardPin description="3" :inline="false" />
+              <span>공용 굿즈 카테고리 (2차 분류)</span>
+            </Flex>
+            <span class="rounded bg-blue-600 px-2 py-0.5 text-[0.76rem] font-bold text-white">+ 카테고리 추가</span>
           </Flex>
-          <div>판매가: <strong>USD $45.00</strong> · 세금: <strong>◉ 과세(행사 9.2% 연동)</strong> / ○ 면세</div>
-          <div>1인 최대 <strong>2개</strong> · 상태: <strong>판매중</strong> / 진열만 / 숨김 · 규정(ADMIN-11 상속)</div>
+
+          <div class="space-y-1.5">
+            <Flex align="bwc" class="rounded border border-gray-200 bg-gray-50 px-2.5 py-1.5">
+              <span class="font-bold">☰ 1. 의류 (APPAREL)</span>
+              <span class="text-[0.74rem] text-gray-500">드래그 정렬 · 수정</span>
+            </Flex>
+            <Flex align="bwc" class="rounded border border-gray-200 bg-gray-50 px-2.5 py-1.5">
+              <span class="font-bold">☰ 2. 응원봉 (LIGHTSTICK)</span>
+              <span class="text-[0.74rem] text-gray-500">드래그 정렬 · 수정</span>
+            </Flex>
+            <Flex align="bwc" class="rounded border border-gray-200 bg-gray-50 px-2.5 py-1.5">
+              <span class="font-bold">☰ 3. 포토카드 · 인쇄물 (PHOTO)</span>
+              <span class="text-[0.74rem] text-gray-500">드래그 정렬 · 수정</span>
+            </Flex>
+            <Flex align="bwc" class="rounded border border-gray-200 bg-gray-50 px-2.5 py-1.5">
+              <span class="font-bold">☰ 4. 액세서리 · 잡화 (ACC)</span>
+              <span class="text-[0.74rem] text-gray-500">드래그 정렬 · 수정</span>
+            </Flex>
+          </div>
+
+          <div class="mt-auto rounded border border-dashed border-gray-300 bg-gray-50 p-2 text-[0.76rem] text-gray-600">
+            ※ 1차 아티스트를 먼저 등록해야 `③ 상품 등록`에서 해당 아티스트를 선택할 수 있으며, 행사 생성(`ADMIN-02`) 시 아티스트 선택만으로 관련 상품이 자동 연동됩니다.
+          </div>
         </Flex>
-      </Flex>
-    </Grid>
-  </Flex>
+      </Grid>
+    </Flex>
   </AdminShell>
 </template>
