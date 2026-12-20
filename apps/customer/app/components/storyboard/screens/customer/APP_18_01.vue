@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { Flex } from '~/components/common/Layout'
 import StoryboardPin from '../../StoryboardPin.vue'
+import CustomerBottomDock from '../../chrome/CustomerBottomDock.vue'
+import CustomerTopBar from '../../chrome/CustomerTopBar.vue'
 import type { StoryboardSlideData } from '../../types'
 import { useScreenPin } from '../useScreenPin'
 
@@ -10,7 +12,8 @@ const { toggle, boxClass } = useScreenPin()
 
 <template>
   <Flex dir="col" align="cc" class="flex-1 rounded border border-gray-200 bg-gray-100/70 p-3">
-    <Flex dir="col" gap="2" class="w-full max-w-[38rem] flex-1 rounded-xl border-2 border-gray-800 bg-gray-50 p-3 shadow-sm">
+    <Flex dir="col" gap="1.5" class="w-full max-w-[38rem] flex-1 rounded-xl border-2 border-gray-800 bg-gray-50 p-3 shadow-sm">
+      <CustomerTopBar title="알림함" :show-back="true" :show-home="true" />
       <!-- 1. 상단 모두 읽음 -->
       <Flex
         align="bwc"
@@ -78,8 +81,10 @@ const { toggle, boxClass } = useScreenPin()
           <span>환불 · CS 답변 · 긴급 공지 알림</span>
         </Flex>
         <div class="rounded bg-gray-50 p-2">[1:1 문의] 운영팀 답변이 등록되었습니다. (→ APP-16)</div>
-        <div class="rounded bg-gray-50 p-2">[환불 완료] 주문 A-019 ($49.14) 부분 환불이 완료되었습니다. (→ APP-11)</div>
+        <div class="rounded bg-gray-50 p-2">[환불 완료] 주문 A-019 ($49.14) 부분 환불이 완료되었습니다. (→ APP-10)</div>
       </Flex>
+
+      <CustomerBottomDock active-tab="my" :show-tabs="true" :show-pending-bar="true" />
     </Flex>
   </Flex>
 </template>

@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { Flex, Grid } from '~/components/common/Layout'
 import StoryboardPin from '../../StoryboardPin.vue'
+import CustomerBottomDock from '../../chrome/CustomerBottomDock.vue'
+import CustomerTopBar from '../../chrome/CustomerTopBar.vue'
 import type { StoryboardSlideData } from '../../types'
 import { useScreenPin } from '../useScreenPin'
 
@@ -10,8 +12,8 @@ const { toggle, boxClass } = useScreenPin()
 
 <template>
   <Flex dir="col" align="cc" class="flex-1 rounded border border-gray-200 bg-gray-100/70 p-3">
-    <Flex dir="col" gap="2" class="w-full max-w-[38rem] flex-1 rounded-xl border-2 border-gray-800 bg-gray-50 p-3 shadow-sm">
-      <div class="text-[1.1rem] font-extrabold text-gray-900">마이페이지 (APP-13)</div>
+    <Flex dir="col" gap="1.5" class="w-full max-w-[38rem] flex-1 rounded-xl border-2 border-gray-800 bg-gray-50 p-3 shadow-sm">
+      <CustomerTopBar title="마이페이지" :show-back="false" :show-home="false" :show-bell="true" />
 
       <!-- 1. 회원 프로필 카드 -->
       <Flex
@@ -31,9 +33,9 @@ const { toggle, boxClass } = useScreenPin()
         <span class="rounded border border-gray-300 px-2 py-0.5 text-[0.88rem] font-bold">정보 수정</span>
       </Flex>
 
-      <!-- 2. 3대 퀵메뉴 -->
+      <!-- 2. 2대 퀵메뉴 (전자영수증 APP-11은 APP-10 주문 상세로 통합) -->
       <Grid
-        cols="3"
+        cols="2"
         gap="2"
         role="button"
         tabindex="0"
@@ -42,15 +44,11 @@ const { toggle, boxClass } = useScreenPin()
       >
         <Flex dir="col" align="cc" gap="1" class="rounded bg-gray-50 py-2">
           <StoryboardPin description="2" :inline="false" />
-          <span>주문 내역</span>
-        </Flex>
-        <Flex dir="col" align="cc" gap="1" class="rounded bg-gray-50 py-2">
-          <span>🧾</span>
-          <span>전자영수증</span>
+          <span>전체 주문 · 결제 내역 (APP-09)</span>
         </Flex>
         <Flex dir="col" align="cc" gap="1" class="rounded bg-gray-50 py-2">
           <span>🔔 <span class="rounded-full bg-red-500 px-1 text-[0.8rem] text-white">2</span></span>
-          <span>알림함</span>
+          <span>알림함 (APP-18)</span>
         </Flex>
       </Grid>
 
@@ -77,7 +75,7 @@ const { toggle, boxClass } = useScreenPin()
         gap="1"
         role="button"
         tabindex="0"
-        :class="['mt-auto cursor-pointer rounded-lg border p-2.5 text-[0.95rem] transition', boxClass('4')]"
+        :class="['cursor-pointer rounded-lg border p-2.5 text-[0.95rem] transition', boxClass('4')]"
         @click="toggle('4')"
       >
         <Flex align="sc" gap="1.5" class="font-bold text-gray-500">
@@ -87,6 +85,8 @@ const { toggle, boxClass } = useScreenPin()
         <Flex align="bwc" class="py-0.5"><span>언어 설정 (KO / EN) · 푸시 · 약관 (APP-19)</span><span>&gt;</span></Flex>
         <Flex align="bwc" class="py-0.5 text-gray-500"><span>로그아웃 / 회원 탈퇴</span><span>&gt;</span></Flex>
       </Flex>
+
+      <CustomerBottomDock active-tab="my" :show-tabs="true" :show-pending-bar="true" />
     </Flex>
   </Flex>
 </template>

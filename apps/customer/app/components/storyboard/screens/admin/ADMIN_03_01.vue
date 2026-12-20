@@ -22,7 +22,7 @@ const { toggle, boxClass } = useScreenPin()
         <StoryboardPin description="1" :inline="false" />
         <span class="rounded bg-gray-900 px-2.5 py-0.5 text-white">상품 목록 &amp; 정렬</span>
         <span class="rounded bg-gray-100 px-2.5 py-0.5 text-gray-600">신규 상품 등록</span>
-        <span class="rounded bg-gray-100 px-2.5 py-0.5 text-gray-600">카테고리(아티스트&gt;굿즈)</span>
+        <span class="rounded bg-gray-100 px-2.5 py-0.5 text-gray-600">아티스트 · 공용 굿즈 마스터</span>
       </Flex>
       <span class="rounded bg-blue-600 px-2.5 py-0.5 text-[0.88rem] text-white">상품 복제 (다음 일자 1초 복제)</span>
     </Flex>
@@ -41,7 +41,11 @@ const { toggle, boxClass } = useScreenPin()
           <StoryboardPin description="2" :inline="false" />
           <span>분류 · 국/영 상품명 · 다중 이미지(최대 8장)</span>
         </Flex>
-        <div class="rounded border border-gray-200 bg-gray-50 px-2 py-1">연동 행사: ATEEZ GLENDALE · 분류: <strong>ATEEZ &gt; 의류</strong></div>
+        <div class="rounded border border-gray-200 bg-gray-50 px-2 py-1">연동 행사: <strong>ATEEZ GLENDALE</strong> (고정 통화·세율·참여 아티스트 자동 제한)</div>
+        <Grid cols="2" gap="1.5">
+          <div class="rounded border border-violet-200 bg-violet-50/60 px-2 py-1">참여 아티스트: <strong>ATEEZ ▾</strong></div>
+          <div class="rounded border border-blue-200 bg-blue-50/60 px-2 py-1">공용 굿즈 분류: <strong>의류 ▾</strong></div>
+        </Grid>
         <div class="rounded border border-gray-200 bg-gray-50 px-2 py-1">KO: 투어 반팔 티셔츠 / EN: Tour Short Sleeve T-Shirt</div>
         <Flex gap="1.5">
           <div class="rounded border-2 border-blue-600 bg-blue-50 px-3 py-2 text-[0.85rem] font-bold text-blue-800">1번(대표)</div>

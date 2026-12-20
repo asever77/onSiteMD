@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { Flex } from '~/components/common/Layout'
 import StoryboardPin from '../../StoryboardPin.vue'
+import CustomerBottomDock from '../../chrome/CustomerBottomDock.vue'
+import CustomerTopBar from '../../chrome/CustomerTopBar.vue'
 import type { StoryboardSlideData } from '../../types'
 import { useScreenPin } from '../useScreenPin'
 
@@ -10,8 +12,8 @@ const { toggle, boxClass, dangerBoxClass } = useScreenPin()
 
 <template>
   <Flex dir="col" align="cc" class="flex-1 rounded border border-gray-200 bg-gray-100/70 p-3">
-    <Flex dir="col" gap="2" class="w-full max-w-[38rem] flex-1 rounded-xl border-2 border-gray-800 bg-white p-3.5 shadow-sm">
-      <div class="text-[1.1rem] font-extrabold text-gray-900">계정 · 언어 · 약관 · 회원 탈퇴 (APP-19)</div>
+    <Flex dir="col" gap="1.5" class="w-full max-w-[38rem] flex-1 rounded-xl border-2 border-gray-800 bg-white p-3.5 shadow-sm">
+      <CustomerTopBar title="계정 · 언어 · 약관 · 탈퇴" :show-back="true" :show-home="true" />
 
       <Flex
         align="bwc"
@@ -59,7 +61,7 @@ const { toggle, boxClass, dangerBoxClass } = useScreenPin()
       >
         <Flex align="sc" gap="1.5" class="font-bold">
           <StoryboardPin description="3" :inline="false" />
-          <span>국/영 약관 · 개인정보 전문 (ADMIN-11 연동)</span>
+          <span>국/영 약관 · 개인정보 전문 (ADMIN-11 연동 · APP_01_03 모달)</span>
         </Flex>
         <Flex align="bwc" class="border-b border-gray-100 py-1"><span>서비스 이용약관</span><span>&gt;</span></Flex>
         <Flex align="bwc" class="border-b border-gray-100 py-1"><span>개인정보처리방침 (필수 3종 · GPS 위치 확인 고지)</span><span>&gt;</span></Flex>
@@ -79,6 +81,8 @@ const { toggle, boxClass, dangerBoxClass } = useScreenPin()
         </Flex>
         <span class="underline">탈퇴하기</span>
       </Flex>
+
+      <CustomerBottomDock active-tab="my" :show-tabs="true" :show-pending-bar="true" />
     </Flex>
   </Flex>
 </template>

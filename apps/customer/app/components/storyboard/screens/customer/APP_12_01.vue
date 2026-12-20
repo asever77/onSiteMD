@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { Flex } from '~/components/common/Layout'
 import StoryboardPin from '../../StoryboardPin.vue'
+import CustomerBottomDock from '../../chrome/CustomerBottomDock.vue'
+import CustomerTopBar from '../../chrome/CustomerTopBar.vue'
 import type { StoryboardSlideData } from '../../types'
 import { useScreenPin } from '../useScreenPin'
 
@@ -10,7 +12,8 @@ const { toggle, boxClass, dangerBoxClass } = useScreenPin()
 
 <template>
   <Flex dir="col" align="cc" class="flex-1 rounded border border-gray-200 bg-gray-100/70 p-3">
-    <Flex dir="col" gap="2" class="w-full max-w-[38rem] flex-1 rounded-xl border-2 border-gray-800 bg-white p-3.5 shadow-sm">
+    <Flex dir="col" gap="1.5" class="w-full max-w-[38rem] flex-1 rounded-xl border-2 border-gray-800 bg-white p-3.5 shadow-sm">
+      <CustomerTopBar title="주문 취소 신청" :show-back="true" :show-home="true" />
       <!-- 1. 상태 검증 헤더 -->
       <Flex
         align="bwc"
@@ -61,7 +64,7 @@ const { toggle, boxClass, dangerBoxClass } = useScreenPin()
         </div>
         <div class="rounded bg-blue-50 p-2 text-[0.86rem] text-blue-900">
           • 온라인 PG: 원승인 통화 PG 자동 취소 (국내 즉시 / 해외 3~7영업일)<br>
-          • 현장결제 완료 / 수령 완료 건: 현장 부스 스태프(ADMIN-06 ④)에게 주문번호 제시
+          • 현장결제 완료 / 수령 완료 건: 현장 부스 스태프(ADMIN-06 ③)에게 주문번호 제시
         </div>
       </Flex>
 
@@ -77,6 +80,8 @@ const { toggle, boxClass, dangerBoxClass } = useScreenPin()
         <StoryboardPin description="4" :inline="false" />
         <span>선택 상품 취소 확정 ($49.14 환불 · 판매재고 원복)</span>
       </Flex>
+
+      <CustomerBottomDock :show-tabs="false" :show-pending-bar="true" />
     </Flex>
   </Flex>
 </template>

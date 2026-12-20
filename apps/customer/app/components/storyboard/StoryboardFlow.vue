@@ -43,7 +43,7 @@ function splitLines(text: string): string[] {
             node.active && 'rounded-[0.4rem] border-[1.5px] border-dashed border-red-500 bg-red-500/[0.09] p-1.5',
           ]"
         >
-          <Flex align="cc" gap="1" class="w-full">
+          <Flex dir="col" align="cc" gap="1" class="w-full">
             <div
               :class="[
                 'min-w-[11.2rem] max-w-[14.8rem] rounded-[0.2rem] bg-white px-2 py-1.5 text-center text-[1rem] leading-[1.3]',
@@ -57,8 +57,8 @@ function splitLines(text: string): string[] {
               </template>
             </div>
 
-            <Flex v-if="node.branch" align="sc" gap="0.5">
-              <span class="text-[0.9rem] font-bold text-red-600">→</span>
+            <Flex v-if="node.branch" dir="col" align="sc" gap="0.5">
+              <span class="text-[0.9rem] font-bold text-red-600">↓</span>
               <span
                 class="rounded-[0.2rem] border border-gray-400 bg-white px-[0.5rem] py-0.5 text-[0.85rem] leading-[1.2] text-gray-700"
               >
@@ -83,9 +83,23 @@ function splitLines(text: string): string[] {
         >
           <Flex
             align="cc"
-            class="sb-uf-diamond min-h-9 min-w-[9.2rem] border border-gray-600 bg-gray-200 px-2.5 py-1 text-center text-[0.95rem] font-bold leading-[1.25] text-gray-800"
+            class="relative min-h-[5.4rem] px-[2.2rem] py-[2.1rem] text-center text-[0.9rem] font-bold leading-[1.2] text-gray-800"
           >
-            <span>
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 100 100"
+              preserveAspectRatio="none"
+              class="pointer-events-none absolute inset-0 h-full w-full overflow-visible"
+            >
+              <polygon
+                points="50,1 99,50 50,99 1,50"
+                class="fill-gray-200 stroke-gray-600"
+                stroke-width="1"
+                stroke-linejoin="round"
+                vector-effect="non-scaling-stroke"
+              />
+            </svg>
+            <span class="relative z-10 break-keep">
               <template v-for="(line, lIdx) in splitLines(node.label)" :key="lIdx">
                 <br v-if="lIdx > 0">{{ line }}
               </template>
@@ -137,10 +151,4 @@ function splitLines(text: string): string[] {
     </Flex>
   </Flex>
 </template>
-
-<style scoped>
-.sb-uf-diamond {
-  clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
-}
-</style>
 

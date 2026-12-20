@@ -22,7 +22,7 @@ const { toggle, boxClass } = useScreenPin()
         <span class="rounded bg-white/15 px-2 py-0.5">권한별 메뉴/랜딩 분기</span>
         <span class="rounded bg-white/15 px-2 py-0.5">3분할 재고 (판매·보류·불량)</span>
         <span class="rounded bg-white/15 px-2 py-0.5">[환불]/[교환] 2탭 분리</span>
-        <span class="rounded bg-white/15 px-2 py-0.5">GPS 예외 QR 스캔 승인</span>
+        <span class="rounded bg-white/15 px-2 py-0.5">온라인결제 GPS 예외 (요청 방식 논의중)</span>
         <span class="rounded bg-white/15 px-2 py-0.5">세금 포함 정산 엑셀(.xlsx)</span>
       </div>
     </div>
@@ -63,7 +63,7 @@ const { toggle, boxClass } = useScreenPin()
         </Flex>
         <ul class="space-y-1.5 text-[0.98rem] text-gray-800">
           <li><strong>ADMIN-05</strong> 주문 · `[환불]`/`[교환]` 2탭 · 미수령 마감 · <strong>상품·일자별 정산 엑셀</strong></li>
-          <li><strong>ADMIN-06 [현장 핵심]</strong> ① 현장결제 ② 패킹 ③ QR 카메라 픽업 ④ 현장 교환·환불 + GPS 예외 스캔 승인</li>
+          <li><strong>ADMIN-06 [현장 핵심 · 2p]</strong> ① 현장결제 확인(코드→금액→QR 생성) ② QR 카메라 즉석 픽업 ③ 현장 교환·환불</li>
         </ul>
       </Flex>
 

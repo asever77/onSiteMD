@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { Flex, Grid } from '~/components/common/Layout'
 import StoryboardPin from '../../StoryboardPin.vue'
+import CustomerBottomDock from '../../chrome/CustomerBottomDock.vue'
 import type { StoryboardSlideData } from '../../types'
 import { useScreenPin } from '../useScreenPin'
 
@@ -21,11 +22,15 @@ const { toggle, boxClass, darkBoxClass } = useScreenPin()
       >
         <Flex align="sc" gap="1.5">
           <StoryboardPin description="1" :inline="false" />
+          <span class="rounded border border-gray-300 bg-white px-1.5 py-0.5 text-[0.8rem] font-extrabold text-gray-700">←</span>
           <span class="text-[1rem] font-extrabold">ATEEZ GLENDALE</span>
-          <span class="rounded bg-gray-900 px-1.5 py-0.5 text-[0.85rem] font-bold text-white">USD $ 🔒</span>
-          <span class="rounded bg-blue-50 px-1.5 py-0.5 text-[0.85rem] font-semibold text-blue-700">Tax 9.2% 별도</span>
+          <span class="rounded bg-gray-900 px-1.5 py-0.5 text-[0.82rem] font-bold text-white">USD $ 🔒</span>
+          <span class="rounded bg-blue-50 px-1.5 py-0.5 text-[0.82rem] font-semibold text-blue-700">Tax 9.2% 별도</span>
         </Flex>
-        <span class="text-[1rem] font-bold">🛒 <span class="rounded-full bg-blue-600 px-1.5 text-[0.85rem] text-white">2</span></span>
+        <Flex align="sc" gap="1.5" class="text-[0.88rem] font-bold">
+          <span>🛒<span class="ml-0.5 rounded-full bg-blue-600 px-1.5 text-[0.78rem] text-white">2</span></span>
+          <span class="rounded border border-gray-300 bg-white px-1.5 py-0.5 text-[0.78rem] text-gray-700">🏠 홈</span>
+        </Flex>
       </Flex>
 
       <!-- 2. 긴급 공지 배너 -->
@@ -43,7 +48,7 @@ const { toggle, boxClass, darkBoxClass } = useScreenPin()
         <span class="text-[0.9rem]">보기 &gt;</span>
       </Flex>
 
-      <!-- 3. 2단 카테고리 필터 (검색창 제외) -->
+      <!-- 3. 2단 카테고리 필터 (단독 1팀 숨김 / 합동 2팀+ 자동 노출 · 공용 굿즈 분류) -->
       <Flex
         dir="col"
         gap="1"
@@ -52,12 +57,17 @@ const { toggle, boxClass, darkBoxClass } = useScreenPin()
         :class="['cursor-pointer rounded border p-2 transition', boxClass('3')]"
         @click="toggle('3')"
       >
-        <Flex align="sc" gap="1.5">
-          <StoryboardPin description="3" :inline="false" />
-          <span class="rounded bg-gray-900 px-2 py-0.5 text-[0.9rem] font-bold text-white">1차: ATEEZ</span>
-          <span class="rounded bg-gray-100 px-2 py-0.5 text-[0.9rem] text-gray-600">합동 시 아티스트 탭</span>
+        <Flex align="bwc">
+          <Flex align="sc" gap="1">
+            <StoryboardPin description="3" :inline="false" />
+            <span class="rounded bg-gray-900 px-2 py-0.5 text-[0.86rem] font-bold text-white">전체</span>
+            <span class="rounded bg-gray-100 px-2 py-0.5 text-[0.86rem] font-semibold text-gray-700">ATEEZ</span>
+            <span class="rounded bg-gray-100 px-2 py-0.5 text-[0.86rem] font-semibold text-gray-700">xikers</span>
+            <span class="rounded bg-gray-100 px-2 py-0.5 text-[0.86rem] text-gray-500">공통 MD</span>
+          </Flex>
+          <span class="rounded bg-violet-50 px-1.5 py-0.5 text-[0.76rem] font-bold text-violet-700">합동(2팀+)만 노출</span>
         </Flex>
-        <Flex gap="1" class="text-[0.9rem] font-semibold">
+        <Flex gap="1" class="text-[0.88rem] font-semibold">
           <span class="rounded-full bg-blue-600 px-2 py-0.5 text-white">전체</span>
           <span class="rounded-full border border-gray-300 bg-white px-2 py-0.5">응원봉</span>
           <span class="rounded-full border border-gray-300 bg-white px-2 py-0.5">의류</span>
@@ -66,7 +76,7 @@ const { toggle, boxClass, darkBoxClass } = useScreenPin()
       </Flex>
 
       <!-- 4. 상품 2열 그리드 -->
-      <Grid cols="2" gap="2" class="flex-1">
+      <Grid cols="2" gap="2" class="flex-1 content-start">
         <Flex
           dir="col"
           gap="1"
@@ -101,6 +111,23 @@ const { toggle, boxClass, darkBoxClass } = useScreenPin()
           <div class="text-[0.95rem] font-bold text-gray-400">Official Light Stick Ver.2</div>
           <div class="text-[0.85rem] text-red-600">판매 재고(saleStock) 0 → 즉시 품절</div>
         </Flex>
+
+        <Flex
+          dir="col"
+          gap="1"
+          role="button"
+          tabindex="0"
+          :class="['cursor-pointer rounded-lg border p-2 transition']"
+        >
+          <div class="relative flex h-[7.5rem] items-center justify-center rounded bg-gray-200 text-[0.9rem] text-gray-500">
+            <span>[1번 대표 썸네일]</span>
+          </div>
+          <div class="text-[0.95rem] font-bold text-gray-900">Tour Short Sleeve T-Shirt</div>
+          <Flex align="bwc">
+            <span class="text-[1rem] font-extrabold text-gray-900">$45.00</span>
+            <span class="rounded bg-gray-100 px-1 text-[0.8rem] text-gray-600">1인 최대 2개</span>
+          </Flex>
+        </Flex>
       </Grid>
 
       <!-- 5. 플로팅 장바구니 바 -->
@@ -117,6 +144,8 @@ const { toggle, boxClass, darkBoxClass } = useScreenPin()
         </Flex>
         <span>장바구니 보기 →</span>
       </Flex>
+
+      <CustomerBottomDock :show-tabs="false" :show-pending-bar="true" />
     </Flex>
   </Flex>
 </template>

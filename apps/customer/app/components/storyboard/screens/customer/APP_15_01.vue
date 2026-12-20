@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { Flex, Grid } from '~/components/common/Layout'
 import StoryboardPin from '../../StoryboardPin.vue'
+import CustomerBottomDock from '../../chrome/CustomerBottomDock.vue'
+import CustomerTopBar from '../../chrome/CustomerTopBar.vue'
 import type { StoryboardSlideData } from '../../types'
 import { useScreenPin } from '../useScreenPin'
 
@@ -10,8 +12,12 @@ const { toggle, boxClass, darkBoxClass } = useScreenPin()
 
 <template>
   <Flex dir="col" align="cc" class="flex-1 rounded border border-gray-200 bg-gray-100/70 p-3">
-    <Flex dir="col" gap="2" class="w-full max-w-[38rem] flex-1 rounded-xl border-2 border-gray-800 bg-white p-3.5 shadow-sm">
-      <div class="text-[1.1rem] font-extrabold text-gray-900">1:1 고객 문의 작성 (APP-15)</div>
+    <Flex dir="col" gap="1.5" class="w-full max-w-[38rem] flex-1 rounded-xl border-2 border-gray-800 bg-white p-3.5 shadow-sm">
+      <CustomerTopBar title="1:1 고객 문의 작성" :show-back="true" back-label="← 이탈확인" :show-home="false" :show-close="true" />
+
+      <div class="rounded border border-amber-300 bg-amber-50 px-2.5 py-1.5 text-[0.8rem] font-semibold text-amber-950">
+        ⚠️ 수령 완료 후 단순 변심 교환·환불 및 부스 철수 후 상품 교환은 불가합니다. 결제 오류 · 중대 불량(증빙 사진 필수) · 미수령 문의만 접수해 주세요.
+      </div>
 
       <Flex
         dir="col"
@@ -26,7 +32,7 @@ const { toggle, boxClass, darkBoxClass } = useScreenPin()
           <span>문의 유형 &amp; 최근 주문번호 연동</span>
         </Flex>
         <Grid cols="2" gap="1.5">
-          <div class="rounded border border-gray-300 bg-gray-50 px-2 py-1">상품 불량/교환 ▾</div>
+          <div class="rounded border border-gray-300 bg-gray-50 px-2 py-1">중대 불량 · 누락 신고 ▾</div>
           <div class="rounded border border-gray-300 bg-gray-50 px-2 py-1 font-mono">주문 A-042 (#15) ▾</div>
         </Grid>
       </Flex>
@@ -60,7 +66,7 @@ const { toggle, boxClass, darkBoxClass } = useScreenPin()
       >
         <Flex align="sc" gap="1.5" class="font-bold">
           <StoryboardPin description="3" :inline="false" />
-          <span>증빙 사진 첨부 (최대 3장 · S3 Presigned)</span>
+          <span>증빙 사진 첨부 (최대 3장 · 불량/누락 신고 시 필수)</span>
         </Flex>
         <Flex gap="2">
           <div class="flex h-[4.5rem] w-[4.5rem] items-center justify-center rounded border border-dashed border-gray-400 text-[0.9rem] font-bold text-gray-500">+ 추가</div>
@@ -80,6 +86,8 @@ const { toggle, boxClass, darkBoxClass } = useScreenPin()
         <StoryboardPin description="4" :inline="false" />
         <span>문의 등록 (ADMIN-10 실시간 접수)</span>
       </Flex>
+
+      <CustomerBottomDock :show-tabs="false" :show-pending-bar="true" />
     </Flex>
   </Flex>
 </template>

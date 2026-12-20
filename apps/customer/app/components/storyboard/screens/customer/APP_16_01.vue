@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { Flex, Grid } from '~/components/common/Layout'
 import StoryboardPin from '../../StoryboardPin.vue'
+import CustomerBottomDock from '../../chrome/CustomerBottomDock.vue'
+import CustomerTopBar from '../../chrome/CustomerTopBar.vue'
 import type { StoryboardSlideData } from '../../types'
 import { useScreenPin } from '../useScreenPin'
 
@@ -10,8 +12,8 @@ const { toggle, boxClass } = useScreenPin()
 
 <template>
   <Flex dir="col" align="cc" class="flex-1 rounded border border-gray-200 bg-gray-100/70 p-3">
-    <Flex dir="col" gap="2" class="w-full max-w-[38rem] flex-1 rounded-xl border-2 border-gray-800 bg-white p-3.5 shadow-sm">
-      <div class="text-[1.1rem] font-extrabold text-gray-900">1:1 고객 문의 상세 (APP-16)</div>
+    <Flex dir="col" gap="1.5" class="w-full max-w-[38rem] flex-1 rounded-xl border-2 border-gray-800 bg-white p-3.5 shadow-sm">
+      <CustomerTopBar title="1:1 고객 문의 상세" :show-back="true" back-label="← 목록" :show-home="true" />
 
       <Flex
         align="bwc"
@@ -23,7 +25,7 @@ const { toggle, boxClass } = useScreenPin()
         <Flex align="sc" gap="1.5">
           <StoryboardPin description="1" :inline="false" />
           <span class="rounded bg-emerald-100 px-1.5 py-0.5 font-bold text-emerald-800">답변완료</span>
-          <span class="font-bold">상품 불량/교환</span>
+          <span class="font-bold">중대 불량/누락 신고</span>
         </Flex>
         <span class="font-mono font-bold text-blue-600 underline">주문 A-042 →</span>
       </Flex>
@@ -63,7 +65,7 @@ const { toggle, boxClass } = useScreenPin()
           <span class="text-[0.82rem] text-blue-600">08.11 13:20</span>
         </Flex>
         <p class="text-blue-950">
-          불편을 드려 죄송합니다. B게이트 현장 CS 부스에 실물과 주문번호(A-042)를 제시하시면 즉시 새 상품으로 교환해 드립니다.
+          증빙 사진 확인 완료되었습니다. 부스 운영 중에는 B게이트 현장 교환이 가능하며, 부스 철수 후 확인된 중대 불량 건은 원결제 수단 부분 환불로 처리해 드립니다.
         </p>
       </Flex>
 
@@ -81,6 +83,8 @@ const { toggle, boxClass } = useScreenPin()
         </Flex>
         <div class="rounded bg-gray-100 py-1 text-gray-400">삭제 (잠금)</div>
       </Grid>
+
+      <CustomerBottomDock active-tab="my" :show-tabs="true" :show-pending-bar="true" />
     </Flex>
   </Flex>
 </template>

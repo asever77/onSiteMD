@@ -20,9 +20,9 @@ const { toggle, boxClass } = useScreenPin()
       <div class="mt-1.5 flex flex-wrap gap-1.5 text-[0.95rem]">
         <span class="rounded bg-white/15 px-2 py-0.5">2원화 구조</span>
         <span class="rounded bg-white/15 px-2 py-0.5">필수 3종 회원가입</span>
-        <span class="rounded bg-white/15 px-2 py-0.5">결제 시 GPS + 예외 QR(G-014)</span>
-        <span class="rounded bg-white/15 px-2 py-0.5">현장결제 블러 더미 QR</span>
-        <span class="rounded bg-white/15 px-2 py-0.5">활성 17화면 (APP-05/06 폐지)</span>
+        <span class="rounded bg-white/15 px-2 py-0.5">온라인결제 GPS 체크 (예외 방식 논의중)</span>
+        <span class="rounded bg-white/15 px-2 py-0.5">현장결제 GPS 무관 · 블러 더미 QR</span>
+        <span class="rounded bg-white/15 px-2 py-0.5">활성 15화면 (APP-05/06/08/11 폐지)</span>
       </div>
     </div>
 
@@ -37,16 +37,16 @@ const { toggle, boxClass } = useScreenPin()
       >
         <Flex align="sc" gap="1.5">
           <StoryboardPin description="1" :inline="false" />
-          <span class="text-[1.15rem] font-extrabold text-gray-900">1. 핵심 구매 여정 (6종)</span>
+          <span class="text-[1.15rem] font-extrabold text-gray-900">1. 핵심 구매 여정 (5종)</span>
         </Flex>
         <ul class="space-y-1 text-[1rem] text-gray-700">
-          <li><strong>APP-01</strong> 로그인 · 필수 3종 회원가입</li>
-          <li><strong>APP-02</strong> 행사 홈 (선택 노출 · 현지 오픈)</li>
-          <li><strong>APP-03</strong> MD 상품 목록 (아티스트&gt;굿즈)</li>
-          <li><strong>APP-04</strong> 상품 상세 · 옵션 (판매 재고)</li>
+          <li><strong>APP-01</strong> 로그인 · 회원가입 · 약관모달 (3p)</li>
+          <li><strong>APP-02</strong> 행사 홈 · 전역 현장결제 대기 바</li>
+          <li><strong>APP-03</strong> MD 상품 목록 (단독/합동 분기)</li>
+          <li><strong>APP-04</strong> 상품 상세 · 다중 옵션 · 재고 알림</li>
           <li class="text-gray-400 line-through">APP-05 / APP-06 (TOTP·Pass 폐지)</li>
-          <li><strong>APP-07</strong> 장바구니 · GPS 검증 / 예외 QR</li>
-          <li><strong>APP-08</strong> 주문서 · 듀얼 결제(온라인/현장)</li>
+          <li><strong>APP-07</strong> 장바구니 &amp; 바로 결제 (온라인 GPS/현장)</li>
+          <li class="text-gray-400 line-through">APP-08 (장바구니로 통합 폐지)</li>
         </ul>
       </Flex>
 
@@ -60,16 +60,16 @@ const { toggle, boxClass } = useScreenPin()
       >
         <Flex align="sc" gap="1.5">
           <StoryboardPin description="2" :inline="false" />
-          <span class="text-[1.15rem] font-extrabold text-gray-900">2. 픽업 · 영수증 · 취소 (4종)</span>
+          <span class="text-[1.15rem] font-extrabold text-gray-900">2. 픽업 · 결제 명세 · 취소 (3종)</span>
         </Flex>
         <ul class="space-y-1 text-[1rem] text-gray-700">
-          <li><strong>APP-09</strong> 주문 목록 (현장결제 대기 · #N)</li>
-          <li><strong>APP-10</strong> 주문 상세 · 블러 QR ↔ 교환 QR</li>
-          <li><strong>APP-11</strong> 국/영문 전자영수증 (판매세 분리)</li>
-          <li><strong>APP-12</strong> 주문 취소 신청 (패킹 시 잠금)</li>
+          <li><strong>APP-09</strong> 픽업 QR 리스트 · 현장대기 개별목록</li>
+          <li><strong>APP-10</strong> 주문·결제 상세 · QR · 퀵 재주문 (3p)</li>
+          <li class="text-gray-400 line-through">APP-11 (별도 영수증 → APP-10 통합 폐지)</li>
+          <li><strong>APP-12</strong> 주문 취소 신청 (QR 스캔 전까지)</li>
         </ul>
         <div class="mt-auto rounded border border-blue-200 bg-blue-50 p-2 text-[0.95rem] text-blue-900">
-          <strong>현장 교환·환불:</strong> 수령 완료 후 현장 스태프(ADMIN-06 ④) 처리 결과를 APP-10/11에 실시간 반영
+          <strong>현장 교환·환불:</strong> 수령 완료 후 현장 스태프(ADMIN-06 ③) 처리 결과를 APP-10에 실시간 반영
         </div>
       </Flex>
 

@@ -13,16 +13,16 @@
         "screenId": "APP_TOC",
         "pageTitle": "표지 · 사용자(Front-Office) 화면 목차",
         "badge": "v1.0 확정",
-        "screenState": "2원화 · 결제 시 GPS/예외 QR · 듀얼 결제(블러 더미 QR) · 활성 17화면"
+        "screenState": "2원화 · 온라인결제 GPS 체크 · 현장결제 GPS 무관(전역 상시 바) · 활성 15화면 (APP-05/06/08/11 폐지)"
       },
       "description": {
-        "updateCode": "1.0_261219",
+        "updateCode": "1.0_261220",
         "page": 1,
         "specs": [
           {
             "no": "개요",
             "element": "문서 목적",
-            "description": "공연장·팝업스토어 현장 방문 국내·해외 팬이 사용하는 **사용자 페이지(`apps/customer`) v1.0** 화면설계서.\n`08-customer-spec.md` 및 `07-admin-spec.md` v1.0 정책과 100% 동기화."
+            "description": "공연장·팝업스토어 현장 방문 국내·해외 팬이 사용하는 **사용자 페이지(`apps/customer`) v1.0** 화면설계서.\n`01-customer-spec.md` 및 `02-admin-spec.md` v1.0 정책과 100% 동기화."
           },
           {
             "no": "정책",
@@ -30,21 +30,21 @@
             "description": [
               "**① 필수 3종 회원가입**: `이름 · 이메일 · 휴대폰번호` 필수 (국내 SMS 인증 배제).",
               "**② 선택 노출 · 현지 당일 오픈**: 관리자 `ON` 행사만 표시, 행사 `timezone` 당일(`eventDate`)만 오픈.",
-              "**③ 결제 시 GPS 검증 + 예외 요청 QR**: 반경 실패 시 `G-014` 예외 QR → 스태프 스캔 1인 승인.",
-              "**④ 듀얼 결제 & 블러 더미 QR**: 현장결제 대기 시 블러 더미 QR + 코드(`A-042`) 오버레이 → 결제완료 즉시 실제 QR 전환.",
+              "**③ 온라인결제 전용 GPS 체크**: 온라인 결제 시 GPS 반경 검증 → 실패 시 **GPS 예외 요청 *(요청·승인 방식 미정 · 논의 필요)***.",
+              "**④ 현장결제 GPS 무관 & 블러 더미 QR**: 현장결제는 GPS 체크 없이 바로 진행 → 블러 더미 QR + 코드(`A-042`) 오버레이 → 결제완료 즉시 실제 QR 전환.",
               "**⑤ 판매 재고 노출 & 가변 세율**: `saleStock` 기준 실시간 품절 (`holdStock` 미노출), 행사 고정 통화·`salesTaxRate` 적용.",
-              "**⑥ 폐지 화면**: 구 `APP-05`(30초 TOTP 스캔) · `APP-06`(Purchase Pass) 완전 폐지 (번호 체계 유지)."
+              "**⑥ 폐지 화면**: 구 `APP-05`(TOTP) · `APP-06`(Pass) · `APP-08`(주문서 → `APP-07` 통합) · `APP-11`(별도 영수증 → `APP-10` 통합) 폐지 (번호 체계 유지)."
             ]
           },
           {
             "no": "1",
-            "element": "핵심 구매 여정 (6종)",
-            "description": "`APP-01` 로그인/회원가입 → `APP-02` 행사 홈 → `APP-03` 상품 목록 → `APP-04` 상품 상세 → `APP-07` 장바구니/GPS → `APP-08` 주문서/듀얼 결제."
+            "element": "핵심 구매 여정 (5종)",
+            "description": "`APP-01` 로그인/회원가입/약관모달(3p) → `APP-02` 행사 홈 · 전역 현장대기 바 → `APP-03` 상품 목록 → `APP-04` 상품 상세(다중옵션·재고알림) → `APP-07` 장바구니 & 바로 결제(구 APP-08 통합)."
           },
           {
             "no": "2",
-            "element": "픽업 · 영수증 · 취소 (4종)",
-            "description": "`APP-09` 주문 목록 → `APP-10` 주문 상세(블러 오버레이/교환 QR) → `APP-11` 국/영 전자영수증 → `APP-12` 주문 취소."
+            "element": "픽업 · 결제 명세 · 취소 (3종)",
+            "description": "`APP-09` 픽업 QR 리스트 & 현장대기 개별목록 → `APP-10` 주문·결제 상세(진행 QR · 퀵 재주문 · 종료 주문상세, 3p) → `APP-12` 주문 취소(QR 스캔 전까지)."
           },
           {
             "no": "3",
@@ -58,7 +58,7 @@
           "items": [
             {
               "label": "기준 문서",
-              "text": "`docs/08-customer-spec.md` (v1.0) · `docs/04-api-contract.md` (v1.0)."
+              "text": "`docs/01-customer-spec.md` (v1.0) · `docs/03-tech-and-api.md` (v1.0)."
             },
             {
               "label": "타깃 디바이스",
@@ -69,30 +69,118 @@
       }
     },
     {
+      "id": "slide-app-flow",
+      "flow": null,
+      "content": {
+        "screenId": "APP_FLOW",
+        "pageTitle": "전체 서비스 핵심 프로세스 플로우 (User Flow 확장판)",
+        "badge": "v1.0 확정",
+        "screenState": "결제 버튼 2종(온라인: GPS 체크 / 현장: GPS 무관) → QR 스캔 즉석 픽업 · 2탭 교환/환불"
+      },
+      "description": {
+        "updateCode": "1.0_261220",
+        "page": 2,
+        "specs": [
+          {
+            "no": "개요",
+            "element": "전체 프로세스 요약",
+            "description": "구 v3.3(30초 TOTP QR · 2h Pass · 5분 Soft Lock)에서 개편된 **v1.0 확정 서비스 2원화 전체 플로우**.\n**결제 버튼이 `[온라인 결제]`와 `[현장 결제]` 2개로 분기**되며, 온라인 결제 시에만 GPS를 체크합니다."
+          },
+          {
+            "no": "1",
+            "element": "가입 · 행사 선택 · 탐색",
+            "description": "**필수 3종(`이름·이메일·휴대폰번호`)** 가입(SMS 인증 배제) → 관리자 `노출(ON)` 행사 중 **현지 타임존 당일(`eventDate`)**만 오픈 → `판매 재고(saleStock)` 기준 MD 탐색·장바구니 담기(재고 미차감)."
+          },
+          {
+            "no": "2",
+            "element": "결제 버튼 2종 분기",
+            "description": "장바구니 & 바로 결제(`APP-07`, 구 `APP-08` 통합) 한 화면에서 약관 동의 후 결제 버튼이 **`① 온라인 결제`**와 **`② 현장 결제`** 2개로 분기.\n• **온라인 결제**: GPS 체크 후 PG 결제 진행 → `APP-10` 교환 QR 직행.\n• **현장 결제**: **GPS와 상관없이** 바로 `APP-10` 코드(`A-042`) 직행 & **전역 하단 주황색 리마인드 바** 상시 노출."
+          },
+          {
+            "no": "3",
+            "element": "① 온라인결제 (GPS 체크 · 예외 미정)",
+            "description": "온라인 결제 클릭 시 기기 GPS 반경(300m) 서버 검증.\n• **통과**: 통화별 카드 PG 승인(현지 판매세율 적용) → `판매 재고` 원자적 차감 + 결제순번(`#N`) + 실제 1회성 교환 QR 발급 *(실패/품절 시 자동 망취소·장바구니 복귀)*.\n• **실패/오류**: **GPS 예외 요청** *(※ 요청·승인 방법은 현재 미정, 추후 논의 필요)*."
+          },
+          {
+            "no": "4",
+            "element": "② 현장결제 (GPS 무관 · 블러 QR)",
+            "description": "**GPS 체크 없이** `PAYMENT_PENDING` 생성(재고 미차감, `pickupQrToken: null`) → `APP-10`에 **블러 더미 QR 배경 + 현장결제 코드(`A-042`) 오버레이** 표시 → 스태프 `ADMIN-06 ①` `[결제완료]` 시 `판매 재고` 차감·`#N` 부여 & 실제 교환 QR 즉시 활성화."
+          },
+          {
+            "no": "5",
+            "element": "픽업 대기 · QR 스캔 전 취소",
+            "description": "`ADMIN-07` 결제순 구간 호출 푸시(`1~100번`). **결제 완료(`PAID`) 후 스태프가 부스에서 QR을 스캔하기 전까지** `APP-12`에서 온라인 전체/부분 취소 가능(원승인 PG 환불 + `판매 재고` 원복). 스태프 QR 스캔 순간 취소 즉시 잠금."
+          },
+          {
+            "no": "6",
+            "element": "QR 즉석 픽업 · 현장 교환/환불 · 마감",
+            "description": "결제순 호출 알림(`APP-18`) 수신 후 부스 방문 → `APP-10` 오프라인 교환 QR 제시 → `ADMIN-06 ②` 스태프 카메라 스캔(취소 잠금 · 즉석 품목 꺼내 전달 · `PICKED_UP` 1회성 만료) 및 `APP-10` 결제·환불 명세 확인.\n사후 불량/사이즈 교환·환불은 **`ADMIN-06 ③`/`ADMIN-05` 2탭 1:1 행 UI**, 현지 마감 초과 시 미수령 일괄 마감."
+          }
+        ],
+        "feedback": {
+          "label": "Dev / Open Issue",
+          "updatedAt": "2026-12-20",
+          "items": [
+            {
+              "label": "논의 필요 (미정)",
+              "text": "온라인결제 GPS 실패/오류 시 **GPS 예외 요청 및 현장 승인 방식**은 팀 논의 후 최종 확정."
+            },
+            {
+              "label": "실시간 이벤트",
+              "text": "`ONSITE_PAYMENT_CONFIRMED`, `ORDER_STATUS_CHANGED`, `INVENTORY_UPDATED`, `EVENT_VISIBILITY_UPDATED`, `URGENT_NOTICE_UPDATED`."
+            }
+          ]
+        }
+      }
+    },
+    {
       "id": "slide-app-01",
       "flow": {
         "title": "User Flow",
         "nodes": [
-          { "type": "pill", "label": "사용자 페이지\n최초 접속" },
-          { "type": "step", "label": "APP-01\n로그인 / 가입 선택", "active": true, "branch": "OS 언어 자동감지" },
-          { "type": "decision", "label": "비회원\n둘러보기?", "noBadge": "Guest", "noText": "APP-02 이동\n(결제 시 로그인 유도)", "nextLabel": "로그인/가입" },
-          { "type": "decision", "label": "필수 3종 정보\n입력 완료?", "noBadge": "최초 가입", "noText": "이름·이메일·휴대폰\n입력 모달", "nextLabel": "완료" },
-          { "type": "pill", "label": "APP-02\n행사 홈 진입" }
+          {
+            "type": "pill",
+            "label": "사용자 페이지\n최초 접속"
+          },
+          {
+            "type": "step",
+            "label": "APP-01-01\n로그인 진입 선택",
+            "active": true,
+            "branch": "소셜 / 이메일 로그인 / 이메일 회원가입"
+          },
+          {
+            "type": "decision",
+            "label": "로그인 방식\n선택",
+            "noBadge": "이메일",
+            "noText": "APP-01-02 이동\n(로그인·회원가입 분리)",
+            "nextLabel": "소셜 로그인"
+          },
+          {
+            "type": "decision",
+            "label": "소셜 기존 회원\n여부 판별",
+            "noBadge": "최초 가입",
+            "noText": "이름·이메일·휴대폰\n3종 입력 (비번 없음)",
+            "nextLabel": "기존 회원"
+          },
+          {
+            "type": "pill",
+            "label": "APP-02\n행사 홈 진입"
+          }
         ]
       },
       "content": {
         "screenId": "APP_01_01",
-        "pageTitle": "APP-01 스플래시 · 로그인 · 필수 3종 회원가입",
-        "screenState": "로그인 기본 / 최초 가입 3종 입력 / 정지 계정 차단"
+        "pageTitle": "APP-01 (1/3) 스플래시 · 로그인 진입 · 소셜 최초 가입",
+        "screenState": "소셜(자동 판별) / 이메일 로그인·회원가입 분리 / 소셜 3종 입력 / 정지 차단"
       },
       "description": {
-        "updateCode": "1.0_261219",
-        "page": 2,
+        "updateCode": "1.0_261220",
+        "page": 3,
         "specs": [
           {
             "no": "UX",
             "element": "화면 구성",
-            "description": "국내·해외 팬 진입 화면. **국내 SMS 본인인증 배제**하되 현장 CS·결제순 푸시·GPS 예외 연동을 위해 **필수 3종(`이름·이메일·휴대폰번호`)** 수집."
+            "description": "국내·해외 팬 진입 화면. **소셜 로그인**은 인증 후 기존/신규를 자동 판별(신규만 3종 입력)하고, **이메일 계정**은 미가입 여부를 미리 알 수 없으므로 **`이메일 로그인`**과 **`이메일 회원가입`**을 별도 버튼으로 명확히 분리."
           },
           {
             "no": "1",
@@ -101,32 +189,223 @@
           },
           {
             "no": "2",
-            "element": "소셜 / 이메일 로그인",
-            "description": "Google · Apple(iOS 필수) · Kakao 소셜 로그인 및 이메일 로그인 제공. 해외 로밍 팬 SMS 인증 미요구 문구 명시."
+            "element": "소셜 로그인 (자동 판별)",
+            "description": "Google · Apple(iOS 필수) · Kakao OAuth 로그인. 비밀번호 없이 소셜 고유 ID로 기존 회원 여부 자동 확인(기존 회원 → 즉시 `APP-02`, 신규 → `5`번 3종 입력)."
           },
           {
             "no": "3",
-            "element": "비회원 둘러보기",
-            "description": "Guest 모드로 `APP-02~04` 탐색·실시간 품절 조회 가능. `APP-07` `[결제하기]` 클릭 시 `APP-01`로 이동 후 복귀."
+            "element": "이메일 로그인 · 회원가입 분리",
+            "description": "이메일 계정은 가입 여부를 사전 판별할 수 없으므로 **`[이메일 로그인]`**과 **`[이메일 회원가입]`**을 별개 버튼으로 분리. 클릭 시 `APP_01_02`의 해당 화면으로 이동."
           },
           {
             "no": "4",
-            "element": "필수 3종 정보 입력",
-            "relatedNos": ["4-1"],
-            "description": "최초 가입 시 **이름(2~50자)** · **이메일** · **국가번호+휴대폰번호**(SMS 인증 없음) 필수 입력.\n`4-1` `ADMIN-11` 연동 국/영 약관(결제 시 GPS 위치 확인 및 필수 3종 수집 고지) 동의 필수."
+            "element": "비회원 둘러보기",
+            "description": "Guest 모드로 `APP-02~04` 탐색·실시간 품절 조회 가능. `APP-07` 결제 시도 시 `APP-01`로 이동 후 복귀."
           },
           {
             "no": "5",
+            "element": "소셜 최초 가입 (필수 3종)",
+            "relatedNos": [
+              "5-1"
+            ],
+            "description": "소셜 최초 가입 시에만 비밀번호 없이 **이름(2~50자)** · **이메일**(소셜 제공 시 자동 채움) · **국가번호+휴대폰번호**(SMS 인증 없음) 필수 입력.\n`5-1` `ADMIN-11` 연동 국/영 약관(서비스 이용약관 · 개인정보 수집/이용) 동의 필수. 각 `[보기 >]` 클릭 시 **`APP_01_03` 약관 전문보기 모달** 오픈."
+          },
+          {
+            "no": "6",
             "element": "정지 계정 차단 모달",
             "description": "`ADMIN-08`에서 이용 정지(`SUSPENDED`)된 계정 로그인 시 진입 차단 및 고객센터 안내 출력."
           }
         ],
         "feedback": {
           "label": "Dev / API",
-          "updatedAt": "2026-12-19",
+          "updatedAt": "2026-12-20",
           "items": [
-            { "label": "API", "text": "`POST /api/v1/auth/social/{provider}`, `POST /api/v1/auth/complete-profile`." },
-            { "label": "검증", "text": "`zod` 스키마로 이메일·휴대폰 형식 검증, 공백 자동 trim." }
+            {
+              "label": "API",
+              "text": "`POST /api/v1/auth/social/{provider}` (응답에 `isNewUser` 포함), `POST /api/v1/auth/complete-profile`."
+            },
+            {
+              "label": "검증",
+              "text": "`zod` 스키마로 이름·이메일·휴대폰 형식 검증, 공백 자동 trim."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "slide-app-01-email",
+      "flow": {
+        "title": "User Flow",
+        "nodes": [
+          {
+            "type": "pill",
+            "label": "APP_01_01\n이메일 버튼 클릭"
+          },
+          {
+            "type": "decision",
+            "label": "진입 경로",
+            "noBadge": "신규 회원",
+            "noText": "이메일 회원가입\n(이메일·비번·이름·폰)",
+            "nextLabel": "기존 회원"
+          },
+          {
+            "type": "step",
+            "label": "APP-01-02\n이메일 로그인 / 가입",
+            "active": true,
+            "branch": "비밀번호 검증 · 찾기"
+          },
+          {
+            "type": "decision",
+            "label": "인증 / 가입\n성공?",
+            "noBadge": "실패",
+            "noText": "오류 안내 또는\n비밀번호 재설정",
+            "nextLabel": "성공"
+          },
+          {
+            "type": "pill",
+            "label": "APP-02\n행사 홈 진입"
+          }
+        ]
+      },
+      "content": {
+        "screenId": "APP_01_02",
+        "pageTitle": "APP-01 (2/3) 이메일 로그인 · 이메일 회원가입 · 비밀번호 찾기",
+        "screenState": "이메일 로그인(비번 입력) / 비밀번호 재설정 / 이메일 회원가입(비번+필수 3종)"
+      },
+      "description": {
+        "updateCode": "1.0_261220",
+        "page": 4,
+        "specs": [
+          {
+            "no": "UX",
+            "element": "이메일 전용 인증 분리",
+            "description": "소셜 로그인과 달리 이메일 계정은 **기존 회원(`이메일 로그인`)**과 **신규 회원(`이메일 회원가입`)** 화면을 명확히 분리. 비밀번호 입력·확인 및 비밀번호 찾기 플로우 완비."
+          },
+          {
+            "no": "1",
+            "element": "이메일 · 비밀번호 입력",
+            "description": "가입된 이메일 주소와 비밀번호 입력(보기/숨김 토글). 불일치 시 계정 존재 여부 유추 방지를 위해 통합 에러 메시지(`이메일 또는 비밀번호가 올바르지 않습니다`) 표시."
+          },
+          {
+            "no": "2",
+            "element": "로그인 실행 · 화면 전환",
+            "description": "`[이메일로 로그인]` 성공 시 `APP-02` 행사 홈 진입(정지 계정은 차단 모달). 하단에서 `비밀번호 찾기` 모달 오픈 또는 `이메일 회원가입` 화면으로 상호 전환."
+          },
+          {
+            "no": "3",
+            "element": "비밀번호 찾기 (재설정)",
+            "description": "가입 이메일 입력 시 **30분 유효 비밀번호 재설정 링크** 메일 발송. 소셜 전용으로 가입된 이메일인 경우 해당 소셜 로그인(Google/Apple/Kakao) 이용 안내."
+          },
+          {
+            "no": "4",
+            "element": "계정 정보 (이메일 · 비번 · 확인)",
+            "description": "이메일 형식 검증 및 `[중복확인]` 버튼(기존 이메일/소셜 중복 안내). **비밀번호**(영문·숫자·특수문자 조합 8~20자) 및 **비밀번호 확인** 실시간 일치 검증."
+          },
+          {
+            "no": "5",
+            "element": "회원 필수 정보 (이름 · 휴대폰 · 약관)",
+            "relatedNos": [
+              "5-1"
+            ],
+            "description": "소셜 가입과 동일하게 **이름(2~50자)** · **국가번호+휴대폰번호(SMS 인증 없음)** 필수 수집.\n`5-1` `ADMIN-11` 국/영 약관(이용약관 · 개인정보) 동의 완료 시 가입 및 자동 로그인 후 `APP-02` 진입. 각 `[보기 >]` 클릭 시 **`APP_01_03` 약관 전문보기 모달** 오픈."
+          }
+        ],
+        "feedback": {
+          "label": "Dev / API",
+          "updatedAt": "2026-12-20",
+          "items": [
+            {
+              "label": "API",
+              "text": "`POST /api/v1/auth/email/login`, `POST /api/v1/auth/email/signup`, `GET /api/v1/auth/email/check`, `POST /api/v1/auth/password/reset-request`."
+            },
+            {
+              "label": "보안",
+              "text": "비밀번호 `bcrypt`/`Argon2` 해시 저장, 로그인 5회 연속 실패 시 10분 잠금 또는 재설정 유도."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "slide-app-01-terms",
+      "flow": {
+        "title": "User Flow",
+        "nodes": [
+          {
+            "type": "pill",
+            "label": "약관 [보기 >] 클릭\n(APP-01 / 07 / 19)"
+          },
+          {
+            "type": "step",
+            "label": "APP-01-03\n약관·개인정보 모달",
+            "active": true,
+            "branch": "ADMIN-11 국/영 연동"
+          },
+          {
+            "type": "decision",
+            "label": "하단 버튼 선택",
+            "noBadge": "닫기 / ✕",
+            "noText": "동의 상태 유지 후\n이전 화면 복귀",
+            "nextLabel": "동의하고 닫기"
+          },
+          {
+            "type": "pill",
+            "label": "해당 체크박스\n자동 ON · 복귀"
+          }
+        ]
+      },
+      "content": {
+        "screenId": "APP_01_03",
+        "pageTitle": "APP-01 (3/3) 공통 모달 — 이용약관 · 개인정보 수집/이용 전문",
+        "screenState": "공통 모달 (회원가입 APP-01 · 장바구니/결제 APP-07 · 설정 APP-19 재사용)"
+      },
+      "description": {
+        "updateCode": "1.0_261220",
+        "page": 5,
+        "specs": [
+          {
+            "no": "UX",
+            "element": "공통 약관 모달 구조",
+            "description": "회원가입(`APP_01_01`/`02`), 장바구니·결제(`APP_07_01`), 설정(`APP_19_01`)에서 `[보기 >]` 클릭 시 열리는 **공통 전문보기 모달**. `ADMIN-11` 약관 CMS와 실시간 동기화."
+          },
+          {
+            "no": "1",
+            "element": "모달 헤더 · 탭 전환",
+            "description": "현재 사용자 언어(`KO/EN`) 기준 자동 표시. 상단 3탭(`서비스 이용약관` | `개인정보 동의` | `수령·교환 규정`)으로 모달을 닫지 않고 상호 전환 가능."
+          },
+          {
+            "no": "2",
+            "element": "서비스 이용약관 본문",
+            "description": "버전·시행일 배지와 스크롤 가능 본문 출력. 현지 타임존 당일 오픈, 고정 통화·판매세, 온라인(GPS)/현장결제(GPS 무관 · 미결제 시 재고 미확보), QR 스캔 전 취소 및 당일 미수령 마감 정책 명시."
+          },
+          {
+            "no": "3",
+            "element": "하단 고정 CTA (상황별 분기)",
+            "description": "가입(`APP-01`)·결제(`APP-07`) 화면에서 호출 시 `[닫기]` / **`[동의하고 닫기]`**(클릭 시 해당 필수 약관 체크박스 자동 ON). 설정(`APP-19`) 단순 열람 시에는 `[확인]` 버튼만 표시."
+          },
+          {
+            "no": "4",
+            "element": "개인정보 수집·이용 요약표",
+            "description": "① **필수 3종(`이름·이메일·휴대폰번호`, SMS 인증 미수집)**, ② **온라인결제 시 기기 GPS 위·경도(반경 검증 1회 확인 · 상시 추적 없음 · 현장결제 미수집)**, ③ 수집 목적, ④ 보유 기간(탈퇴 시 즉시 파기 · 거래 기록 5년)을 표로 명확히 고지."
+          },
+          {
+            "no": "5",
+            "element": "동의 거부 권리 & 자동 체크",
+            "description": "필수 항목 동의 거부 권리 및 서비스 제한 안내 고지. `[동의하고 닫기]` 클릭 시 부모 화면의 개인정보 필수 동의 체크박스를 자동으로 체크하고 모달 닫기."
+          }
+        ],
+        "feedback": {
+          "label": "Dev / API",
+          "updatedAt": "2026-12-20",
+          "items": [
+            {
+              "label": "API",
+              "text": "`GET /api/v1/terms?locale=KO|EN` (`ADMIN-11` CMS 최신 버전·시행일·Markdown/HTML 본문 반환)."
+            },
+            {
+              "label": "접근성",
+              "text": "모달 오픈 시 배경 스크롤 잠금, `ESC` 키 및 딤드(Backdrop) 클릭으로 닫기, 포커스 트랩 적용."
+            }
           ]
         }
       }
@@ -136,20 +415,37 @@
       "flow": {
         "title": "User Flow",
         "nodes": [
-          { "type": "pill", "label": "APP-01\n로그인 완료" },
-          { "type": "step", "label": "APP-02\n행사 홈 & 탐색", "active": true, "branch": "노출(ON) 행사만 표시" },
-          { "type": "decision", "label": "현지 타임존 기준\n오늘이 eventDate?", "noBadge": "예정/종료", "noText": "상품 미오픈\n일정 안내 모달", "nextLabel": "당일 오픈" },
-          { "type": "pill", "label": "APP-03\nMD 상품 목록" }
+          {
+            "type": "pill",
+            "label": "APP-01\n로그인 완료"
+          },
+          {
+            "type": "step",
+            "label": "APP-02\n행사 홈 & 탐색",
+            "active": true,
+            "branch": "노출(ON) 행사만 표시"
+          },
+          {
+            "type": "decision",
+            "label": "현지 타임존 기준\n오늘이 eventDate?",
+            "noBadge": "예정/종료",
+            "noText": "상품 미오픈\n일정 안내 모달",
+            "nextLabel": "당일 오픈"
+          },
+          {
+            "type": "pill",
+            "label": "APP-03\nMD 상품 목록"
+          }
         ]
       },
       "content": {
         "screenId": "APP_02_01",
         "pageTitle": "APP-02 행사 홈 & 탐색",
-        "screenState": "관리자 선택 노출(ON) · 현지 타임존 당일 오픈 · 진행 중 주문 퀵 배너"
+        "screenState": "관리자 선택 노출(ON) · 현지 당일 오픈 · 전역 현장결제 대기 바 · 4탭(픽업 QR)"
       },
       "description": {
-        "updateCode": "1.0_261219",
-        "page": 3,
+        "updateCode": "1.0_261220",
+        "page": 6,
         "specs": [
           {
             "no": "UX",
@@ -163,8 +459,8 @@
           },
           {
             "no": "2",
-            "element": "진행 중 주문 퀵 배너",
-            "description": "`PAYMENT_PENDING` ~ `READY` 주문 보유 시 최상단 고정 노출 (`현장결제 대기 A-042` 또는 `결제순번 #15 픽업 준비 완료` → 탭 시 `APP-10` 직행)."
+            "element": "전역 최하단 현장결제 대기 바 (하단 메뉴 아래 고정)",
+            "description": "`PAYMENT_PENDING`(미결제 현장결제 대기) 1건 이상 시 **`APP-01`(로그인)·`APP-10`(코드 화면 자체)을 제외한 모든 페이지의 최하단(하단 4탭·CTA보다 아래)**에 고정 영역 차지 (`safe-area-inset-bottom` 패딩 포함, 본문 자동 여백 확보).\n• **1건**: 클릭 시 `APP-10` 코드(`A-042`) 직행 / **2건+**: `APP-09` 우측 **현장결제 대기 개별 목록** 오픈.\n• 데스크 결제 완료 즉시 바가 사라지고 바로 위 `[픽업 QR]` 탭이 초록색으로 활성화."
           },
           {
             "no": "3",
@@ -174,21 +470,29 @@
           {
             "no": "4",
             "element": "예정 / 종료 행사 카드",
-            "relatedNos": ["4-1"],
+            "relatedNos": [
+              "4-1"
+            ],
             "description": "`D-N 오픈 예정` 또는 `종료` 배지 표시.\n`4-1` 클릭 시 상품 미진입, **\"행사 당일(YYYY.MM.DD, 현지시간)에 상품이 오픈됩니다\"** 안내 모달 표시."
           },
           {
             "no": "5",
-            "element": "하단 고정 4탭",
-            "description": "`홈(APP-02)` · `상품(APP-03)` · `주문(APP-09)` · `마이(APP-13)` 고정 네비게이션."
+            "element": "하단 고정 4탭 (픽업 QR: 결제완료·수령완료 전용)",
+            "description": "`홈(APP-02)` · `장바구니(APP-07, 수량 배지)` · **`픽업 QR(결제완료·수령완료)`** · `마이(APP-13)`.\n• **픽업 대기 0건**: 차분한 비활성 톤 *(클릭 시 `APP-09` 빈 상태 + 수령완료/홈 이동)*\n• **픽업 대기 1건**: 컬러 하이라이트 + 배지 → 클릭 시 **`APP-10` 교환 QR 직행**\n• **픽업 대기 2건+**: 컬러 하이라이트 + 건수 배지 → **`APP-09` 픽업 QR 리스트**(`픽업 대기` / `수령완료`) 오픈"
           }
         ],
         "feedback": {
           "label": "Dev / API",
           "updatedAt": "2026-12-19",
           "items": [
-            { "label": "API", "text": "`GET /api/v1/events` (`isVisibleToUser: true`, `timezone`, `isOpenToday`, `currency`, `salesTaxRate`)." },
-            { "label": "실시간", "text": "`EVENT_VISIBILITY_UPDATED` 수신 시 행사 노출 리스트 즉시 갱신." }
+            {
+              "label": "API",
+              "text": "`GET /api/v1/events` (`isVisibleToUser: true`, `timezone`, `isOpenToday`, `currency`, `salesTaxRate`)."
+            },
+            {
+              "label": "실시간",
+              "text": "`EVENT_VISIBILITY_UPDATED` 수신 시 행사 노출 리스트 즉시 갱신."
+            }
           ]
         }
       }
@@ -198,10 +502,24 @@
       "flow": {
         "title": "User Flow",
         "nodes": [
-          { "type": "pill", "label": "APP-02\n당일 행사 선택" },
-          { "type": "step", "label": "APP-03\nMD 상품 목록", "active": true, "branch": "INVENTORY_UPDATED\n실시간 품절" },
-          { "type": "step", "label": "카테고리 필터\n(아티스트 > 굿즈)" },
-          { "type": "pill", "label": "APP-04 상세 /\nAPP-07 장바구니" }
+          {
+            "type": "pill",
+            "label": "APP-02\n당일 행사 선택"
+          },
+          {
+            "type": "step",
+            "label": "APP-03\nMD 상품 목록",
+            "active": true,
+            "branch": "INVENTORY_UPDATED\n실시간 품절"
+          },
+          {
+            "type": "step",
+            "label": "카테고리 필터\n(아티스트 > 굿즈)"
+          },
+          {
+            "type": "pill",
+            "label": "APP-04 상세 /\nAPP-07 장바구니"
+          }
         ]
       },
       "content": {
@@ -211,7 +529,7 @@
       },
       "description": {
         "updateCode": "1.0_261219",
-        "page": 4,
+        "page": 7,
         "specs": [
           {
             "no": "UX",
@@ -230,13 +548,15 @@
           },
           {
             "no": "3",
-            "element": "2단 카테고리 필터",
-            "description": "**1차(아티스트)** 탭(단독 행사 시 자동 숨김) + **2차(굿즈: 전체/응원봉/의류/포토카드/잡화)** 가로 스크롤 칩."
+            "element": "2단 카테고리 필터 (단독 숨김 / 합동 노출)",
+            "description": "• **1차 아티스트 탭**: `ADMIN-02`에서 행사에 연결된 참여 아티스트 기준. **단독 행사(1팀)는 1차 탭 자동 숨김**, **합동 행사(2팀 이상)는 `전체 · 아티스트별 · 공통 MD` 자동 노출**.\n• **2차 공용 굿즈 칩**: `전체 · 응원봉 · 의류 · 포토카드` 등 실제 상품이 등록된 분류만 자동 노출."
           },
           {
             "no": "4",
             "element": "MD 상품 카드 & 품절 상태",
-            "relatedNos": ["4-1"],
+            "relatedNos": [
+              "4-1"
+            ],
             "description": "1번 대표 썸네일, 국/영 상품명, 고정 통화 가격, `1인 최대 N개` 배지.\n`4-1` **`saleStock === 0` 또는 `isForceSoldout`** 시 반투명 딤 + `SOLD OUT` 즉시 전환. `진열만` 상품은 구매 불가 배지."
           },
           {
@@ -249,8 +569,14 @@
           "label": "Dev / API",
           "updatedAt": "2026-12-19",
           "items": [
-            { "label": "API", "text": "`GET /api/v1/events/{eventId}/products`." },
-            { "label": "실시간", "text": "`INVENTORY_UPDATED`, `URGENT_NOTICE_UPDATED` 수신 시 즉시 UI 반영." }
+            {
+              "label": "API",
+              "text": "`GET /api/v1/events/{eventId}/products`."
+            },
+            {
+              "label": "실시간",
+              "text": "`INVENTORY_UPDATED`, `URGENT_NOTICE_UPDATED` 수신 시 즉시 UI 반영."
+            }
           ]
         }
       }
@@ -260,20 +586,36 @@
       "flow": {
         "title": "User Flow",
         "nodes": [
-          { "type": "pill", "label": "APP-03\n상품 카드 탭" },
-          { "type": "step", "label": "APP-04\n상품 상세 & 옵션", "active": true },
-          { "type": "decision", "label": "판매 재고 & 한도\n유효?", "noBadge": "품절/초과", "noText": "옵션 비활성 /\n[+] 버튼 잠금", "nextLabel": "유효" },
-          { "type": "pill", "label": "장바구니 담기\n(재고 미차감)" }
+          {
+            "type": "pill",
+            "label": "APP-03\n상품 카드 탭"
+          },
+          {
+            "type": "step",
+            "label": "APP-04\n상품 상세 & 옵션",
+            "active": true
+          },
+          {
+            "type": "decision",
+            "label": "담기 시 실시간\n재고 · 한도 검증",
+            "noBadge": "품절/부족",
+            "noText": "품절 제외 / 수량 조정\n/ 한도 초과 알림 모달",
+            "nextLabel": "정상"
+          },
+          {
+            "type": "pill",
+            "label": "장바구니 일괄 담기\n(재고 미차감)"
+          }
         ]
       },
       "content": {
         "screenId": "APP_04_01",
-        "pageTitle": "APP-04 상품 상세 & 옵션 선택",
-        "screenState": "현지 마감 시각 고지 · 옵션별 판매 재고 · 1인 한도 스테퍼"
+        "pageTitle": "APP-04 상품 상세 & 다중 옵션 선택",
+        "screenState": "다중 옵션 누적 선택 · 합산 한도 · 담기 시 실시간 품절/수량부족 알림"
       },
       "description": {
-        "updateCode": "1.0_261219",
-        "page": 5,
+        "updateCode": "1.0_261220",
+        "page": 8,
         "specs": [
           {
             "no": "1",
@@ -282,18 +624,18 @@
           },
           {
             "no": "2",
-            "element": "가격 · 세금 · 마감 고지",
-            "description": "행사 고정 통화 판매가 + 세금 표기(`VAT 포함` / `판매세 9.2% 별도`) + **행사 현지 타임존 당일 픽업 마감 시각** 및 *\"현장 수령 전용 · 배송 불가\"* 고지."
+            "element": "가격 · 세금 · 픽업 마감 고지",
+            "description": "행사 고정 통화 판매가 + 세금 표기(`VAT 포함` / `판매세 9.2% 별도`) + **행사 현지 타임존 당일 현장 픽업 마감 시각** 고지 *(현장 픽업 전용 서비스이므로 '배송 불가' 문구 배제)*."
           },
           {
             "no": "3",
-            "element": "옵션 드롭다운",
-            "description": "옵션별 구매 가능 여부 표기. **`saleStock === 0` 옵션은 `SOLD OUT` 표기 및 선택 비활성화** (`holdStock` 미노출)."
+            "element": "다중 옵션 추가 드롭다운",
+            "description": "옵션을 선택할 때마다 하단 `4`번 선택 목록에 행 누적 추가 *(이미 추가된 옵션 재선택 시 중복 안내 토스트)*. **`saleStock === 0` 옵션은 `SOLD OUT` 표기 및 비활성화** (`holdStock` 미노출)."
           },
           {
             "no": "4",
-            "element": "수량 스테퍼 (한도 연동)",
-            "description": "`min(maxPerUser, saleStock)` 도달 시 `[+]` 자동 잠금 + 1인 한도 안내. *\"장바구니 담기 시 재고 미차감\"* 문구 명시."
+            "element": "선택 옵션 리스트 & 개별 수량 (한도 합산)",
+            "description": "추가된 옵션(`M 2개 + L 1개` 등)별 수량 스테퍼(`−`/`+`), 소계, 삭제(`✕`) 제공. **상품의 1인 최대 구매 한도(`maxPerUser`)는 선택한 모든 옵션의 합산 수량 기준으로 검증** *(합산 한도 또는 옵션별 `saleStock` 도달 시 `[+]` 잠금)*. *\"담기 시 재고 미차감\"* 명시."
           },
           {
             "no": "5",
@@ -302,15 +644,27 @@
           },
           {
             "no": "6",
-            "element": "장바구니 담기 CTA",
-            "description": "옵션 선택 시 활성화. 품절 시 `[품절된 상품입니다]`, `진열만` 시 `[구매 불가 상품]` 비활성화."
+            "element": "다중 옵션 일괄 장바구니 담기 CTA",
+            "description": "클릭 시 서버 최신 `saleStock`·장바구니 합산 한도 실시간 재검증 후 일괄 추가 (`총 N개 장바구니 담기`). 전체 품절 시 `[품절된 상품입니다]`, `진열만` 시 `[구매 불가 상품]` 비활성화."
+          },
+          {
+            "no": "7",
+            "element": "담기 시 실시간 품절 · 수량 부족 · 한도 알림",
+            "relatedNos": [
+              "7-1",
+              "7-2"
+            ],
+            "description": "**`7` 품절 발생(`SOLD_OUT`)**: 선택 옵션 중 방금 품절된 항목 표시 + `[품절 제외 후 담기]`(전부 품절이면 `[확인]` + 목록 갱신).\n**`7-1` 수량 부족(`INSUFFICIENT_STOCK`)**: 요청 수량 대비 잔여 `saleStock` 안내(예: 요청 2개 → 가능 1개) + `[가능 수량으로 담기]` 자동 조정.\n**`7-2` 한도 초과**: 기존 장바구니 보유분 합산 시 `maxPerUser` 초과 안내 및 추가 가능 잔여 수량 표시."
           }
         ],
         "feedback": {
           "label": "Dev / API",
           "updatedAt": "2026-12-19",
           "items": [
-            { "label": "재고 정책", "text": "장바구니 단계에서는 재고를 선점·차감하지 않음 (결제 완료 시점 `saleStock` 차감)." }
+            {
+              "label": "재고 정책",
+              "text": "장바구니 단계에서는 재고를 선점·차감하지 않음 (결제 완료 시점 `saleStock` 차감)."
+            }
           ]
         }
       }
@@ -320,123 +674,97 @@
       "flow": {
         "title": "User Flow",
         "nodes": [
-          { "type": "pill", "label": "APP-03/04\n장바구니 진입" },
-          { "type": "step", "label": "APP-07 장바구니\n[결제하기] 클릭", "active": true },
-          { "type": "decision", "label": "GPS 반경 내\n또는 예외 회원?", "noBadge": "실패/오류", "noText": "예외 요청 QR\n(G-014 · 15분)", "nextLabel": "통과" },
-          { "type": "step", "label": "스태프 ADMIN-06\n카메라 스캔 승인", "branch": "GPS_EXEMPTION_APPROVED" },
-          { "type": "pill", "label": "APP-08\n주문서 진입" }
+          {
+            "type": "pill",
+            "label": "하단 [장바구니]\n/ 상품 담기 완료"
+          },
+          {
+            "type": "step",
+            "label": "APP-07\n장바구니 & 바로 결제",
+            "active": true,
+            "branch": "구 APP-08 통합\n금액·세율·약관 동의"
+          },
+          {
+            "type": "decision",
+            "label": "결제 버튼 선택\n(2종 분기)",
+            "noBadge": "② 현장 결제",
+            "noText": "GPS 무관 즉시 발급\nAPP-10 (전역 주황 바)",
+            "nextLabel": "① 온라인 결제"
+          },
+          {
+            "type": "decision",
+            "label": "GPS 반경 통과\n/ 예외 회원?",
+            "noBadge": "실패/오류",
+            "noText": "GPS 예외 요청\n(방식 미정·논의필요)",
+            "nextLabel": "통과"
+          },
+          {
+            "type": "pill",
+            "label": "통화별 PG 승인 →\nAPP-10 교환 QR 직행"
+          }
         ]
       },
       "content": {
         "screenId": "APP_07_01",
-        "pageTitle": "APP-07 장바구니 · 결제 시 GPS 검증 & 예외 요청 QR",
-        "screenState": "단일 결제 CTA / GPS 실패 모달 / 예외 요청 QR(G-014 · 15분 만료)"
+        "pageTitle": "APP-07 장바구니 & 바로 결제 (구 APP-08 통합)",
+        "screenState": "원스톱 결제(주문자·세율·약관 포함) · 온라인(GPS→PG→APP-10) / 현장(GPS 무관→APP-10)"
       },
       "description": {
-        "updateCode": "1.0_261219",
-        "page": 6,
+        "updateCode": "1.0_261220",
+        "page": 9,
         "specs": [
           {
             "no": "UX",
-            "element": "확정 UX ② 반영",
-            "description": "구 `Purchase Pass` 분기 CTA 완전 삭제 → **단일 `[결제하기]` CTA**로 단순화. GPS 실패 시 고객 **`예외 요청 QR(G-014)` → 스태프 카메라 1인 승인** 플로우 제공."
+            "element": "장바구니·주문서 원스톱 통합",
+            "description": "배송지·쿠폰이 없는 현장 픽업 서비스 특성에 맞춰 **구 `APP-08`(주문서)를 `APP-07`로 통합 폐지**. 장바구니 한 화면에서 품목·세금·약관 확인 후 바로 결제하고 **`APP-10`으로 직행**."
           },
           {
             "no": "1",
-            "element": "장바구니 품목 리스트",
-            "description": "`[전체 선택]`/`[선택 삭제]`, 수량 스테퍼(`saleStock`·`maxPerUser` 실시간 재검증). 실시간 품절 시 적색 `품절됨 — 자동 제외` 배지."
+            "element": "주문자 요약 & 장바구니 품목",
+            "description": "가입 시 입력한 필수 3종(`이름·이메일·휴대폰`) 상단 자동 요약 + `[전체 선택]`/`[선택 삭제]`, 수량 스테퍼(`saleStock`·`maxPerUser` 실시간 재검증), 실시간 품절 시 적색 `품절됨 — 자동 제외` 배지."
           },
           {
             "no": "2",
-            "element": "예상 금액 · 판매세 요약",
-            "description": "상품 소계 + 예상 판매세(`salesTaxRate %`) = 최종 예정액. *\"결제 완료 시점 재고 차감\"* 고지."
+            "element": "최종 결제 금액 · 판매세 명세",
+            "description": "행사 고정 통화(`🔒`) 기준 상품 금액(세전) + **현지 판매세(`Sales Tax 9.2%` 또는 `VAT 포함`)** = 최종 결제 금액. *\"결제 완료 시점 재고 차감\"* 고지."
           },
           {
             "no": "3",
-            "element": "단일 [결제하기] CTA",
-            "description": "클릭 시 `gpsEnabled: true`면 기기 GPS 좌표를 서버로 전송해 반경(`300m`) 검증 *(당일 예외 승인 회원은 자동 통과)*."
+            "element": "필수 약관 & 픽업 마감 동의",
+            "description": "구 `APP-08`에서 통합. 당일 현지 픽업 마감 시각(예: `20:00`) 초과 시 미수령 자동 마감 및 `ADMIN-11` 약관 동의 필수 (`[전문보기 >]` 클릭 시 **`APP_01_03` 공통 모달** 오픈)."
           },
           {
             "no": "4",
-            "element": "GPS 실패 모달",
-            "description": "반경 외·기기 오류·권한 거부 시 노출. `[위치 다시 확인]`과 **`[현장 GPS 예외 요청]`** 버튼 제공."
+            "element": "① 온라인 결제 / ② 현장 결제 CTA",
+            "relatedNos": [
+              "4-1"
+            ],
+            "description": "**`4` [온라인 결제]**: 비회원 시 `APP-01` 복귀, 약관 동의 검증 → 행사 `GPS ON`이면 기기 GPS 반경(`300m`) 검증 → 통과 시 **바로 통화별 카드 PG 승인** → `saleStock` 차감·`#N` 발급 후 **`APP-10` 교환 QR 직행**.\n`4-1` **[현장 결제]**: **GPS 체크 없이** `PAYMENT_PENDING` 즉시 생성(재고 미확보 고지) → **`APP-10` 코드(`A-042`) 직행 & 전역 하단 주황색 리마인드 바 활성화**."
           },
           {
             "no": "5",
-            "element": "예외 요청 QR 시트",
-            "relatedNos": ["5-1"],
-            "description": "`[현장 GPS 예외 요청]` 클릭 시 `PENDING` 접수(**15분 자동 만료**). 중앙에 **`예외 요청 QR` + 짧은 코드(`G-014`)** + 잔여 타이머 표시.\n`5-1` 스태프 `ADMIN-06` 스캔 승인 시 **`GPS_EXEMPTION_APPROVED`** 수신(또는 `[새로고침]`)으로 **해당 고객 1명만 `[결제 계속하기]` 활성**."
+            "element": "온라인결제 GPS 실패 모달",
+            "description": "온라인 결제 시 반경 외·기기 오류·권한 거부이면 노출. `[위치 다시 확인]` · `[GPS 예외 요청]` 제공 및 *\"현장 결제는 GPS 없이 이용 가능\"* 안내."
+          },
+          {
+            "no": "6",
+            "element": "GPS 예외 요청 (방식 미정)",
+            "description": "GPS 실패/오류 시 예외 요청 후 승인받는 단계.\n**※ 구체적인 요청·승인 방법(고객 QR 스캔 / 이메일 수동 전달 / 현장결제 전환 유도 등)은 현재 미정으로 팀 논의 필요.**",
+            "updatedAt": "2026-12-20"
           }
         ],
         "feedback": {
-          "label": "Dev / API",
-          "updatedAt": "2026-12-19",
+          "label": "Dev / Open Issue",
+          "updatedAt": "2026-12-20",
           "items": [
-            { "label": "API", "text": "`POST /api/v1/events/{id}/gps/verify`, `POST /api/v1/events/{id}/gps-exemption-requests`, `GET .../gps-exemption-requests/me`." },
-            { "label": "보안", "text": "예외 승인은 해당 행사 당일 · 해당 회원 1명에게만 귀속(SNS 공유 불가)." }
-          ]
-        }
-      }
-    },
-    {
-      "id": "slide-app-08",
-      "flow": {
-        "title": "User Flow",
-        "nodes": [
-          { "type": "pill", "label": "APP-07\nGPS 검증 통과" },
-          { "type": "step", "label": "APP-08 주문서\n결제수단 선택", "active": true },
-          { "type": "decision", "label": "결제 방법?", "noBadge": "현장결제", "noText": "APP-10 블러 QR +\n코드(A-042) 오버레이", "nextLabel": "온라인 카드" },
-          { "type": "step", "label": "통화별 PG 승인\n판매재고 차감 · #N 부여" },
-          { "type": "pill", "label": "APP-10\n실제 교환 QR 활성" }
-        ]
-      },
-      "content": {
-        "screenId": "APP_08_01",
-        "pageTitle": "APP-08 주문서 & 듀얼 결제 (온라인 / 현장결제)",
-        "screenState": "Soft Lock 폐지 · 현지 판매세 계산 · 온라인 PG / 현장결제 분기"
-      },
-      "description": {
-        "updateCode": "1.0_261219",
-        "page": 7,
-        "specs": [
-          {
-            "no": "UX",
-            "element": "화면 구성",
-            "description": "구 Redis 5분 Soft Lock 타이머 폐지. 행사 설정(`ADMIN-02`)에 따라 **온라인 카드결제**와 **현장결제** 듀얼 선택 지원."
-          },
-          {
-            "no": "1",
-            "element": "주문자 & GPS 확인 배지",
-            "description": "필수 3종(`이름·이메일·휴대폰번호`) 자동 채움 + `GPS 확인 완료`(또는 `현장 예외 승인`) 녹색 배지."
-          },
-          {
-            "no": "2",
-            "element": "세전 / 판매세 / 최종 금액",
-            "description": "행사 고정 통화(`🔒`) 기준 공급가액 + **현지 판매세(`Sales Tax 9.2%` 또는 `VAT 10% 포함`)** = 최종 결제액 명세."
-          },
-          {
-            "no": "3",
-            "element": "결제 방법 선택 (듀얼)",
-            "relatedNos": ["3-1"],
-            "description": "**① 온라인 카드결제(PG)**: 승인 즉시 재고 확보 + 교환 QR·결제순번 발급 (간편결제 제외).\n`3-1` **② 현장결제**: 주문번호 발급 후 결제 데스크 방문. **\"결제 완료 전 재고 미확보\"** 적색 강조 고지."
-          },
-          {
-            "no": "4",
-            "element": "필수 약관 및 마감 동의",
-            "description": "당일 현지 픽업 마감 시각 초과 시 미수령 자동 마감 정책 및 `ADMIN-11` 약관 동의 체크."
-          },
-          {
-            "no": "5",
-            "element": "결제 / 주문 확정 CTA",
-            "description": "온라인 → 통화별 PG 어댑터 승인 후 `APP-10`(실제 QR). 현장결제 → `PAYMENT_PENDING` 생성 후 `APP-10`(블러 더미 QR + 코드 오버레이)."
-          }
-        ],
-        "feedback": {
-          "label": "Dev / API",
-          "updatedAt": "2026-12-19",
-          "items": [
-            { "label": "API", "text": "`POST /api/v1/orders/online/prepare`, `POST /api/v1/orders/{id}/confirm`, `POST /api/v1/orders/onsite`." },
-            { "label": "동시성", "text": "PG 승인 확정 시점 `saleStock` 부족이면 자동 망취소 및 장바구니 복귀." }
+            {
+              "label": "API",
+              "text": "`POST /api/v1/events/{id}/gps/verify` (온라인 전용), `POST /api/v1/orders/online/prepare`, `POST /api/v1/orders/{id}/confirm`, `POST /api/v1/orders/onsite`."
+            },
+            {
+              "label": "동시성",
+              "text": "온라인 PG 승인 확정 시점 `saleStock` 부족이면 자동 망취소 및 장바구니 복귀."
+            }
           ]
         }
       }
@@ -446,48 +774,76 @@
       "flow": {
         "title": "User Flow",
         "nodes": [
-          { "type": "pill", "label": "하단 탭 [주문]" },
-          { "type": "step", "label": "APP-09\n주문 목록", "active": true, "branch": "상태 실시간 갱신" },
-          { "type": "decision", "label": "주문 상태?", "noBadge": "현장결제 대기", "noText": "현장결제 코드 보기\n/ 즉시 취소", "nextLabel": "PAID 이상" },
-          { "type": "pill", "label": "APP-10 QR /\nAPP-11 영수증" }
+          {
+            "type": "pill",
+            "label": "하단 [픽업 QR] 2건+\n/ 전역 주황 바 2건+\n/ 마이 [전체 주문]"
+          },
+          {
+            "type": "step",
+            "label": "APP-09\n픽업 QR · 개별 대기 목록",
+            "active": true,
+            "branch": "결제완료·수령완료\nvs 현장대기 분리"
+          },
+          {
+            "type": "decision",
+            "label": "목록 유형?",
+            "noBadge": "현장결제 대기",
+            "noText": "개별 대기 목록\n→ 코드 A-042 보기",
+            "nextLabel": "픽업 QR"
+          },
+          {
+            "type": "pill",
+            "label": "APP-10\nQR · 결제 상세"
+          }
         ]
       },
       "content": {
         "screenId": "APP_09_01",
-        "pageTitle": "APP-09 주문 목록",
-        "screenState": "현장결제 대기 필터 · 결제순번(#N) 배지 · 패킹 취소 잠금"
+        "pageTitle": "APP-09 픽업 QR 리스트 · 현장결제 대기 개별 목록",
+        "screenState": "[픽업 QR] 결제완료·수령완료 전용 / [전역 바] 현장결제 대기 개별 분리 / [마이] 전체 주문"
       },
       "description": {
-        "updateCode": "1.0_261219",
-        "page": 8,
+        "updateCode": "1.0_261220",
+        "page": 10,
         "specs": [
           {
+            "no": "UX",
+            "element": "픽업 QR vs 현장결제 대기 명확 분리",
+            "description": "결제 완료된 **픽업 QR 리스트(`픽업 대기` · `수령완료`)**와 미결제 **현장결제 대기 개별 목록**을 분리해 미결제 건을 픽업 완료로 오해하는 현장 사고를 원천 차단."
+          },
+          {
             "no": "1",
-            "element": "상태 필터 탭 (5종)",
-            "description": "`전체` | **`현장결제 대기`** | `픽업 전(결제완료~픽업대기)` | `수령완료` | `교환·취소`."
+            "element": "진입 경로별 필터 탭",
+            "description": "• **하단 `[픽업 QR]` 탭 진입**: **`픽업 대기(결제완료)`** | **`수령완료`** 2탭만 노출 *(미결제 현장대기 미노출)*.\n• **`[마이 → 전체 주문내역]` 진입**: `전체` | `픽업 대기` | `수령완료` | `교환·취소` | `현장결제 대기` 전체 조회."
           },
           {
             "no": "2",
-            "element": "현장결제 대기 카드",
-            "description": "주황 `현장결제 대기` 배지 + 주문번호 `A-042` + `[현장결제 코드 보기]`(`APP-10`) + `[주문 취소]`."
+            "element": "결제완료 / 픽업 대기 카드",
+            "description": "결제 방식(`온라인`/`현장`), **대형 결제순번(`#15`)**, 상태 배지(`결제완료 · 픽업 대기`). **스태프 QR 스캔 전(`PAID`)까지 `[주문 취소] (APP_12_01)` 노출** (스캔 순간 즉시 잠금) + `[교환 QR 보기]`(`APP-10`)."
           },
           {
             "no": "3",
-            "element": "결제완료 / 픽업 전 카드",
-            "description": "결제 방식(`온라인`/`현장`), **대형 결제순번(`#15`)**, 상태 배지(`결제완료`/`준비중`/`픽업대기`). **`PAID` 상태에서만 `[주문 취소]` 노출** (`PACKING` 전환 시 즉시 잠금)."
+            "element": "수령완료 / 교환반영 카드",
+            "description": "수령·현장 교환 반영 내역 표시 + **`[주문·결제 상세]`**(`APP_10_03` 종료 주문 상세 · 세금/환불/PG전표 통합) 및 `[1:1 문의]`(`APP-15`) 바로가기."
           },
           {
             "no": "4",
-            "element": "수령완료 / 교환·취소 카드",
-            "description": "수령·교환·부분취소 배지 + `[전자영수증]`(`APP-11`) 및 `[1:1 문의]`(`APP-15`) 바로가기."
+            "element": "현장결제 대기 개별 목록 (전역 바)",
+            "description": "전역 하단 주황색 리마인드 바 클릭 시 **대기 2건 이상이면 오픈되는 전용 목록** *(1건이면 바로 `APP-10` 코드 직행)*. 상단 재고 미확보 경고 + 코드별 `[현장결제 코드 보기]`/`[취소]`. 결제 완료 즉시 목록에서 제거되고 하단 `[픽업 QR]` 탭으로 자동 이동."
           }
         ],
         "feedback": {
           "label": "Dev / API",
           "updatedAt": "2026-12-19",
           "items": [
-            { "label": "API", "text": "`GET /api/v1/orders?status=...`." },
-            { "label": "실시간", "text": "`ONSITE_PAYMENT_CONFIRMED`, `ORDER_STATUS_CHANGED` 수신 시 카드 상태·취소 버튼 즉시 반영." }
+            {
+              "label": "API",
+              "text": "`GET /api/v1/orders?status=...`."
+            },
+            {
+              "label": "실시간",
+              "text": "`ONSITE_PAYMENT_CONFIRMED`, `ORDER_STATUS_CHANGED` 수신 시 카드 상태·취소 버튼 즉시 반영."
+            }
           ]
         }
       }
@@ -497,21 +853,41 @@
       "flow": {
         "title": "User Flow",
         "nodes": [
-          { "type": "pill", "label": "APP-08 완료 /\nAPP-09 선택" },
-          { "type": "decision", "label": "PAYMENT_PENDING\n(현장결제 대기)?", "noBadge": "YES", "noText": "블러 더미 QR +\n코드 A-042 오버레이", "nextLabel": "PAID 이상" },
-          { "type": "step", "label": "APP-10\n실제 1회성 교환 QR", "active": true, "branch": "오프라인 캐시 +\nWake Lock" },
-          { "type": "step", "label": "스태프 ADMIN-06 ③\n카메라 QR 스캔" },
-          { "type": "pill", "label": "PICKED_UP\n수령 완료" }
+          {
+            "type": "pill",
+            "label": "APP-07 결제 완료 /\n하단 [픽업 QR]·전역 바"
+          },
+          {
+            "type": "decision",
+            "label": "PAYMENT_PENDING\n(현장결제 대기)?",
+            "noBadge": "YES",
+            "noText": "블러 더미 QR +\n코드 A-042 오버레이",
+            "nextLabel": "PAID 이상"
+          },
+          {
+            "type": "step",
+            "label": "APP-10\n실제 1회성 교환 QR",
+            "active": true,
+            "branch": "오프라인 캐시 +\nWake Lock"
+          },
+          {
+            "type": "step",
+            "label": "스태프 ADMIN-06 ②\nQR 스캔 · 즉석 전달"
+          },
+          {
+            "type": "pill",
+            "label": "PICKED_UP\n수령 완료"
+          }
         ]
       },
       "content": {
         "screenId": "APP_10_01",
-        "pageTitle": "APP-10 주문 상세 · 블러 더미 QR 오버레이 & 1회성 교환 QR",
-        "screenState": "결제 전(블러 더미 QR + A-042 오버레이) → 결제 후(실제 교환 QR · #15) 실시간 전환"
+        "pageTitle": "APP-10 (1/3) 진행 중 주문 · 블러↔교환 QR (결제대기 / 픽업대기)",
+        "screenState": "블러 더미 QR ↔ 1회성 교환 QR · 결제/판매세/환불 명세 통합(앱 언어) · PG 전표 / POS 안내"
       },
       "description": {
-        "updateCode": "1.0_261219",
-        "page": 9,
+        "updateCode": "1.0_261220",
+        "page": 11,
         "specs": [
           {
             "no": "UX",
@@ -521,8 +897,10 @@
           {
             "no": "1",
             "element": "현장결제 대기 오버레이",
-            "relatedNos": ["1-1"],
-            "description": "**`PAYMENT_PENDING` 상태**: 정적 더미 QR 이미지 블러 배경 위에 고대비 **`현장결제 코드: A-042`** 카드 전면 오버레이 + 결제 데스크 위치 안내 + *\"결제 전 재고 미확보\"* 고지.\n`1-1` 하단 `[결제 상태 새로고침]` 및 `[주문 취소]` 제공."
+            "relatedNos": [
+              "1-1"
+            ],
+            "description": "**보안 규칙**: 서버 응답 `pickupQrToken: null`. 프론트는 **블러 처리된 정적 더미 QR 배경** 위에 고대비 **`현장결제 코드(A-042)` 카드 오버레이** 표시 *(하단에 결제 예정 상품 표시)*.\n`1-1` 기본은 실시간(`WS/SSE`) 자동 전환. 통신 음영 대비 하단 큰 버튼 대신 **상단 작은 `↻` 아이콘 + 당겨서 새로고침(Pull-to-Refresh)** 및 `[주문 취소]`만 깔끔하게 배치."
           },
           {
             "no": "2",
@@ -531,75 +909,197 @@
           },
           {
             "no": "3",
-            "element": "실시간 4단계 상태 트래커",
-            "description": "`결제완료` → `준비중(취소잠금)` → `픽업대기(호출됨)` → `수령완료(1회성 QR 만료)`."
+            "element": "실시간 픽업 상태 트래커",
+            "description": "`결제완료(픽업 대기 · 취소가능)` → `스태프 QR 스캔(취소 잠금 · 즉석 검수)` → `수령완료(1회성 QR 만료)` 2단계 단순화(미리 패킹 단계 제거)."
           },
           {
             "no": "4",
             "element": "품목 · 현장 교환/환불 반영",
-            "description": "주문 품목·옵션·수량 대조 리스트. 현장(`ADMIN-06 ④`) 옵션 교환 시 `L → XL (교환 완료)`, 부분 환불 시 취소선 + `환불 완료` 배지 즉시 반영."
+            "description": "주문 품목·옵션·수량 대조 리스트. 현장(`ADMIN-06 ③`) 옵션 교환 시 `L → XL (교환 완료)`, 부분 환불 시 취소선 + `환불 완료` 배지 즉시 반영."
           },
           {
             "no": "5",
-            "element": "하단 액션",
-            "description": "`[전자영수증 보기]`(`APP-11`) · 조건부 `[주문 취소]`(`PAYMENT_PENDING`/`PAID`만 활성) · 수령 후 현장 교환 안내 문구."
+            "element": "결제·판매세 명세 (구 APP-11 통합 · 앱 언어)",
+            "description": "앱 전역 언어(`KO/EN`) 기준 자동 표시(별도 언어 탭 배제). 공급가액(세전) + 현지 판매세(`Sales Tax 9.2%`) = 최종 결제액 · 부분환불 잔여액 표기.\n• **온라인 결제**: 카드 승인정보 + 공식 **`[PG 매출전표 ↗]`** 링크 제공\n• **현장결제**: `현장 POS 결제 (공식 영수증은 현장 데스크 발급)` 안내\n• 조건부 `[주문 취소]`(`PAYMENT_PENDING`/`PAID` 스캔 전만 활성)."
           }
         ],
         "feedback": {
           "label": "Dev / API",
           "updatedAt": "2026-12-19",
           "items": [
-            { "label": "API", "text": "`GET /api/v1/orders/{orderId}` (`PAYMENT_PENDING` 시 `pickupQrToken: null`)." },
-            { "label": "실시간", "text": "`ONSITE_PAYMENT_CONFIRMED`, `ORDER_STATUS_CHANGED` 수신 시 블러 해제 및 트래커 즉시 갱신." }
+            {
+              "label": "API",
+              "text": "`GET /api/v1/orders/{orderId}` (`PAYMENT_PENDING` 시 `pickupQrToken: null`)."
+            },
+            {
+              "label": "실시간",
+              "text": "`ONSITE_PAYMENT_CONFIRMED`, `ORDER_STATUS_CHANGED` 수신 시 블러 해제 및 트래커 즉시 갱신."
+            }
           ]
         }
       }
     },
     {
-      "id": "slide-app-11",
+      "id": "slide-app-10-reorder",
       "flow": {
         "title": "User Flow",
         "nodes": [
-          { "type": "pill", "label": "APP-09/10/13\n[전자영수증] 클릭" },
-          { "type": "step", "label": "APP-11\n국/영문 전자영수증", "active": true, "branch": "인앱 열람 전용" },
-          { "type": "pill", "label": "확인 완료" }
+          {
+            "type": "pill",
+            "label": "스태프 A-042 조회\n품절·수량부족 감지"
+          },
+          {
+            "type": "step",
+            "label": "스태프 [재주문 요청]\nONSITE_REORDER_REQUESTED"
+          },
+          {
+            "type": "step",
+            "label": "APP-10-02\n품목 편집 · 퀵 상품 고르기",
+            "active": true,
+            "branch": "기존 코드 A-042 유지"
+          },
+          {
+            "type": "step",
+            "label": "[수정 완료 · 다시 요청]\n코드 A-042 실시간 갱신"
+          },
+          {
+            "type": "pill",
+            "label": "스태프 화면 실시간 갱신\n→ POS 수납 · QR 생성"
+          }
         ]
       },
       "content": {
-        "screenId": "APP_11_01",
-        "pageTitle": "APP-11 국/영문 전자영수증 조회",
-        "screenState": "국/영 즉시 전환 · 현지 판매세 분리 · 교환/부분환불 내역 · 열람 전용"
+        "screenId": "APP_10_02",
+        "pageTitle": "APP-10 (2/3) 현장결제 대기 상품 편집 · 퀵 상품 고르기 (재주문)",
+        "screenState": "스태프 재주문 요청 시 기존 코드(A-042) 유지 수정 · 퀵 담기 · 스태프 수동 안전 홀드(최대 30분)"
       },
       "description": {
-        "updateCode": "1.0_261219",
-        "page": 10,
+        "updateCode": "1.0_261220",
+        "page": 12,
         "specs": [
           {
+            "no": "UX",
+            "element": "기존 코드 유지 재주문 UX",
+            "description": "현장결제 카운터에서 품절·수량부족이 발생해도 새 코드를 다시 뽑지 않고, **기존 코드(`A-042`) 그대로** 고객 화면에서 10초 만에 수정해 스태프 화면에 실시간 갱신."
+          },
+          {
             "no": "1",
-            "element": "영수증 언어 전환 탭",
-            "description": "상단 `한국어 / English` 즉시 전환 (앱 전역 언어와 독립 열람 가능). **인앱 열람 전용**(이미지 저장·이메일 발송 제외)."
+            "element": "스태프 재주문 요청 배너",
+            "description": "스태프가 `ADMIN-06 ①`에서 `[재주문 요청]` 클릭 시 `ONSITE_REORDER_REQUESTED` 수신 → 고객 `APP-10`이 자동으로 재주문 편집 모드로 전환되며 부족 품목 하이라이트."
           },
           {
             "no": "2",
-            "element": "행사 · 결제 메타",
-            "description": "행사명 · 장소 · 주문번호(`A-042`) · 결제순번(`#15`) · **결제시각(행사 현지 타임존 병기)**."
+            "element": "결제 예정 상품 편집 리스트",
+            "description": "`APP-10` 현장결제 대기 화면 하단에 장바구니처럼 결제할 상품 상시 표시(대기 중에도 실시간 품절 배지 확인). 재주문 모드에서는 품절 품목 `[삭제]`, 부족 품목 수량 조정(`−`/`+`) 가능."
           },
           {
             "no": "3",
-            "element": "품목 및 세금 분리 명세",
-            "description": "최종 옵션 기준 단가·수량·소계 + 공급가액(세전) + **현지 판매세(`Sales Tax 9.2%` / `VAT 10%`)** + 최종 결제액 + 결제방식(`온라인 PG 승인번호` / `현장결제`)."
+            "element": "변경 결제금액 & [수정 완료] CTA",
+            "description": "수정된 품목 기준 세전 + 현지 판매세 최종 결제금액 실시간 재계산. **`[수정 완료 · 현장결제 다시 요청]`** 클릭 시 **기존 코드(`A-042`) 그대로** 스태프 화면에 새 결제금액 실시간 갱신 *(필요 시 스태프가 수동 `[🔒 재고 홀드 ON]` 선택)*."
           },
           {
             "no": "4",
-            "element": "교환 · 부분환불 분리 표기",
-            "description": "현장 옵션 교환 또는 부분/전체 환불 발생 시 하단에 별도 섹션으로 환불 금액 및 최종 잔여 결제액 표기."
+            "element": "화면 내 [퀵 상품 고르기]",
+            "description": "이탈 없이 현재 화면 안에서 대체 상품을 빠르게 추가할 수 있는 경량 상품 리스트(**현재 `saleStock ≥ 1` 상품만 표시** · 카테고리 칩 · 옵션 선택 드롭다운 · `[+ 담기]` 원클릭)."
+          },
+          {
+            "no": "5",
+            "element": "재주문 · 스태프 수동 안전 홀드 규칙",
+            "description": "**자동 홀드 없음**: 재고 부족 우려나 결제가 길어질 때만 스태프가 수동으로 **`[🔒 재고 홀드 ON]`** 선택. 홀드 ON 시 방치 좀비 재고 방지용 **넉넉한 30분 자동 해제 안전망** 적용(필요 시 연장·즉시 해제 가능, 가품절 악용 원천 차단)."
           }
         ],
         "feedback": {
           "label": "Dev / API",
-          "updatedAt": "2026-12-19",
+          "updatedAt": "2026-12-20",
           "items": [
-            { "label": "API", "text": "`GET /api/v1/orders/{orderId}/receipt?lang=KO|EN`." }
+            {
+              "label": "API",
+              "text": "`PATCH /api/v1/orders/{orderId}/onsite-items` (기존 코드 `A-042` 유지 갱신, 재고 홀드는 스태프 수동 선택 시에만 적용)."
+            },
+            {
+              "label": "실시간",
+              "text": "`ONSITE_REORDER_REQUESTED` (스태프→고객), `ONSITE_ORDER_UPDATED` (고객→스태프 화면 즉시 갱신)."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "slide-app-10-detail",
+      "flow": {
+        "title": "User Flow",
+        "nodes": [
+          {
+            "type": "pill",
+            "label": "APP-09 수령완료·취소\n[주문·결제 상세] 클릭"
+          },
+          {
+            "type": "step",
+            "label": "APP-10-03\n종료 주문·결제 상세",
+            "active": true,
+            "branch": "대형 QR 없음 · 앱 언어 연동"
+          },
+          {
+            "type": "decision",
+            "label": "추가 액션?",
+            "noBadge": "PG 전표",
+            "noText": "온라인 카드\n공식 매출전표 ↗",
+            "nextLabel": "CS 문의"
+          },
+          {
+            "type": "pill",
+            "label": "APP-15 1:1 문의\n(주문번호 자동 연동)"
+          }
+        ]
+      },
+      "content": {
+        "screenId": "APP_10_03",
+        "pageTitle": "APP-10 (3/3) 주문 · 결제 상세 내역 (수령완료 · 교환/환불 · 취소)",
+        "screenState": "종료 주문 전용 뷰 (/orders/:orderId) · 대형 QR 미노출 · 세금/환불/PG전표 통합(구 APP-11)"
+      },
+      "description": {
+        "updateCode": "1.0_261220",
+        "page": 13,
+        "specs": [
+          {
+            "no": "UX",
+            "element": "종료 주문 전용 상세 뷰",
+            "description": "단일 라우트(`/orders/:orderId`)에서 **수령완료(`PICKED_UP`) · 부분/전체환불 · 취소(`CANCELLED`)** 주문을 열면 대형 QR 대신 구매·교환·환불·세금 명세 중심으로 깔끔하게 표시 (`APP-09` 3번 `[주문·결제 상세]` 직결)."
+          },
+          {
+            "no": "1",
+            "element": "종료 상태 요약 헤더",
+            "description": "최종 상태 배지(`수령완료` / `교환·부분환불 반영` / `사용된 QR 만료`), 행사명, 주문번호(`A-019`) · 결제순번(`#08`), **결제 시각 & 수령 완료 시각(행사 현지 타임존)** 표시."
+          },
+          {
+            "no": "2",
+            "element": "구매 품목 상세 (교환 · 환불 반영)",
+            "description": "최종 옵션 기준 단가·수량·소계 표기. 현장 스태프(`ADMIN-06 ③`) 처리 시 **`L → XL (현장 사이즈 교환 완료)`** 및 취소선 + **`부분 환불 완료(불량 회수 · 시각)`** 이력 즉시 반영."
+          },
+          {
+            "no": "3",
+            "element": "결제 · 판매세 · 환불 명세 (앱 언어)",
+            "description": "별도 언어 탭 없이 앱 전역 `KO/EN` 자동 반영. 원결제액(세전 + 현지 판매세 `9.2%`) − 부분환불액 = 최종 잔여 결제액.\n• **온라인 결제**: 카드 승인정보 + 공식 **`[PG 매출전표 ↗]`** 링크\n• **현장결제**: `현장 POS 결제 (공식 영수증은 현장 데스크 발급)` 안내."
+          },
+          {
+            "no": "4",
+            "element": "현장 교환 안내 & 1:1 문의",
+            "description": "사후 불량·교환은 현장 부스에 주문번호 제시 안내 + **`[이 주문 1:1 문의 →]`** 클릭 시 `APP-15` 작성 화면에 해당 주문번호(`A-019`) 자동 선택."
+          },
+          {
+            "no": "5",
+            "element": "취소 · 전체환불 주문 변형 뷰",
+            "description": "`CANCELLED` / `REFUNDED` 주문 열람 시 취소 일시(현지시간) · 취소 사유(`오주문` / `미수령 자동 마감` 등) · 환불 완료액(최종 결제액 `$0.00`) 및 PG 취소 소요기간 표시."
+          }
+        ],
+        "feedback": {
+          "label": "Dev / API",
+          "updatedAt": "2026-12-20",
+          "items": [
+            {
+              "label": "API",
+              "text": "`GET /api/v1/orders/{orderId}` (단일 상세 응답에 `items[]`, `exchanges[]`, `refunds[]`, `salesTaxRate`, `pgReceiptUrl` 통합)."
+            }
           ]
         }
       }
@@ -609,10 +1109,26 @@
       "flow": {
         "title": "User Flow",
         "nodes": [
-          { "type": "pill", "label": "APP-09/10\n[주문 취소] 클릭" },
-          { "type": "decision", "label": "PACKING 이상\n진입 여부?", "noBadge": "패킹 시작", "noText": "취소 불가 차단 모달", "nextLabel": "취소 가능" },
-          { "type": "step", "label": "APP-12\n주문 취소 신청", "active": true },
-          { "type": "pill", "label": "취소 완료 &\n판매 재고 원복" }
+          {
+            "type": "pill",
+            "label": "APP-09/10\n[주문 취소] 클릭"
+          },
+          {
+            "type": "decision",
+            "label": "스태프 QR 스캔\n/ 수령 완료?",
+            "noBadge": "스캔됨",
+            "noText": "취소 불가 차단 모달",
+            "nextLabel": "스캔 전"
+          },
+          {
+            "type": "step",
+            "label": "APP-12\n주문 취소 신청",
+            "active": true
+          },
+          {
+            "type": "pill",
+            "label": "취소 완료 &\n판매 재고 원복"
+          }
         ]
       },
       "content": {
@@ -622,12 +1138,12 @@
       },
       "description": {
         "updateCode": "1.0_261219",
-        "page": 11,
+        "page": 14,
         "specs": [
           {
             "no": "1",
             "element": "주문 상태 검증 헤더",
-            "description": "`PAYMENT_PENDING` 또는 `PAID` 상태만 진입 허용. 패킹 시작(`PACKING`) 시 즉시 차단 모달."
+            "description": "`PAYMENT_PENDING` 또는 `PAID`(QR 스캔 전) 상태만 진입 허용. 스태프가 QR을 스캔해 픽업 검수에 진입하면 즉시 차단 모달."
           },
           {
             "no": "2",
@@ -649,8 +1165,14 @@
           "label": "Dev / API",
           "updatedAt": "2026-12-19",
           "items": [
-            { "label": "API", "text": "`POST /api/v1/orders/{orderId}/cancel`." },
-            { "label": "안내", "text": "수령 완료(`PICKED_UP`) 이후 교환·환불은 현장 부스 스태프(`ADMIN-06 ④`) 처리 유도." }
+            {
+              "label": "API",
+              "text": "`POST /api/v1/orders/{orderId}/cancel`."
+            },
+            {
+              "label": "안내",
+              "text": "수령 완료(`PICKED_UP`) 이후 교환·환불은 현장 부스 스태프(`ADMIN-06 ③`) 처리 유도."
+            }
           ]
         }
       }
@@ -660,19 +1182,29 @@
       "flow": {
         "title": "User Flow",
         "nodes": [
-          { "type": "pill", "label": "하단 탭 [마이]" },
-          { "type": "step", "label": "APP-13\n마이페이지", "active": true },
-          { "type": "pill", "label": "주문 / 영수증 /\nCS / 알림 / 설정" }
+          {
+            "type": "pill",
+            "label": "하단 탭 [마이]"
+          },
+          {
+            "type": "step",
+            "label": "APP-13\n마이페이지",
+            "active": true
+          },
+          {
+            "type": "pill",
+            "label": "전체 주문 / 알림 /\nCS / 공지 / 설정"
+          }
         ]
       },
       "content": {
         "screenId": "APP_13_01",
         "pageTitle": "APP-13 마이페이지",
-        "screenState": "필수 3종 프로필 · 3대 퀵메뉴 · 고객지원 · 설정 허브"
+        "screenState": "필수 3종 프로필 · 2대 퀵메뉴(전체주문·알림) · 고객지원 · 설정 허브"
       },
       "description": {
         "updateCode": "1.0_261219",
-        "page": 12,
+        "page": 15,
         "specs": [
           {
             "no": "1",
@@ -681,8 +1213,8 @@
           },
           {
             "no": "2",
-            "element": "핵심 3대 퀵메뉴",
-            "description": "`주문 내역(APP-09)` · `전자영수증(APP-11)` · `알림함(APP-18, 미읽음 배지)`."
+            "element": "핵심 2대 퀵메뉴",
+            "description": "`전체 주문·결제 내역(APP-09, 수령완료·취소·교환·현장대기 포함)` · `알림함(APP-18, 미읽음 배지)`. *(구 `전자영수증` 중복 버튼 제거 — `APP-10`에 통합)*"
           },
           {
             "no": "3",
@@ -699,7 +1231,10 @@
           "label": "Dev / API",
           "updatedAt": "2026-12-19",
           "items": [
-            { "label": "API", "text": "`GET /api/v1/users/me`, `GET /api/v1/notifications/unread-count`." }
+            {
+              "label": "API",
+              "text": "`GET /api/v1/users/me`, `GET /api/v1/notifications/unread-count`."
+            }
           ]
         }
       }
@@ -709,9 +1244,19 @@
       "flow": {
         "title": "User Flow",
         "nodes": [
-          { "type": "pill", "label": "APP-13 마이페이지\n[1:1 문의]" },
-          { "type": "step", "label": "APP-14\n1:1 문의 목록", "active": true },
-          { "type": "pill", "label": "APP-15 작성 /\nAPP-16 상세" }
+          {
+            "type": "pill",
+            "label": "APP-13 마이페이지\n[1:1 문의]"
+          },
+          {
+            "type": "step",
+            "label": "APP-14\n1:1 문의 목록",
+            "active": true
+          },
+          {
+            "type": "pill",
+            "label": "APP-15 작성 /\nAPP-16 상세"
+          }
         ]
       },
       "content": {
@@ -721,7 +1266,7 @@
       },
       "description": {
         "updateCode": "1.0_261219",
-        "page": 13,
+        "page": 16,
         "specs": [
           {
             "no": "1",
@@ -743,7 +1288,10 @@
           "label": "Dev / API",
           "updatedAt": "2026-12-19",
           "items": [
-            { "label": "API", "text": "`GET /api/v1/inquiries?status=...`." }
+            {
+              "label": "API",
+              "text": "`GET /api/v1/inquiries?status=...`."
+            }
           ]
         }
       }
@@ -753,24 +1301,40 @@
       "flow": {
         "title": "User Flow",
         "nodes": [
-          { "type": "pill", "label": "APP-14/09/17\n문의 작성 진입" },
-          { "type": "step", "label": "APP-15\n1:1 문의 작성", "active": true, "branch": "이탈 확인 팝업" },
-          { "type": "pill", "label": "ADMIN-10 접수 &\nAPP-14 복귀" }
+          {
+            "type": "pill",
+            "label": "APP-14/09/17\n문의 작성 진입"
+          },
+          {
+            "type": "step",
+            "label": "APP-15\n1:1 문의 작성",
+            "active": true,
+            "branch": "이탈 확인 팝업"
+          },
+          {
+            "type": "pill",
+            "label": "ADMIN-10 접수 &\nAPP-14 복귀"
+          }
         ]
       },
       "content": {
         "screenId": "APP_15_01",
         "pageTitle": "APP-15 1:1 고객 문의 작성",
-        "screenState": "문의 유형 · 최근 주문번호 불러오기 · 증빙 사진 최대 3장"
+        "screenState": "수령 후 단순 변심·철수 후 교환 불가 고지 · 중대 불량(사진 필수)/결제 오류/미수령 접수"
       },
       "description": {
-        "updateCode": "1.0_261219",
-        "page": 14,
+        "updateCode": "1.0_261220",
+        "page": 17,
         "specs": [
+          {
+            "no": "UX",
+            "element": "수령 후 CS 정책 사전 고지",
+            "description": "상단에 **\"수령 완료 후 단순 변심 교환·환불 및 부스 철수 후 상품 교환 불가\"** 배너 고정. 오프라인 철수 특성을 반영해 결제 오류 · 중대 불량(증빙 확인 후 환불 검토) · 미수령 문의 중심으로 접수."
+          },
           {
             "no": "1",
             "element": "문의 유형 & 주문 연동",
-            "description": "유형(`상품 불량/교환`, `온라인·현장결제/환불`, `현장 픽업`, `GPS/시스템 오류`, `기타`) + **최근 주문번호 자동 불러오기 드롭다운**."
+            "description": "유형(`결제·중복결제/환불`, `중대 불량·누락 신고(사진 필수)`, `픽업·미수령 문의`, `GPS/시스템 오류`, `기타`) + **최근 주문번호 자동 불러오기 드롭다운**."
           },
           {
             "no": "2",
@@ -780,7 +1344,7 @@
           {
             "no": "3",
             "element": "증빙 사진 멀티 첨부",
-            "description": "최대 3장(장당 5MB, JPG/PNG/WebP), S3 Presigned URL 업로드 및 미리보기 삭제."
+            "description": "최대 3장(장당 5MB, JPG/PNG/WebP), S3 Presigned URL 업로드 및 미리보기 삭제. **`중대 불량·누락 신고` 유형 선택 시 최소 1장 필수 검증**."
           },
           {
             "no": "4",
@@ -792,7 +1356,10 @@
           "label": "Dev / API",
           "updatedAt": "2026-12-19",
           "items": [
-            { "label": "API", "text": "`POST /api/v1/uploads/presigned-url`, `POST /api/v1/inquiries`." }
+            {
+              "label": "API",
+              "text": "`POST /api/v1/uploads/presigned-url`, `POST /api/v1/inquiries`."
+            }
           ]
         }
       }
@@ -802,9 +1369,19 @@
       "flow": {
         "title": "User Flow",
         "nodes": [
-          { "type": "pill", "label": "APP-14 선택 /\n답변 푸시 딥링크" },
-          { "type": "step", "label": "APP-16\n1:1 문의 상세", "active": true },
-          { "type": "pill", "label": "APP-10 주문 이동 /\n수정·삭제" }
+          {
+            "type": "pill",
+            "label": "APP-14 선택 /\n답변 푸시 딥링크"
+          },
+          {
+            "type": "step",
+            "label": "APP-16\n1:1 문의 상세",
+            "active": true
+          },
+          {
+            "type": "pill",
+            "label": "APP-10 주문 이동 /\n수정·삭제"
+          }
         ]
       },
       "content": {
@@ -814,7 +1391,7 @@
       },
       "description": {
         "updateCode": "1.0_261219",
-        "page": 15,
+        "page": 18,
         "specs": [
           {
             "no": "1",
@@ -841,7 +1418,10 @@
           "label": "Dev / API",
           "updatedAt": "2026-12-19",
           "items": [
-            { "label": "API", "text": "`GET/PATCH/DELETE /api/v1/inquiries/{id}`." }
+            {
+              "label": "API",
+              "text": "`GET/PATCH/DELETE /api/v1/inquiries/{id}`."
+            }
           ]
         }
       }
@@ -851,9 +1431,19 @@
       "flow": {
         "title": "User Flow",
         "nodes": [
-          { "type": "pill", "label": "APP-02/13/18\n공지·FAQ 진입" },
-          { "type": "step", "label": "APP-17\n공지사항 & FAQ", "active": true },
-          { "type": "pill", "label": "APP-15\n1:1 문의 연결" }
+          {
+            "type": "pill",
+            "label": "APP-02/13/18\n공지·FAQ 진입"
+          },
+          {
+            "type": "step",
+            "label": "APP-17\n공지사항 & FAQ",
+            "active": true
+          },
+          {
+            "type": "pill",
+            "label": "APP-15\n1:1 문의 연결"
+          }
         ]
       },
       "content": {
@@ -863,7 +1453,7 @@
       },
       "description": {
         "updateCode": "1.0_261219",
-        "page": 16,
+        "page": 19,
         "specs": [
           {
             "no": "1",
@@ -890,7 +1480,10 @@
           "label": "Dev / API",
           "updatedAt": "2026-12-19",
           "items": [
-            { "label": "API", "text": "`GET /api/v1/notices-faqs?lang=KO|EN`." }
+            {
+              "label": "API",
+              "text": "`GET /api/v1/notices-faqs?lang=KO|EN`."
+            }
           ]
         }
       }
@@ -900,9 +1493,20 @@
       "flow": {
         "title": "User Flow",
         "nodes": [
-          { "type": "pill", "label": "헤더 종 아이콘 /\n푸시 배너" },
-          { "type": "step", "label": "APP-18\n앱 내 알림함", "active": true, "branch": "30일 보관" },
-          { "type": "pill", "label": "APP-10 / 11 /\n16 / 17 딥링크" }
+          {
+            "type": "pill",
+            "label": "헤더 종 아이콘 /\n푸시 배너"
+          },
+          {
+            "type": "step",
+            "label": "APP-18\n앱 내 알림함",
+            "active": true,
+            "branch": "30일 보관"
+          },
+          {
+            "type": "pill",
+            "label": "APP-10 / 11 /\n16 / 17 딥링크"
+          }
         ]
       },
       "content": {
@@ -912,7 +1516,7 @@
       },
       "description": {
         "updateCode": "1.0_261219",
-        "page": 17,
+        "page": 20,
         "specs": [
           {
             "no": "1",
@@ -926,20 +1530,23 @@
           },
           {
             "no": "3",
-            "element": "현장결제 완료 & 픽업 알림",
-            "description": "`ONSITE_PAYMENT_CONFIRMED`(교환 QR 발급 완료), `PICKUP_READY`, `PICKUP_REMIND` → `APP-10` 직행."
+            "element": "현장결제 완료 알림",
+            "description": "`ONSITE_PAYMENT_CONFIRMED`(현장결제 확인 및 실제 교환 QR 발급 완료) → `APP-10` 직행 *(미리 패킹 제거로 `ADMIN-07` 결제순 구간 호출 푸시로 일원화)*."
           },
           {
             "no": "4",
             "element": "환불 · CS 답변 · 긴급 공지",
-            "description": "부분/미수령 환불(`APP-11`), 1:1 문의 답변(`APP-16`), 긴급 공지(`APP-17`) 딥링크 연결."
+            "description": "부분/미수령 환불(`APP-10`), 1:1 문의 답변(`APP-16`), 긴급 공지(`APP-17`) 딥링크 연결."
           }
         ],
         "feedback": {
           "label": "Dev / API",
           "updatedAt": "2026-12-19",
           "items": [
-            { "label": "API", "text": "`GET /api/v1/notifications`, `PATCH /api/v1/notifications/read-all`." }
+            {
+              "label": "API",
+              "text": "`GET /api/v1/notifications`, `PATCH /api/v1/notifications/read-all`."
+            }
           ]
         }
       }
@@ -949,10 +1556,26 @@
       "flow": {
         "title": "User Flow",
         "nodes": [
-          { "type": "pill", "label": "APP-13 마이페이지\n[설정/정보수정]" },
-          { "type": "step", "label": "APP-19\n계정·언어·약관·탈퇴", "active": true },
-          { "type": "decision", "label": "진행 중 주문/\n환불 존재?", "noBadge": "존재", "noText": "탈퇴 차단 모달", "nextLabel": "없음" },
-          { "type": "pill", "label": "회원 탈퇴 완료" }
+          {
+            "type": "pill",
+            "label": "APP-13 마이페이지\n[설정/정보수정]"
+          },
+          {
+            "type": "step",
+            "label": "APP-19\n계정·언어·약관·탈퇴",
+            "active": true
+          },
+          {
+            "type": "decision",
+            "label": "진행 중 주문/\n환불 존재?",
+            "noBadge": "존재",
+            "noText": "탈퇴 차단 모달",
+            "nextLabel": "없음"
+          },
+          {
+            "type": "pill",
+            "label": "회원 탈퇴 완료"
+          }
         ]
       },
       "content": {
@@ -962,7 +1585,7 @@
       },
       "description": {
         "updateCode": "1.0_261219",
-        "page": 18,
+        "page": 21,
         "specs": [
           {
             "no": "1",
@@ -982,14 +1605,17 @@
           {
             "no": "4",
             "element": "인앱 회원 탈퇴",
-            "description": "**진행 중 주문(`PAYMENT_PENDING`~`READY`) 또는 환불 진행 건 존재 시 탈퇴 차단(`409 Conflict`)** 모달 노출."
+            "description": "**진행 중 주문(`PAYMENT_PENDING`, `PAID` 미수령) 또는 환불 진행 건 존재 시 탈퇴 차단(`409 Conflict`)** 모달 노출."
           }
         ],
         "feedback": {
           "label": "Dev / API",
           "updatedAt": "2026-12-19",
           "items": [
-            { "label": "API", "text": "`PATCH /api/v1/users/me`, `PATCH /api/v1/users/me/locale`, `DELETE /api/v1/users/me`." }
+            {
+              "label": "API",
+              "text": "`PATCH /api/v1/users/me`, `PATCH /api/v1/users/me/locale`, `DELETE /api/v1/users/me`."
+            }
           ]
         }
       }

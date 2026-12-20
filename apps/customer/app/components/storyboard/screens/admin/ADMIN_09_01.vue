@@ -47,7 +47,7 @@ const { toggle, boxClass } = useScreenPin()
         <span class="rounded bg-gray-100 px-2 py-0.5">CS·정산 관리자</span>
         <span class="rounded bg-gray-100 px-2 py-0.5">조회 전용</span>
         <span class="rounded bg-orange-100 px-2 py-0.5 text-orange-900">현장 결제 스태프</span>
-        <span class="rounded bg-emerald-100 px-2 py-0.5 text-emerald-900">현장 패킹·픽업 스태프</span>
+        <span class="rounded bg-emerald-100 px-2 py-0.5 text-emerald-900">현장 QR 픽업 스태프</span>
         <span class="rounded bg-blue-600 px-2 py-0.5 text-white">현장 CS·교환 스태프</span>
       </Flex>
     </Flex>
@@ -77,9 +77,9 @@ const { toggle, boxClass } = useScreenPin()
         </div>
         <div class="space-y-1 rounded border border-blue-200 bg-blue-50/50 p-2">
           <div class="font-bold text-blue-900">현장 작업 (`ADMIN-06` 세부 권한)</div>
-          <div>[ ] ① 현장결제 · [☑] ② 패킹 · [☑] ③ QR 픽업</div>
-          <div><strong>[☑] ④ 현장 교환 실행</strong> · <strong>[ ] ④ 현장 환불 실행</strong></div>
-          <div><strong>[☑] 현장 GPS 예외 QR 스캔 승인</strong></div>
+          <div>[ ] ① 현장결제 · [☑] ② QR 즉석 픽업</div>
+          <div><strong>[☑] ③ 현장 교환 실행</strong> · <strong>[ ] ③ 현장 환불 실행</strong></div>
+          <div><strong>[☑] 현장 GPS 예외 처리 (방식 논의중)</strong></div>
         </div>
       </Grid>
     </Flex>

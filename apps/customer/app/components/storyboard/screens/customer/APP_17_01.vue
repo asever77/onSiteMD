@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import { Flex } from '~/components/common/Layout'
 import StoryboardPin from '../../StoryboardPin.vue'
+import CustomerBottomDock from '../../chrome/CustomerBottomDock.vue'
+import CustomerTopBar from '../../chrome/CustomerTopBar.vue'
 import type { StoryboardSlideData } from '../../types'
 import { useScreenPin } from '../useScreenPin'
 
@@ -10,7 +12,8 @@ const { toggle, boxClass } = useScreenPin()
 
 <template>
   <Flex dir="col" align="cc" class="flex-1 rounded border border-gray-200 bg-gray-100/70 p-3">
-    <Flex dir="col" gap="2" class="w-full max-w-[38rem] flex-1 rounded-xl border-2 border-gray-800 bg-gray-50 p-3 shadow-sm">
+    <Flex dir="col" gap="1.5" class="w-full max-w-[38rem] flex-1 rounded-xl border-2 border-gray-800 bg-gray-50 p-3 shadow-sm">
+      <CustomerTopBar title="공지사항 & FAQ" :show-back="true" :show-home="true" />
       <!-- 1. 공지 / FAQ 탭 -->
       <Flex
         align="bwc"
@@ -80,6 +83,8 @@ const { toggle, boxClass } = useScreenPin()
         </Flex>
         <span class="rounded bg-gray-900 px-2.5 py-1 text-white">1:1 문의하기</span>
       </Flex>
+
+      <CustomerBottomDock active-tab="my" :show-tabs="true" :show-pending-bar="true" />
     </Flex>
   </Flex>
 </template>

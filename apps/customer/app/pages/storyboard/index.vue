@@ -1,6 +1,6 @@
 <!--
   ON-SITE MD 스토리보드 뷰어 페이지 (v1.0)
-  - 프론트(사용자 apps/customer · 18p) / 어드민·스태프(apps/admin · 13p) 스토리보드를
+  - 프론트(사용자 apps/customer · 21p) / 어드민·스태프(apps/admin · 14p) 스토리보드를
     상단 스위처 또는 URL 쿼리(?doc=customer | ?doc=admin)로 즉시 전환합니다.
 -->
 <script setup lang="ts">
