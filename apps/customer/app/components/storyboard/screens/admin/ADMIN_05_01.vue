@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { Flex, Grid } from '~/components/common/Layout'
 import StoryboardPin from '../../StoryboardPin.vue'
+import AdminShell from '../../chrome/AdminShell.vue'
 import type { StoryboardSlideData } from '../../types'
 import { useScreenPin } from '../useScreenPin'
 
@@ -9,6 +10,7 @@ const { toggle, boxClass } = useScreenPin()
 </script>
 
 <template>
+  <AdminShell active-menu="ADMIN-05">
   <Flex dir="col" gap="2" class="flex-1">
     <!-- 1. 3개 하위 탭 -->
     <Flex
@@ -141,4 +143,5 @@ const { toggle, boxClass } = useScreenPin()
       </Grid>
     </Flex>
   </Flex>
+  </AdminShell>
 </template>

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { Flex, Grid } from '~/components/common/Layout'
 import StoryboardPin from '../../StoryboardPin.vue'
+import AdminShell from '../../chrome/AdminShell.vue'
 import type { StoryboardSlideData } from '../../types'
 import { useScreenPin } from '../useScreenPin'
 
@@ -9,6 +10,7 @@ const { toggle, boxClass, darkBoxClass } = useScreenPin()
 </script>
 
 <template>
+  <AdminShell active-menu="ADMIN-11" scope-mode="global" role-label="마스터 관리자">
   <Flex dir="col" gap="2.5" class="flex-1">
     <!-- 1. 3대 문서 탭 -->
     <Flex
@@ -21,8 +23,8 @@ const { toggle, boxClass, darkBoxClass } = useScreenPin()
       <Flex align="sc" gap="1.5">
         <StoryboardPin description="1" :inline="false" />
         <span class="rounded bg-gray-100 px-2.5 py-0.5 text-gray-600">서비스 이용약관</span>
-        <span class="rounded bg-gray-900 px-2.5 py-0.5 text-white">개인정보처리방침 (GPS·필수3종)</span>
-        <span class="rounded bg-gray-100 px-2.5 py-0.5 text-gray-600">공통 수령·교환·환불 규정</span>
+        <span class="rounded bg-gray-900 px-2.5 py-0.5 text-white">개인정보처리방침 (결제 시 GPS·필수3종)</span>
+        <span class="rounded bg-gray-100 px-2.5 py-0.5 text-gray-600">공통 수령·교환·환불 규정 (단순변심 불가)</span>
       </Flex>
       <span class="rounded bg-purple-100 px-2 py-0.5 text-[0.82rem] text-purple-800">MASTER 전용</span>
     </Flex>
@@ -45,12 +47,12 @@ const { toggle, boxClass, darkBoxClass } = useScreenPin()
       </Flex>
       <Grid cols="2" gap="2" class="flex-1">
         <div class="rounded border border-gray-300 bg-gray-50 p-2.5">
-          <div class="font-bold text-gray-700">[KO] 국문 전문</div>
-          <p class="mt-1 text-[0.86rem] text-gray-500">제1조(수집 항목) 이름, 이메일, 휴대폰번호 및 결제 시 행사장 GPS 위치 정보(예외 승인 포함)...</p>
+          <div class="font-bold text-gray-700">[KO] 국문 전문 (APP_01_03 공통 모달 실시간 연동)</div>
+          <p class="mt-1 text-[0.86rem] text-gray-500">제1조(수집) 이름·이메일·휴대폰 및 결제 시(온라인·현장 공통) GPS 1회 확인 · 현장결제 배정 시간 미결제 자동취소 · 수령 후 단순 변심 불가...</p>
         </div>
         <div class="rounded border border-gray-300 bg-gray-50 p-2.5">
-          <div class="font-bold text-gray-700">[EN] English Version</div>
-          <p class="mt-1 text-[0.86rem] text-gray-500">Article 1 (Collection) Name, email, mobile number, and venue GPS verification on checkout...</p>
+          <div class="font-bold text-gray-700">[EN] English Version (Live Sync to APP_01_03 Modal)</div>
+          <p class="mt-1 text-[0.86rem] text-gray-500">Article 1: Name, email, mobile, and one-time GPS check at checkout (online &amp; on-site) · On-site unpaid auto-cancel after assigned slot...</p>
         </div>
       </Grid>
     </Flex>
@@ -70,4 +72,5 @@ const { toggle, boxClass, darkBoxClass } = useScreenPin()
       <span class="rounded bg-slate-200 px-2 py-0.5 text-[0.8rem] font-bold">조회 UI: 2차</span>
     </Flex>
   </Flex>
+  </AdminShell>
 </template>

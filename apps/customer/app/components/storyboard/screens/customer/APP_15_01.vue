@@ -29,12 +29,12 @@ const { toggle, boxClass, darkBoxClass } = useScreenPin()
       >
         <Flex align="sc" gap="1.5" class="font-bold">
           <StoryboardPin description="1" :inline="false" />
-          <span>문의 유형 &amp; 최근 주문번호 연동</span>
+          <span>주문번호 선택 (필수 · 문의 유형 제외)</span>
         </Flex>
-        <Grid cols="2" gap="1.5">
-          <div class="rounded border border-gray-300 bg-gray-50 px-2 py-1">중대 불량 · 누락 신고 ▾</div>
-          <div class="rounded border border-gray-300 bg-gray-50 px-2 py-1 font-mono">주문 A-042 (#15) ▾</div>
-        </Grid>
+        <Flex align="bwc" class="rounded border border-gray-300 bg-gray-50 px-2.5 py-1.5 font-mono text-[0.88rem]">
+          <span>주문 A-042 (#15) · Tour T-Shirt 외 1개</span>
+          <span class="text-gray-500">▾</span>
+        </Flex>
       </Flex>
 
       <Flex
@@ -66,7 +66,7 @@ const { toggle, boxClass, darkBoxClass } = useScreenPin()
       >
         <Flex align="sc" gap="1.5" class="font-bold">
           <StoryboardPin description="3" :inline="false" />
-          <span>증빙 사진 첨부 (최대 3장 · 불량/누락 신고 시 필수)</span>
+          <span>이미지 등록 (최대 3장)</span>
         </Flex>
         <Flex gap="2">
           <div class="flex h-[4.5rem] w-[4.5rem] items-center justify-center rounded border border-dashed border-gray-400 text-[0.9rem] font-bold text-gray-500">+ 추가</div>

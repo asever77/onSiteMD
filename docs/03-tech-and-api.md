@@ -60,7 +60,7 @@ onSiteMD/
 ### 1.3 도메인 특화 핵심 기술 전략
 
 - **행사 현지 타임존 · 고정 통화 · 가변 판매세율**: 모든 오픈/마감·정산 일자는 `event.timezone`(예: `Asia/Seoul`, `America/Phoenix`, `Europe/Berlin`) 기준 계산. 행사 고정 통화(`KRW`/`USD`/`EUR`) 및 `salesTaxRate`·`taxInclusive` 기준 세전/세액/세후 산출.
-- **온라인결제 전용 GPS 검증 (`APP-07`)**:
+- **결제 시 공통 GPS 검증 (`APP-07`)**:
   - `① 온라인 결제` 클릭 시 `navigator.geolocation.getCurrentPosition` 좌표를 서버로 전송해 Haversine 반경(기본 `300m`) 검증. 실패/오류 시 **GPS 예외 요청** 분기 *(요청·승인 방식 미정 — [04-decisions.md Q6](./04-decisions.md) 참조)*.
   - `② 현장 결제`는 오프라인 결제 데스크 방문 방식이므로 **GPS 체크 없이 바로 진행**.
 - **현장결제 블러 더미 QR 오버레이 (`APP-10`)**: `PAYMENT_PENDING` 상태는 반드시 `pickupQrToken: null` 반환. 클라이언트는 정적 더미 QR 이미지(CSS `blur`) 위에 `현장결제 코드(A-042)` 카드 오버레이만 표시. 스태프 `[결제완료]` 시 `ONSITE_PAYMENT_CONFIRMED`로 블러 해제 & 실제 1회성 교환 QR 활성화(로컬 오프라인 캐시 + Screen Wake Lock).
@@ -89,15 +89,20 @@ sequenceDiagram
         Fan->>PG: 카드 결제 승인 (3DS2 / 국내 카드창)
         PG-->>Fan: pgAuthToken
         Fan->>BE: POST /orders/{orderId}/confirm { pgAuthToken }
-        Note over BE: 판매 재고(saleStock) 원자적 차감 + 결제순번(#N) + 실제 1회성 QR 발급
-        BE-->>Fan: 200 { status: "PAID", paymentSeq: 15, pickupQrToken }
-    else ② 현장결제 (ONSITE — GPS 무관)
+        Note over BE: 판매 재고(saleStock) 원자적 차감 + 구매순번(#N) + 타임슬롯 배정 + 1회성 QR 발급
+        BE-->>Fan: 200 { status: "PAID", paymentSeq: 15, assignedSlot, pickupQrToken }
+    else ② 현장결제 (ONSITE — 동일 GPS 통과 후)
         Fan->>BE: POST /orders/onsite { eventId, items[] }
-        Note over BE: 재고 미차감 · pickupQrToken = null (블러 더미 QR + A-042 오버레이)
-        BE-->>Fan: 201 { orderId, orderNumber: "A-042", status: "PAYMENT_PENDING", pickupQrToken: null }
-        Staff->>BE: POST /admin/onsite/orders/A-042/confirm-payment
-        Note over BE: 판매 재고 원자적 차감 + 결제순번(#N) + 실제 1회성 교환 QR 발급
-        BE--)Fan: WS/SSE: ONSITE_PAYMENT_CONFIRMED { status: "PAID", paymentSeq: 15, pickupQrToken }
+        Note over BE: 판매 재고(saleStock) 즉시 선차감 + 구매순번(#N) + 타임슬롯 배정 · pickupQrToken = null
+        BE-->>Fan: 201 { orderId, orderNumber: "A-042", paymentSeq: 42, assignedSlot, status: "PAYMENT_PENDING", pickupQrToken: null }
+        alt 배정 타임슬롯 내 현장 데스크 결제 완료
+            Staff->>BE: POST /admin/onsite/orders/A-042/confirm-payment
+            Note over BE: PAID 확정(기존 순번 유지) + 실제 1회성 교환 QR 발급
+            BE--)Fan: WS/SSE: ONSITE_PAYMENT_CONFIRMED { status: "PAID", paymentSeq: 42, pickupQrToken }
+        else 배정 타임슬롯 종료 시각 초과 미결제
+            Note over BE: 스케줄러 자동취소(EXPIRED) & 선차감 판매재고(saleStock) 즉시 원복
+            BE--)Fan: WS/SSE & Push: ORDER_AUTO_CANCELLED { orderId, status: "EXPIRED" }
+        end
     end
 
     Staff->>BE: POST /admin/onsite/pickup/verify-qr { pickupQrToken }
@@ -126,15 +131,32 @@ export type AccountRole = 'MASTER' | 'ADMIN' | 'STAFF';
 export type ReturnCondition = 'NORMAL' | 'DEFECTIVE';
 
 export type OrderStatus =
-  | 'PAYMENT_PENDING'    // 현장결제 대기 (재고 미차감 · 블러 더미 QR + 현장결제 코드 오버레이)
-  | 'ONSITE_LOCKED'      // 스태프 수동 안전 홀드 ON (POS 수납 중 임시 재고 제외 · 방치 30분 자동 해제 안전망/연장 가능)
-  | 'REORDER_REQUIRED'   // 스태프 재주문 요청됨 (고객 APP_10_02 편집·퀵 상품 고르기 대기)
-  | 'PAID'               // 결제완료 / 픽업 대기 (판매 재고 확정 차감 · 결제순번 부여 · 실제 1회성 QR 발급 · QR 스캔 전 취소 가능)
+  | 'PAYMENT_PENDING'    // 현장결제 대기 (주문 시 판매재고 선차감 · 순번/타임슬롯 배정 · 블러 더미 QR + 코드)
+  | 'PAID'               // 결제완료 / 픽업 대기 (온라인은 시간 경과 미취소 · 실제 1회성 QR 발급 · QR 스캔 전 취소 가능)
   | 'PICKED_UP'          // 수령완료 (스태프 QR 스캔 즉석 전달 확정 · 1회성 QR 만료)
   | 'PARTIALLY_REFUNDED' // 부분 환불 완료
   | 'REFUNDED'           // 전체 환불 완료
   | 'CANCELLED'          // 주문 취소 완료
-  | 'EXPIRED';           // 현장결제 미결제 마감 만료
+  | 'EXPIRED';           // 현장결제 배정 타임슬롯 미결제 자동취소 (선차감 판매재고 즉시 원복)
+
+export interface ExchangeTimeSlot {
+  slotId: string;
+  eventId: string;
+  label: string;              // e.g. '1타임', '2타임'
+  startTime: string;          // 'HH:mm' (행사 현지 타임존 기준 e.g. '10:00')
+  endTime: string;            // 'HH:mm' (e.g. '11:00', 현장결제 자동취소 기준 시각)
+  capacity: number;           // 정원 e.g. 100
+  startSeq: number;           // 시작 순번 e.g. 1
+  endSeq: number;             // 종료 순번 e.g. 100
+  autoCancelOnsite: boolean;  // default true (온라인 결제는 항상 미취소)
+}
+
+export interface GiftTier {
+  tierId: string;
+  minOrderAmount: number;     // 단일 주문 기준 금액 (행사 통화 기준 e.g. 50.00)
+  giftNameKo: string;         // e.g. '랜덤 포토카드 1종'
+  giftNameEn: string;         // e.g. 'Random Photo Card (1 ea)'
+}
 
 export interface EventSummary {
   eventId: string;
@@ -151,6 +173,8 @@ export interface EventSummary {
   gpsEnabled: boolean;
   gpsRadiusMeter: number;     // default 300
   supportedPayments: PaymentMethod[];
+  giftEnabled: boolean;       // 사은품 증정 이벤트 ON/OFF
+  giftTiers: GiftTier[];      // 단일 주문 기준 금액별 사은품 구간
 }
 
 export interface SkuInventory {
@@ -166,7 +190,9 @@ export interface SkuInventory {
 export interface OrderDetailResponse {
   orderId: string;
   orderNumber: string;        // 현장결제 코드 겸용 e.g. 'A-042'
-  paymentSeq: number | null;  // PAYMENT_PENDING 시 null, PAID 이후 #1, #2...
+  paymentSeq: number;         // 온라인/현장 모두 주문 생성·확정 시 즉시 부여 (#1, #2...)
+  assignedSlot: ExchangeTimeSlot | null; // 구매순번 기반 배정 교환 타임슬롯
+  autoCancelAt?: string | null; // 현장결제(PAYMENT_PENDING)만 설정 (ISO 8601), 온라인은 null
   paymentMethod: PaymentMethod;
   status: OrderStatus;
   currency: LockedCurrency;
@@ -177,6 +203,13 @@ export interface OrderDetailResponse {
   pgReceiptUrl?: string | null; // 온라인 카드 PG 공식 매출전표 URL (현장결제 시 null)
   pickupQrToken: string | null; // PAYMENT_PENDING 시 반드시 null (보안 무결성)
   gpsStatus: 'VERIFIED' | 'EXEMPTED' | 'NOT_REQUIRED' | 'DISABLED';
+  giftReward?: {              // 단일 주문 기준 금액 달성 시 사은품 정보 (미달 시 null)
+    tierId: string;
+    giftNameKo: string;
+    giftNameEn: string;
+    status: 'LOCKED_BEFORE_SCAN' | 'UNLOCKED' | 'RECEIVED'; // 스태프 QR 스캔 시 UNLOCKED → 고객 화면 [사은품 교환] 버튼 생성
+    receivedAt?: string | null;
+  } | null;
   items: Array<{
     orderItemId: string;
     skuId: string;
@@ -228,23 +261,23 @@ export interface ExchangeRequest {
 | `PATCH` | `/api/v1/users/me` / `/users/me/locale` | 회원 정보 수정 및 언어(`KO`/`EN`) 저장 |
 | `DELETE` | `/api/v1/users/me` | 회원 탈퇴 (진행 중 주문·환불 존재 시 `409 Conflict`) |
 
-### B. 행사 · 상품 · 온라인결제 GPS 검증 (`apps/customer`)
+### B. 행사 · 상품 · 결제 시 공통 GPS 검증 (`apps/customer`)
 | Method | Endpoint | 설명 |
 | :--- | :--- | :--- |
 | `GET` | `/api/v1/events` | `isVisibleToUser: true` 노출 행사 목록 (`timezone`, `isOpenToday`, 통화/세율 포함) |
 | `GET` | `/api/v1/events/{eventId}/products` | `1차 아티스트 > 2차 굿즈` 카테고리별 상품 목록 (`saleStock` 기준 실시간 품절) |
-| `POST` | `/api/v1/events/{eventId}/gps/verify` | 온라인결제 시 기기 GPS 좌표 반경 검증 *(당일 예외 승인 회원은 자동 통과)* |
-| `POST` | `/api/v1/events/{eventId}/gps-exemption-requests` | *(Q6 확정 시 세부 스펙 반영)* 온라인결제 GPS 실패 시 예외 요청 |
+| `POST` | `/api/v1/events/{eventId}/gps/verify` | **온라인·현장결제 공통** 기기 GPS 좌표 반경 검증 *(당일 예외 승인 회원은 자동 통과)* |
+| `POST` | `/api/v1/events/{eventId}/gps-exemption-requests` | *(Q6 확정 시 세부 스펙 반영)* 결제 시 GPS 실패 예외 요청 |
 
-### C. 듀얼 결제 (`온라인` / `현장결제`) · 주문 · 취소 · 영수증 (`apps/customer`)
+### C. 듀얼 결제 (`온라인` / `현장결제`) · 주문 · 취소 · 명세 (`apps/customer`)
 | Method | Endpoint | 설명 |
 | :--- | :--- | :--- |
 | `POST` | `/api/v1/orders/online/prepare` | 온라인 카드결제 주문 생성 & 행사 고정 통화 PG 파라미터 + 현지 판매세 산출 |
-| `POST` | `/api/v1/orders/{orderId}/confirm` | PG 최종 승인 확정 → `saleStock` 원자적 차감 + 결제순번(`#N`) + 실제 1회성 교환 QR 발급 |
-| `POST` | `/api/v1/orders/onsite` | **현장결제 대기 주문 생성 (GPS 무관)** (`PAYMENT_PENDING`, `pickupQrToken: null`, `orderNumber: 'A-042'`) |
-| `PATCH` | `/api/v1/orders/{orderId}/onsite-items` | 현장결제 대기 상품 수정·퀵 담기 (기존 코드 `A-042` 유지 · 스태프 화면 실시간 갱신) |
-| `GET` | `/api/v1/orders` / `/orders/{orderId}` | 내 주문 목록 및 통합 주문·결제 상세 *(현지 타임존 · `Sales Tax Rate` 세전/세액/세후 · 교환/부분환불 · 온라인 `pgReceiptUrl` 포함)* |
+| `POST` | `/api/v1/orders/{orderId}/confirm` | PG 최종 승인 확정 → `saleStock` 원자적 차감 + 구매순번(`#N`)·타임슬롯 배정 + 1회성 교환 QR 발급 |
+| `POST` | `/api/v1/orders/onsite` | **현장결제 주문 생성 (공통 GPS 통과 필수)** → `saleStock` 즉시 선차감 + 구매순번(`#N`)·타임슬롯 배정 (`PAYMENT_PENDING`, `pickupQrToken: null`, `orderNumber: 'A-042'`) |
+| `GET` | `/api/v1/orders` / `/orders/{orderId}` | 내 주문 목록 및 통합 주문·결제 상세 *(현지 타임존 · 배정 타임슬롯 · `Sales Tax Rate` 세전/세액/세후 · 교환/부분환불 · 온라인 `pgReceiptUrl` 포함)* |
 | `POST` | `/api/v1/orders/{orderId}/cancel` | `PAYMENT_PENDING` 또는 `PAID`(QR 스캔 전) 주문 고객 취소 (온라인 건 원승인 PG 취소 + `saleStock` 원복) |
+| `POST` | `/api/v1/orders/{orderId}/confirm-gift` | **고객 화면 `[🎁 사은품 교환]` 스태프 클릭 확정 (`APP-10`)** — QR 스캔으로 `UNLOCKED`된 주문만 허용(`LOCKED_BEFORE_SCAN` 시 `403`, 중복 시 `409`) |
 
 ### D. 1:1 문의 · 공지/FAQ · 알림함 (`apps/customer`)
 | Method | Endpoint | 설명 |
@@ -259,13 +292,13 @@ export interface ExchangeRequest {
 
 | 영역 | Method | 핵심 Endpoint | 설명 |
 | :--- | :---: | :--- | :--- |
-| **통합 인증** | `POST` | `/api/v1/admin/auth/login`, `/auth/me` | 마스터/관리자/스태프 단일 로그인 및 메뉴·세부탭 ACL/랜딩 정보 반환 |
+| **통합 인증** | `POST` | `/api/v1/admin/auth/login`, `/logout`, `/switch-staff`, `/password-reset-request`, `/auth/me` | 마스터/관리자/고정 스태프(`staff01...`) 단일 로그인(행사 하루 · 최대 24h), 공용 태블릿 ID+PW 교대 전환(출퇴근/근무시간 기록), 비번 초기화 요청 |
 | **대시보드** | `GET` | `/api/v1/admin/dashboard/summary` | 행사 현지 타임존 기준 매출(세전/세후)·주문/픽업/GPS예외·3분할 재고 임박 |
 | **행사·GPS·세율** | `CRUD` | `/api/v1/admin/events`, `/events/{id}/visibility`, `/events/{id}/gps-exemptions` | 행사·타임존·통화·`salesTaxRate` 관리 및 온라인 GPS 예외 허용·해제 |
 | **상품·3분할 재고** | `CRUD/POST` | `/api/v1/admin/artists`, `/goods-categories`, `/products`, `/inventory/{skuId}/warehousing`, `/convert-qty`, `/damaged`, `/toggle-soldout` | 아티스트·공용 굿즈 마스터, 행사 연동 상품 및 **`판매/보류/불량` 3분할 재고 (`Hold ↔ Sale` 전환 포함)** 제어 |
 | **주문·2탭 환불/교환·정산** | `GET/POST` | `/api/v1/admin/orders`, `/orders/{id}/refund`, `/orders/{id}/exchange`, `/events/{id}/noshow-refund`, `/events/{id}/revenue/matrix`, `/revenue/export.xlsx` | 주문 조회, **1:1 행 단위 `[환불]`/`[교환]`**, 미수령 일괄 마감, **상품·일자별 정산 엑셀(`.xlsx`)** |
-| **현장 스태프 작업 (`ADMIN-06`)** | `GET/POST` | `/api/v1/admin/onsite/orders/{code}`, `/hold` (수동 ON·30분/연장), `/release-hold`, `/request-reorder`, `/confirm-payment`, `/pickup/verify-qr`, `/pickup/complete`, `/onsite/orders/{id}/exchange`, `/refund` | 현장결제 코드 조회·스태프 수동 안전 홀드(30분)·재주문 요청·결제완료(교환 QR 생성), 카메라 QR 즉석 픽업, **현장 2탭 교환/환불** |
-| **결제순 푸시·공지·회원·계정·CS·약관** | `CRUD/POST` | `/api/v1/admin/seq-pushes`, `/urgent-notices`, `/members`, `/accounts`, `/inquiries`, `/settings/terms` | 결제순 구간 푸시, 회원·GPS예외·구매이력, 통합 ACL 계정, CS 게시판, 약관 CMS |
+| **현장 스태프 작업 (`ADMIN-06`)** | `GET/POST` | `/api/v1/admin/onsite/orders/{code}`, `/confirm-payment`, `/pickup/verify-qr`, `/pickup/complete`, `/onsite/orders/{id}/confirm-gift`, `/exchange`, `/refund` | 현장결제 코드 조회(타임슬롯 유효성·만료 차단)·결제완료(교환 QR 생성), 카메라 QR 즉석 픽업 & **사은품 교환 완료 확정**, **현장 2탭 교환/환불** |
+| **타임슬롯·푸시·공지·회원·계정·CS·약관** | `CRUD/POST` | `/api/v1/admin/events/{id}/time-slots`, `/seq-pushes`, `/urgent-notices`, `/members`, `/accounts`, `/inquiries`, `/settings/terms` | **교환 타임슬롯·인원 분할 설정(현장 미결제 자동취소)**, 구간 푸시, 회원·GPS예외, 통합 ACL 계정, CS 게시판, 약관 CMS |
 
 ---
 
@@ -273,9 +306,9 @@ export interface ExchangeRequest {
 
 | 이벤트명 | 수신 대상 | 페이로드 예시 |
 | :--- | :--- | :--- |
-| `ONSITE_REORDER_REQUESTED` | `customer` | `{ orderId, orderNumber: "A-042", shortageItems: [{ skuId, requestedQty, availableQty }] }` *(고객 `APP_10_02` 퀵 상품 고르기 자동 오픈)* |
-| `ONSITE_ORDER_UPDATED` | `admin` | `{ orderId, orderNumber: "A-042", items[], totalAmount }` *(스태프 `ADMIN-06 ①` 화면 실시간 갱신 · 필요 시 수동 홀드 ON)* |
-| `ONSITE_PAYMENT_CONFIRMED` | `customer`, `admin` | `{ orderId, orderNumber: "A-042", paymentSeq: 15, status: "PAID", pickupQrToken }` *(전역 주황 바 소멸 · 블러 해제 → 실제 교환 QR 활성)* |
+| `ONSITE_PAYMENT_CONFIRMED` | `customer`, `admin` | `{ orderId, orderNumber: "A-042", paymentSeq: 42, status: "PAID", pickupQrToken }` *(전역 교환타임 바 상태 갱신 · 블러 해제 → 실제 교환 QR 활성)* |
+| `ORDER_AUTO_CANCELLED` | `customer`, `admin` | `{ orderId, orderNumber: "A-042", status: "EXPIRED", slotLabel: "1타임 10:00~11:00", stockRestored: true }` *(현장결제 타임슬롯 미결제 자동취소 · 남은 배정 주문 없으면 전역 바 소멸)* |
+| `GIFT_EXCHANGE_UNLOCKED` | `customer` | `{ orderId, tierId, giftNameKo, giftNameEn }` *(스태프 QR 스캔 즉시 고객 `APP-10` 화면에 `[🎁 사은품 교환]` 버튼 활성화)* |
 | `ORDER_STATUS_CHANGED` | `customer`, `admin` | `{ orderId, status: "PAID" \| "PICKED_UP" \| "PARTIALLY_REFUNDED" \| "REFUNDED", pickupScanLocked?: boolean, updatedAt }` |
 | `INVENTORY_UPDATED` | `customer`, `admin` | `{ productId, skuId, saleStock, holdStock, damagedStock, isForceSoldout }` *(고객 앱은 `saleStock` 기준 품절 표시)* |
 | `EVENT_VISIBILITY_UPDATED` | `customer` | `{ eventId, isVisibleToUser, displayOrder }` |

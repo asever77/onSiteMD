@@ -22,7 +22,7 @@ const { toggle, boxClass } = useScreenPin()
         <span class="rounded bg-white/15 px-2 py-0.5">권한별 메뉴/랜딩 분기</span>
         <span class="rounded bg-white/15 px-2 py-0.5">3분할 재고 (판매·보류·불량)</span>
         <span class="rounded bg-white/15 px-2 py-0.5">[환불]/[교환] 2탭 분리</span>
-        <span class="rounded bg-white/15 px-2 py-0.5">온라인결제 GPS 예외 (요청 방식 논의중)</span>
+        <span class="rounded bg-white/15 px-2 py-0.5">결제 시 GPS 공통 체크 · 타임슬롯 자동취소</span>
         <span class="rounded bg-white/15 px-2 py-0.5">세금 포함 정산 엑셀(.xlsx)</span>
       </div>
     </div>
@@ -42,9 +42,9 @@ const { toggle, boxClass } = useScreenPin()
         </Flex>
         <ul class="space-y-1 text-[0.98rem] text-gray-700">
           <li><strong>ADMIN-00</strong> 통합 로그인 (권한별 랜딩)</li>
-          <li><strong>ADMIN-01</strong> 통합 운영 대시보드</li>
-          <li><strong>ADMIN-02</strong> 행사 · GPS(예외) · 타임존/세율</li>
-          <li><strong>ADMIN-03</strong> 카테고리(`아티스트&gt;굿즈`) · 상품</li>
+          <li><strong>ADMIN-01</strong> 전체 통합 · 행사 대시보드 (2p)</li>
+          <li><strong>ADMIN-02</strong> 행사 등록(6대설정)·GPS·세율</li>
+          <li><strong>ADMIN-03</strong> 아티스트별 상품 마스터 · 자동연동</li>
           <li><strong>ADMIN-04</strong> 3분할 재고 (`Hold↔Sale` · 불량)</li>
         </ul>
       </Flex>
@@ -63,7 +63,7 @@ const { toggle, boxClass } = useScreenPin()
         </Flex>
         <ul class="space-y-1.5 text-[0.98rem] text-gray-800">
           <li><strong>ADMIN-05</strong> 주문 · `[환불]`/`[교환]` 2탭 · 미수령 마감 · <strong>상품·일자별 정산 엑셀</strong></li>
-          <li><strong>ADMIN-06 [현장 핵심 · 2p]</strong> ① 현장결제 확인(코드→금액→QR 생성) ② QR 카메라 즉석 픽업 ③ 현장 교환·환불</li>
+          <li><strong>ADMIN-06 [현장 핵심 · 2p]</strong> ① 현장결제 확인(코드→타임슬롯·선차감 확인→QR 생성) ② QR 카메라 즉석 픽업 ③ 현장 교환·환불</li>
         </ul>
       </Flex>
 
@@ -80,7 +80,7 @@ const { toggle, boxClass } = useScreenPin()
           <span class="text-[1.12rem] font-extrabold text-gray-900">3. 푸시 · 회원 · 권한 · 설정 (5종)</span>
         </Flex>
         <ul class="space-y-1 text-[0.98rem] text-gray-700">
-          <li><strong>ADMIN-07</strong> 결제순 구간 푸시 · 공지 · FAQ</li>
+          <li><strong>ADMIN-07</strong> 교환 타임슬롯 설정 · 순번 푸시 · 공지 · FAQ</li>
           <li><strong>ADMIN-08</strong> 회원 · GPS 예외 · 구매 이력</li>
           <li><strong>ADMIN-09</strong> 관리자·스태프 계정 · ACL</li>
           <li><strong>ADMIN-10</strong> 1:1 고객 문의(CS) 게시판</li>

@@ -74,12 +74,12 @@ function activeStrokeWidth(pinId: string, defaultWidth = 2) {
             </marker>
           </defs>
 
-          <!-- ROW 1: 가입 · 탐색 · 결제 버튼 2종 분기 → (우측) 현장결제(GPS 무관) -->
+          <!-- ROW 1: 가입 · 탐색 · 결제 버튼 2종 분기 → 공통 GPS 체크 -->
           <line x1="194" y1="45" x2="218" y2="45" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow-gray)" />
           <line x1="414" y1="45" x2="438" y2="45" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow-gray)" />
           <line x1="600" y1="45" x2="664" y2="45" stroke="#c2410c" stroke-width="1.9" marker-end="url(#arrow-gray)" />
           <text x="632" y="34" text-anchor="middle" font-size="10" font-weight="800" fill="#c2410c">② 현장결제</text>
-          <text x="632" y="58" text-anchor="middle" font-size="9.5" font-weight="700" fill="#64748b">(GPS 무관)</text>
+          <text x="632" y="58" text-anchor="middle" font-size="9.5" font-weight="700" fill="#c2410c">(GPS·재고차감)</text>
           <line x1="818" y1="45" x2="836" y2="45" stroke="#475569" stroke-width="1.8" marker-end="url(#arrow-gray)" />
 
           <line x1="519" y1="81" x2="519" y2="128" stroke="#7c3aed" stroke-width="2" marker-end="url(#arrow-purple)" />
@@ -118,27 +118,27 @@ function activeStrokeWidth(pinId: string, defaultWidth = 2) {
             <text x="448" y="21.5" text-anchor="middle" font-size="10.5" font-weight="800" fill="#ffffff">2</text>
           </g>
 
-          <!-- [PIN 4] ② 현장결제 (GPS 무관) -->
+          <!-- [PIN 4] ② 현장결제 (공통 GPS · 즉시 재고차감 · 타임슬롯 배정) -->
           <g class="cursor-pointer" @click="toggle('4')">
             <rect
               x="666" y="16" width="152" height="58" rx="10"
               fill="#eff6ff" :stroke="activeStroke('4', '#3b82f6')" :stroke-width="activeStrokeWidth('4')"
             />
-            <text x="742" y="40" text-anchor="middle" font-size="12" font-weight="800" fill="#1e3a8a">현장결제 대기</text>
-            <text x="742" y="58" text-anchor="middle" font-size="9.8" font-weight="600" fill="#2563eb">블러 QR + 코드 A-042</text>
+            <text x="742" y="40" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1e3a8a">현장결제 · 재고선차감</text>
+            <text x="742" y="58" text-anchor="middle" font-size="9.4" font-weight="600" fill="#dc2626">타임 내 미결제 자동취소</text>
 
             <rect
               x="838" y="16" width="146" height="58" rx="10"
               fill="#fff7ed" :stroke="activeStroke('4', '#f97316')" :stroke-width="activeStrokeWidth('4')"
             />
             <text x="911" y="40" text-anchor="middle" font-size="12" font-weight="800" fill="#9a3412">스태프 결제완료</text>
-            <text x="911" y="58" text-anchor="middle" font-size="9.8" font-weight="600" fill="#c2410c">ADMIN-06 ① · 재고차감</text>
+            <text x="911" y="58" text-anchor="middle" font-size="9.6" font-weight="600" fill="#c2410c">ADMIN-06 ① · QR 생성</text>
 
             <circle cx="674" cy="18" r="10" :fill="pinFill('4')" stroke="#ffffff" stroke-width="1.5" />
             <text x="674" y="21.5" text-anchor="middle" font-size="10.5" font-weight="800" fill="#ffffff">4</text>
           </g>
 
-          <!-- ROW 2: ① 온라인결제 전용 GPS 체크 → PG 승인 / 예외 요청(미정) -->
+          <!-- ROW 2: 공통 GPS 예외 요청(미정) · ① 온라인결제 PG 승인 / ② 현장결제 미결제 자동취소 -->
           <line x1="444" y1="166" x2="398" y2="166" stroke="#059669" stroke-width="2" marker-end="url(#arrow-green)" />
           <text x="421" y="159" text-anchor="middle" font-size="10.5" font-weight="800" fill="#059669">통과</text>
           <line x1="210" y1="166" x2="174" y2="166" stroke="#dc2626" stroke-width="1.8" marker-end="url(#arrow-red)" />
@@ -169,8 +169,8 @@ function activeStrokeWidth(pinId: string, defaultWidth = 2) {
               points="519,130 594,166 519,202 444,166"
               fill="#fffbeb" :stroke="activeStroke('3', '#d97706')" :stroke-width="activeStrokeWidth('3')"
             />
-            <text x="519" y="162" text-anchor="middle" font-size="11.2" font-weight="800" fill="#92400e">온라인 GPS 체크</text>
-            <text x="519" y="177" text-anchor="middle" font-size="10.2" font-weight="700" fill="#92400e">반경 통과 / 예외?</text>
+            <text x="519" y="162" text-anchor="middle" font-size="11.2" font-weight="800" fill="#92400e">공통 GPS 체크</text>
+            <text x="519" y="177" text-anchor="middle" font-size="10.2" font-weight="700" fill="#92400e">온라인 · 현장 공통</text>
 
             <rect
               x="654" y="137" width="222" height="58" rx="10"
@@ -221,8 +221,8 @@ function activeStrokeWidth(pinId: string, defaultWidth = 2) {
               x="170" y="257" width="212" height="58" rx="10"
               fill="#fff7ed" :stroke="activeStroke('5', '#f97316')" :stroke-width="activeStrokeWidth('5')"
             />
-            <text x="276" y="281" text-anchor="middle" font-size="12" font-weight="800" fill="#9a3412">결제순 구간 호출 (픽업 대기)</text>
-            <text x="276" y="299" text-anchor="middle" font-size="10.2" font-weight="600" fill="#c2410c">ADMIN-07 순번 푸시 (#1~#100)</text>
+            <text x="276" y="281" text-anchor="middle" font-size="11.5" font-weight="800" fill="#9a3412">타임슬롯 호출 (10~11시 100명)</text>
+            <text x="276" y="299" text-anchor="middle" font-size="9.8" font-weight="600" fill="#c2410c">온라인: 미방문 유지 / 현장: 자동취소</text>
 
             <polygon
               points="484,251 552,286 484,321 416,286"
@@ -298,7 +298,7 @@ function activeStrokeWidth(pinId: string, defaultWidth = 2) {
 
           <!-- 하단 도표 캡션 -->
           <text x="500" y="462" text-anchor="middle" font-size="12.5" font-weight="800" fill="#334155">
-            [그림 1] onSiteMD 전체 서비스 핵심 프로세스 플로우 (온라인 GPS 체크 · 현장결제 GPS 무관 · QR 스캔 즉석 픽업)
+            [그림 1] onSiteMD 전체 서비스 핵심 프로세스 플로우 (온라인·현장 공통 GPS · 주문 시 재고차감 · 타임슬롯 현장 미결제 자동취소)
           </text>
         </svg>
       </div>

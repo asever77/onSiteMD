@@ -9,9 +9,9 @@ const { toggle, boxClass, darkBoxClass, dangerBoxClass } = useScreenPin()
 </script>
 
 <template>
-  <Flex dir="col" gap="2.5" class="flex-1">
-    <Flex dir="col" align="cc" class="flex-1 rounded-lg border border-gray-200 bg-gray-50 p-4">
-      <Flex dir="col" gap="2.5" class="w-full max-w-[36rem] rounded-xl border border-gray-300 bg-white p-4 shadow-sm">
+  <Flex dir="col" gap="2" class="flex-1">
+    <Flex dir="col" align="cc" class="flex-1 rounded-lg border border-gray-200 bg-gray-50 p-3.5">
+      <Flex dir="col" gap="2" class="w-full max-w-[38rem] rounded-xl border border-gray-300 bg-white p-4 shadow-sm">
         <Flex
           dir="col"
           align="cc"
@@ -23,9 +23,9 @@ const { toggle, boxClass, darkBoxClass, dangerBoxClass } = useScreenPin()
         >
           <Flex align="cc" gap="1.5">
             <StoryboardPin description="1" :inline="false" />
-            <span class="text-[1.35rem] font-extrabold text-gray-900">ON-SITE MD</span>
+            <span class="text-[1.3rem] font-extrabold text-gray-900">ON-SITE MD</span>
           </Flex>
-          <span class="text-[0.95rem] font-semibold text-gray-500">Admin &amp; Staff 단일 통합 로그인 (PC·태블릿·모바일)</span>
+          <span class="text-[0.9rem] font-semibold text-gray-500">Admin &amp; Staff 단일 통합 로그인 (PC·태블릿·모바일)</span>
         </Flex>
 
         <Flex
@@ -33,14 +33,16 @@ const { toggle, boxClass, darkBoxClass, dangerBoxClass } = useScreenPin()
           gap="1"
           role="button"
           tabindex="0"
-          :class="['cursor-pointer rounded border p-2.5 transition', boxClass('2')]"
+          :class="['cursor-pointer rounded border p-2 transition', boxClass('2')]"
           @click="toggle('2')"
         >
           <Flex align="sc" gap="1.5">
             <StoryboardPin description="2" :inline="false" />
-            <span class="text-[1rem] font-bold">이메일 또는 스태프 사번 ID</span>
+            <span class="text-[0.95rem] font-bold">관리자 이메일 또는 고정 스태프 ID</span>
           </Flex>
-          <div class="rounded border border-gray-300 bg-gray-50 px-2 py-1 text-[0.95rem] text-gray-400">admin@onsite-md.kr / STAFF-012</div>
+          <div class="rounded border border-gray-300 bg-gray-50 px-2.5 py-1 text-[0.9rem] text-gray-500">
+            admin@onsite-md.kr / staff01 · staff02 ...
+          </div>
         </Flex>
 
         <Flex
@@ -48,79 +50,95 @@ const { toggle, boxClass, darkBoxClass, dangerBoxClass } = useScreenPin()
           gap="1"
           role="button"
           tabindex="0"
-          :class="['cursor-pointer rounded border p-2.5 transition', boxClass('3')]"
+          :class="['cursor-pointer rounded border p-2 transition', boxClass('3')]"
           @click="toggle('3')"
         >
           <Flex align="bwc">
             <Flex align="sc" gap="1.5">
               <StoryboardPin description="3" :inline="false" />
-              <span class="text-[1rem] font-bold">비밀번호</span>
+              <span class="text-[0.95rem] font-bold">비밀번호</span>
             </Flex>
-            <span class="text-[0.88rem] text-gray-400">👁 표시</span>
+            <span class="text-[0.84rem] text-gray-400">👁 표시</span>
           </Flex>
-          <div class="rounded border border-gray-300 bg-gray-50 px-2 py-1 text-[0.95rem] text-gray-400">••••••••••••</div>
+          <div class="rounded border border-gray-300 bg-gray-50 px-2.5 py-1 text-[0.9rem] text-gray-400">••••••••••••</div>
           <Flex
             align="sc"
             gap="1.5"
             role="button"
             tabindex="0"
-            :class="['cursor-pointer rounded border px-2 py-1 text-[0.9rem] font-bold transition', dangerBoxClass('3-1')]"
+            :class="['cursor-pointer rounded border px-2 py-1 text-[0.84rem] font-bold transition', dangerBoxClass('3-1')]"
             @click.stop="toggle('3-1')"
           >
             <StoryboardPin description="3-1" :inline="false" />
-            <span>5회 실패 15분 자동 잠금 (잔여 14:52 · 마스터 해제)</span>
+            <span>5회 실패 15분 잠금 (마스터·담당 운영관리자 즉시 해제 가능)</span>
           </Flex>
         </Flex>
 
         <Flex
-          align="cc"
+          dir="col"
           gap="1.5"
           role="button"
           tabindex="0"
-          :class="['cursor-pointer rounded-lg border py-2 text-[1.05rem] font-bold transition', darkBoxClass('4')]"
+          :class="['cursor-pointer rounded-lg border p-2 transition', boxClass('4')]"
           @click="toggle('4')"
         >
-          <StoryboardPin description="4" :inline="false" />
-          <span>로그인 (8시간 세션 · 권한별 자동 랜딩)</span>
+          <div :class="['flex items-center justify-center gap-1.5 rounded-lg border py-2 text-[1rem] font-bold', darkBoxClass('4')]">
+            <StoryboardPin description="4" :inline="false" />
+            <span>로그인 (행사 하루 · 최대 24시간 세션 · 근무시간 자동 기록)</span>
+          </div>
+          <Flex align="bwc" class="px-1 text-[0.82rem] font-semibold text-gray-600">
+            <span>※ 행사 현지 마감 +2시간 후 자동 만료</span>
+            <span class="font-bold text-blue-700 underline">비밀번호를 잊으셨나요? / 초기화 요청 →</span>
+          </Flex>
         </Flex>
       </Flex>
     </Flex>
 
     <Grid cols="2" gap="2.5">
+      <!-- 5. 공용 태블릿 작업자 교대 전환 & 근무시간 기록 -->
       <Flex
         dir="col"
         gap="1"
         role="button"
         tabindex="0"
-        :class="['cursor-pointer rounded-lg border p-2.5 text-[0.92rem] transition', boxClass('5')]"
+        :class="['cursor-pointer rounded-lg border p-2.5 text-[0.88rem] transition', boxClass('5', 'border-blue-300 bg-blue-50/40')]"
         @click="toggle('5')"
       >
-        <Flex align="bwc" class="font-bold">
+        <Flex align="bwc" class="font-bold text-blue-950">
           <Flex align="sc" gap="1.5">
             <StoryboardPin description="5" :inline="false" />
-            <span>공용기기 4자리 PIN 빠른 전환</span>
+            <span>공용 태블릿 작업자 교대 &amp; 출퇴근 기록</span>
           </Flex>
-          <span class="rounded bg-blue-50 px-1.5 py-0.5 text-[0.82rem] text-blue-700">STAFF → ADMIN-06</span>
+          <span class="rounded bg-blue-100 px-1.5 py-0.5 text-[0.76rem] text-blue-800">개인폰은 전환 불필요</span>
         </Flex>
-        <div class="text-gray-600">현장 태블릿 교대 시 상단 프로필에서 4자리 PIN 입력으로 즉시 작업자 전환</div>
+        <div class="rounded border border-blue-200 bg-white px-2 py-1 text-[0.82rem] text-gray-700">
+          상단 프로필 → <strong>교대 아이디 선택(`staff02 ▾`) → [변경] → 비밀번호 입력 모달</strong>
+        </div>
+        <div class="text-[0.8rem] text-blue-900">
+          ※ 전환/로그아웃 시 이전 작업자 <strong>로그아웃 시각</strong> + 새 작업자 <strong>로그인 시각</strong> 자동 저장 → 근무시간 집계
+        </div>
       </Flex>
 
+      <!-- 6. 비밀번호 초기화 요청 & 직접/요청 설정 모달 -->
       <Flex
         dir="col"
         gap="1"
         role="button"
         tabindex="0"
-        :class="['cursor-pointer rounded-lg border p-2.5 text-[0.92rem] transition', boxClass('6')]"
+        :class="['cursor-pointer rounded-lg border p-2.5 text-[0.88rem] transition', boxClass('6', 'border-amber-300 bg-amber-50/40')]"
         @click="toggle('6')"
       >
-        <Flex align="bwc" class="font-bold">
+        <Flex align="bwc" class="font-bold text-amber-950">
           <Flex align="sc" gap="1.5">
             <StoryboardPin description="6" :inline="false" />
-            <span>최초/임시 PW 강제 변경 모달</span>
+            <span>비밀번호 초기화 요청 · 최초 비번 설정</span>
           </Flex>
-          <span class="rounded bg-red-50 px-1.5 py-0.5 text-[0.82rem] text-red-700">닫기 불가</span>
+          <span class="rounded bg-amber-200 px-1.5 py-0.5 text-[0.76rem] text-amber-900">로그인 화면 요청</span>
         </Flex>
-        <div class="text-gray-600">셀프 재설정 없음 — 마스터가 ADMIN-09에서 임시 PW 초기화 및 잠금 해제</div>
+        <div class="text-[0.82rem] text-gray-700">
+          • <strong>관리자</strong>: 이메일 재설정 링크 또는 마스터 초기화 요청<br>
+          • <strong>스태프(`staff01`)</strong>: ID 입력 → <strong>운영관리자 `ADMIN-09`로 초기화 요청</strong> (또는 관리자가 최초 비번 설정 요청)
+        </div>
       </Flex>
     </Grid>
   </Flex>

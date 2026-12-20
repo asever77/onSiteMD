@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { Flex, Grid } from '~/components/common/Layout'
 import StoryboardPin from '../../StoryboardPin.vue'
+import AdminShell from '../../chrome/AdminShell.vue'
 import type { StoryboardSlideData } from '../../types'
 import { useScreenPin } from '../useScreenPin'
 
@@ -9,6 +10,7 @@ const { toggle, boxClass, dangerBoxClass } = useScreenPin()
 </script>
 
 <template>
+  <AdminShell active-menu="ADMIN-04">
   <Flex dir="col" gap="2.5" class="flex-1">
     <!-- 1. 5종 재고 KPI 스트립 -->
     <Grid
@@ -58,7 +60,10 @@ const { toggle, boxClass, dangerBoxClass } = useScreenPin()
           <StoryboardPin description="2" :inline="false" />
           <span>SKU별 실시간 3분할 재고 테이블</span>
         </Flex>
-        <span class="rounded bg-amber-100 px-2 py-0.5 text-[0.82rem] text-amber-900">[☑ 판매재고 ≤10만 보기]</span>
+        <Flex align="sc" gap="1.5">
+          <span class="rounded border border-orange-300 bg-orange-50 px-2 py-0.5 text-[0.8rem] font-bold text-orange-800">⏰ 타임슬롯 미결제 자동취소 → 판매재고 자동 원복</span>
+          <span class="rounded bg-amber-100 px-2 py-0.5 text-[0.82rem] text-amber-900">[☑ 판매재고 ≤10만 보기]</span>
+        </Flex>
       </Flex>
       <div class="space-y-1">
         <Flex align="bwc" class="rounded border border-red-200 bg-red-50/50 px-2.5 py-1.5">
@@ -125,4 +130,5 @@ const { toggle, boxClass, dangerBoxClass } = useScreenPin()
       </Flex>
     </Grid>
   </Flex>
+  </AdminShell>
 </template>

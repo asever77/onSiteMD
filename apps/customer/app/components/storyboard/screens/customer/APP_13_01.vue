@@ -65,7 +65,13 @@ const { toggle, boxClass } = useScreenPin()
           <StoryboardPin description="3" :inline="false" />
           <span>고객 지원</span>
         </Flex>
-        <Flex align="bwc" class="border-b border-gray-100 py-1 font-semibold"><span>1:1 문의 (APP-14)</span><span>&gt;</span></Flex>
+        <Flex align="bwc" class="border-b border-gray-100 py-1 font-semibold">
+          <Flex align="sc" gap="1.5">
+            <span>1:1 문의 (APP-14)</span>
+            <span class="rounded bg-amber-100 px-1.5 py-0.5 text-[0.74rem] font-bold text-amber-900">주문 내역 보유 시만 노출</span>
+          </Flex>
+          <span>&gt;</span>
+        </Flex>
         <Flex align="bwc" class="py-1 font-semibold"><span>공지사항 &amp; FAQ (APP-17)</span><span>&gt;</span></Flex>
       </Flex>
 

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { Flex, Grid } from '~/components/common/Layout'
 import StoryboardPin from '../../StoryboardPin.vue'
+import AdminShell from '../../chrome/AdminShell.vue'
 import type { StoryboardSlideData } from '../../types'
 import { useScreenPin } from '../useScreenPin'
 
@@ -9,6 +10,7 @@ const { toggle, boxClass } = useScreenPin()
 </script>
 
 <template>
+  <AdminShell active-menu="ADMIN-08" scope-mode="global">
   <Grid cols="1fr 1.25fr" gap="2.5" class="flex-1">
     <!-- 1. 좌측: 회원 목록 (마스킹 기본) -->
     <Flex
@@ -30,14 +32,14 @@ const { toggle, boxClass } = useScreenPin()
       <div class="space-y-1.5">
         <div class="rounded border-2 border-blue-600 bg-blue-50/40 p-2">
           <Flex align="bwc">
-            <span class="font-bold">홍*동 (fan***@mail.com)</span>
+            <span class="font-bold">홍*동 <span class="rounded bg-blue-50 px-1 text-[0.74rem] text-blue-700">Google</span> (fan***@mail.com)</span>
             <span class="rounded bg-amber-100 px-1.5 py-0.5 text-[0.78rem] font-bold text-amber-800">GPS 예외</span>
           </Flex>
           <div class="text-[0.84rem] text-gray-500">010-****-5678 · 누적 3건 · $245.10</div>
         </div>
         <div class="rounded border border-gray-200 bg-gray-50 p-2">
           <Flex align="bwc">
-            <span class="font-bold">Jane D** (jane***@mail.com)</span>
+            <span class="font-bold">Jane D** <span class="rounded bg-gray-200 px-1 text-[0.74rem] text-gray-700">이메일</span> (jane***@mail.com)</span>
             <span class="rounded bg-emerald-100 px-1.5 py-0.5 text-[0.78rem] font-bold text-emerald-800">정상</span>
           </Flex>
           <div class="text-[0.84rem] text-gray-500">+1 ***-***-9012 · 누적 1건 · $98.28</div>
@@ -96,4 +98,5 @@ const { toggle, boxClass } = useScreenPin()
       </Flex>
     </Flex>
   </Grid>
+  </AdminShell>
 </template>

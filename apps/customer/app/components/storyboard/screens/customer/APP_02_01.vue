@@ -98,22 +98,22 @@ const { toggle, boxClass } = useScreenPin()
         <div class="py-1 text-gray-500">마이</div>
       </Grid>
 
-      <!-- 2. 전역 최하단 고정 바 (하단 4탭 아래 · safe-area 포함 · APP-01/10 제외 전 페이지 고정 영역) -->
+      <!-- 2. 전역 최하단 내 교환타임 고정 바 (교환타임 배정 시 APP-01/10 제외 전 페이지 최하단 고정) -->
       <Flex
         align="bwc"
         role="button"
         tabindex="0"
-        :class="['cursor-pointer rounded-lg border-2 px-2.5 py-2 shadow-sm transition', boxClass('2', 'border-orange-500 bg-orange-50')]"
+        :class="['cursor-pointer rounded-lg border-2 px-2.5 py-2 shadow-sm transition', boxClass('2', 'border-blue-500 bg-blue-50')]"
         @click="toggle('2')"
       >
         <Flex align="sc" gap="1.5">
           <StoryboardPin description="2" :inline="false" />
-          <div class="text-[0.84rem] leading-tight">
-            <div class="font-extrabold text-orange-950">🟠 현장결제 대기 1건 (A-042) · 결제 전 재고 미확보</div>
-            <div class="text-[0.76rem] font-semibold text-orange-800">모든 페이지 최하단 고정 영역 (하단 메뉴 아래 · safe-area 포함)</div>
+          <div class="text-[0.83rem] leading-tight">
+            <div class="font-extrabold text-blue-950">🎫 내 교환타임 1타임 (10:00~11:00) · #15 (A-042) 외 1건</div>
+            <div class="text-[0.75rem] font-semibold text-blue-800">교환타임 배정 시 상시 고정 · 온라인 미취소 / 현장 미결제 11:00 자동취소</div>
           </div>
         </Flex>
-        <span class="shrink-0 rounded bg-orange-600 px-2 py-0.5 text-[0.8rem] font-bold text-white">코드 보기 →</span>
+        <span class="shrink-0 rounded bg-blue-600 px-2 py-0.5 text-[0.78rem] font-bold text-white">QR/목록 →</span>
       </Flex>
     </Flex>
 
@@ -141,11 +141,11 @@ const { toggle, boxClass } = useScreenPin()
       </Flex>
 
       <div class="rounded-xl border border-dashed border-gray-300 bg-gray-50 p-3.5 text-[0.88rem] text-gray-700">
-        <div class="font-extrabold text-gray-900">현장결제 대기 vs 픽업 QR 분리 노출 규칙</div>
+        <div class="font-extrabold text-gray-900">전역 교환타임 고정 바 &amp; 픽업 QR 통합 노출 규칙</div>
         <ul class="mt-1.5 space-y-1.5">
-          <li><strong>🟠 전역 최하단 고정 바 (하단 메뉴 아래)</strong>: 미결제 건 존재 시 <strong><code>APP-01</code>/<code>10</code> 제외 전 페이지 최하단에 고정 영역 차지</strong> (<code>safe-area</code> 패딩 포함 · 1건 → <code>APP-10</code> 코드 직행 / 2건+ → 개별 대기 목록). 결제 완료 즉시 소멸.</li>
-          <li><strong>🟢 하단 [픽업 QR] 탭 (결제완료 · 수령완료)</strong>: 결제 완료된 픽업 대기 건 존재 시 컬러 활성 (대기 1건 → <code>APP-10</code> QR 직행 / 2건+ → <code>APP-09</code> 픽업 리스트).</li>
-          <li><strong>⚪ 하단 [마이] → 전체 주문내역</strong>: 취소·환불·교환·현장결제 대기 포함 전체 주문 이력 &amp; 영수증.</li>
+          <li><strong>🎫 전역 최하단 고정 바 (교환타임 배정 주문)</strong>: 온라인·현장 구분 없이 <strong>내 주문의 교환타임이 정해지면</strong> <code>APP-01/10</code> 제외 전 페이지 최하단 고정 노출 (수령완료·취소 시 소멸).</li>
+          <li><strong>🟢 하단 [픽업 QR] 탭 (온라인 + 현장결제 통합)</strong>: 진행 중 주문(결제완료·현장결제 대기) 1건 → <code>APP-10</code> 직행 / 2건+ → <code>APP-09</code> 통합 목록 오픈.</li>
+          <li><strong>⚪ 하단 [마이] → 전체 주문내역</strong>: 취소·자동취소·환불·교환 포함 전체 주문 이력 &amp; 결제 명세.</li>
         </ul>
       </div>
     </Flex>

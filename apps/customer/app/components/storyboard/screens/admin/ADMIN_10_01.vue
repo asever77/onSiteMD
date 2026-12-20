@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { Flex, Grid } from '~/components/common/Layout'
 import StoryboardPin from '../../StoryboardPin.vue'
+import AdminShell from '../../chrome/AdminShell.vue'
 import type { StoryboardSlideData } from '../../types'
 import { useScreenPin } from '../useScreenPin'
 
@@ -9,6 +10,7 @@ const { toggle, boxClass, darkBoxClass } = useScreenPin()
 </script>
 
 <template>
+  <AdminShell active-menu="ADMIN-10">
   <Grid cols="1fr 1.3fr" gap="2.5" class="flex-1">
     <!-- 1. 좌측: 미답변 우선 문의 목록 -->
     <Flex
@@ -26,7 +28,7 @@ const { toggle, boxClass, darkBoxClass } = useScreenPin()
       </Flex>
       <div class="rounded border-2 border-blue-600 bg-blue-50/40 p-2">
         <Flex align="bwc" class="text-[0.82rem] font-bold">
-          <span class="text-blue-700">[KO] 상품 불량/교환 · 📎2</span>
+          <span class="text-blue-700">[KO] 중대 불량/누락 · 📎2 (필수)</span>
           <span class="font-mono text-gray-500">A-042</span>
         </Flex>
         <div class="mt-0.5 font-bold">수령한 티셔츠 프린팅 불량 문의드립니다</div>
@@ -60,7 +62,7 @@ const { toggle, boxClass, darkBoxClass } = useScreenPin()
             <span>회원 홍길동 →</span>
           </Flex>
         </Flex>
-        <p class="text-gray-600">현장에서 개봉해 보니 등판 프린팅 일부가 번져 있습니다. 교환 가능한가요?</p>
+        <p class="text-gray-600">부스 철수 후 개봉해 보니 등판 프린팅이 누락되어 있습니다. 증빙 사진 첨부합니다. 환불 검토 부탁드립니다.</p>
         <Flex gap="1.5">
           <span class="rounded bg-gray-200 px-2.5 py-1 text-[0.84rem] font-semibold">🔍 증빙사진 1</span>
           <span class="rounded bg-gray-200 px-2.5 py-1 text-[0.84rem] font-semibold">🔍 증빙사진 2</span>
@@ -80,7 +82,7 @@ const { toggle, boxClass, darkBoxClass } = useScreenPin()
           <span>운영팀 공식 답변 작성</span>
         </Flex>
         <div class="flex-1 rounded border border-gray-300 bg-gray-50 p-2 text-gray-400">
-          답변 내용을 입력하세요 (등록 시 고객 APP-16 노출 · 수정 잠금 · INQUIRY_ANSWERED 푸시 발송)
+          답변 내용을 입력하세요 (수령 후 단순 변심·철수 후 교환 불가 / 중대 불량 환불 검토 안내 → 등록 시 APP-16 노출 · 푸시 발송)
         </div>
         <div :class="['rounded border py-1.5 text-center font-bold', darkBoxClass('3')]">
           답변 등록 &amp; 푸시 발송
@@ -88,4 +90,5 @@ const { toggle, boxClass, darkBoxClass } = useScreenPin()
       </Flex>
     </Flex>
   </Grid>
+  </AdminShell>
 </template>

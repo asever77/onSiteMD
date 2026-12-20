@@ -45,14 +45,14 @@ withDefaults(
       </div>
     </Grid>
 
-    <!-- 전역 최하단 현장결제 대기 고정 바 (미결제 시 전 페이지 최하단 영역 차지 · safe-area 포함) -->
+    <!-- 전역 최하단 내 교환타임 고정 바 (교환타임 배정 주문 존재 시 전 페이지 최하단 영역 차지 · safe-area 포함) -->
     <Flex
       v-if="showPendingBar"
       align="bwc"
-      class="rounded border border-orange-400 bg-orange-50 px-2.5 py-1 text-[0.76rem] font-bold text-orange-950"
+      class="rounded border border-blue-500 bg-blue-50 px-2.5 py-1 text-[0.75rem] font-bold text-blue-950"
     >
-      <span>🟠 현장결제 대기 1건 (A-042) · 결제 전 재고 미확보</span>
-      <span class="shrink-0 text-orange-700 underline">코드 보기 →</span>
+      <span>🎫 내 교환타임 1타임 (10:00~11:00) · #15 (A-042) 외 1건 · 11:00 현장 미결제 주의</span>
+      <span class="shrink-0 text-blue-700 underline">QR/목록 →</span>
     </Flex>
   </Flex>
 </template>

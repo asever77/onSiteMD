@@ -68,8 +68,8 @@ const { toggle, boxClass, darkBoxClass } = useScreenPin()
               상품은 행사 현지 타임존 기준 당일에만 오픈되며, 행사별 고정 통화(KRW/USD/EUR) 및 현지 판매세율이 적용됩니다.
             </div>
             <div>
-              <strong class="text-gray-900">제3조 (결제 · 재고 확보 · 취소)</strong><br>
-              온라인 결제는 GPS 확인 후 PG 승인 시 재고가 확보되며, 현장결제는 GPS와 무관하게 주문번호가 발급되나 결제 완료 전까지 재고가 확보되지 않습니다. 결제 완료 후 부스 QR 스캔 전까지 온라인 취소가 가능합니다.
+              <strong class="text-gray-900">제3조 (결제 · 재고 확보 · 타임슬롯 자동취소)</strong><br>
+              온라인·현장결제 모두 GPS 확인 후 주문 시점에 재고가 차감되며 구매순번(#N)과 교환 시간(예: 10:00~11:00)이 배정됩니다. <strong>온라인 결제는 배정 시간 미방문 시에도 취소되지 않으며</strong>, <strong>현장결제는 배정 시간 종료 시까지 미결제 시 자동 취소(재고 반환)</strong>됩니다.
             </div>
             <div>
               <strong class="text-gray-900">제4조 (현장 수령 · 수령 후 교환/환불 정책)</strong><br>
@@ -139,10 +139,10 @@ const { toggle, boxClass, darkBoxClass } = useScreenPin()
               </div>
             </div>
             <div class="grid grid-cols-[7.5rem_1fr] border-b border-gray-200 bg-white">
-              <div class="border-r border-gray-200 bg-gray-50 px-2 py-1.5 font-bold text-gray-700">온라인결제 시<br>(위치정보)</div>
+              <div class="border-r border-gray-200 bg-gray-50 px-2 py-1.5 font-bold text-gray-700">결제 시<br>(위치정보)</div>
               <div class="px-2 py-1.5 text-gray-700">
-                <strong>기기 GPS 위·경도 좌표</strong> (행사장 반경 검증 1회 확인용)<br>
-                <span class="text-[0.8rem] text-blue-700">※ 상시 위치 추적 없음 · 현장결제는 GPS 미수집</span>
+                <strong>기기 GPS 위·경도 좌표</strong> (온라인·현장결제 반경 검증 1회 확인용)<br>
+                <span class="text-[0.8rem] text-blue-700">※ 상시 위치 추적 및 별도 저장 없음</span>
               </div>
             </div>
             <div class="grid grid-cols-[7.5rem_1fr] border-b border-gray-200 bg-white">

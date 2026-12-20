@@ -84,7 +84,7 @@ const { toggle, boxClass, darkBoxClass, dangerBoxClass } = useScreenPin()
         <span class="shrink-0 font-bold text-blue-700 underline">전문보기 &gt;</span>
       </Flex>
 
-      <!-- 4. 듀얼 바로 결제 CTA 2종: ① 온라인결제(GPS→PG→APP-10) / ② 현장결제(GPS 무관→APP-10) -->
+      <!-- 4. 듀얼 바로 결제 CTA 2종: ① 온라인결제(GPS→PG→재고차감→APP-10) / ② 현장결제(GPS→재고차감→APP-10) -->
       <Grid cols="2" gap="1.5">
         <Flex
           dir="col"
@@ -99,7 +99,7 @@ const { toggle, boxClass, darkBoxClass, dangerBoxClass } = useScreenPin()
             <StoryboardPin description="4" :inline="false" />
             <span>$98.28 온라인 결제</span>
           </Flex>
-          <span class="text-[0.78rem] text-blue-200">GPS 체크 → PG 승인 → QR 직행</span>
+          <span class="text-[0.78rem] text-blue-200">GPS 체크 → PG 승인 · 미방문 시 유지</span>
         </Flex>
 
         <Flex
@@ -115,7 +115,7 @@ const { toggle, boxClass, darkBoxClass, dangerBoxClass } = useScreenPin()
             <StoryboardPin description="4-1" :inline="false" />
             <span>현장 결제</span>
           </Flex>
-          <span class="text-[0.78rem] font-semibold text-red-700">GPS 무관 · 결제 전 재고 미확보</span>
+          <span class="text-[0.78rem] font-semibold text-red-700">GPS 체크 · 재고 선차감 · 타임 내 미결제 자동취소</span>
         </Flex>
       </Grid>
 
@@ -136,12 +136,12 @@ const { toggle, boxClass, darkBoxClass, dangerBoxClass } = useScreenPin()
         <Flex align="bwc">
           <Flex align="sc" gap="1.5">
             <StoryboardPin description="5" :inline="false" />
-            <span class="text-[1.02rem] font-extrabold">온라인결제 GPS 실패 모달</span>
+            <span class="text-[1.02rem] font-extrabold">결제 시 GPS 실패 모달 (온라인 · 현장 공통)</span>
           </Flex>
-          <span class="rounded bg-white/70 px-1.5 py-0.5 text-[0.82rem] font-bold">온라인 전용</span>
+          <span class="rounded bg-white/70 px-1.5 py-0.5 text-[0.82rem] font-bold">공통 체크</span>
         </Flex>
         <p class="text-[0.88rem]">
-          온라인 결제는 행사장 반경(300m) 내에서만 가능합니다. GPS 인식이 안 될 경우 예외를 요청하거나 <strong>현장 결제(GPS 무관)</strong>를 이용해 주세요.
+          온라인·현장결제 모두 행사장 반경(300m) 내에서만 주문 가능합니다. GPS 인식이 안 될 경우 다시 확인하거나 예외를 요청해 주세요.
         </p>
         <Grid cols="2" gap="1.5" class="text-center text-[0.9rem] font-bold">
           <div class="rounded border border-red-300 bg-white py-1 text-red-700">위치 다시 확인</div>
@@ -174,7 +174,7 @@ const { toggle, boxClass, darkBoxClass, dangerBoxClass } = useScreenPin()
           </ul>
         </div>
         <div class="rounded bg-amber-100 px-2.5 py-1.5 text-[0.84rem] font-semibold text-amber-900">
-          ※ 결제/주문 확정 즉시 <strong>APP-10</strong>으로 직행 (현장결제는 전역 하단 주황 바 자동 활성)
+          ※ 온라인·현장 모두 주문 시 재고 차감 &amp; 순번(#N)·교환 타임 배정 → <strong>APP-10</strong> 직행
         </div>
       </Flex>
     </Flex>

@@ -17,7 +17,7 @@ const { toggle, boxClass } = useScreenPin()
       </Flex>
       <Flex align="sc" gap="1.5">
         <span class="rounded bg-emerald-50 px-2 py-0.5 text-[0.78rem] font-bold text-emerald-800">
-          하단 [픽업 QR] 1건 직행 · 대기 화면 시 전역 바 숨김
+          하단 [픽업 QR] · 전역 교환타임 바 1건 직행 (본 화면 진입 시 전역 바 숨김)
         </span>
         <span class="rounded border border-gray-300 bg-white px-1.5 py-0.5 text-[0.8rem] font-bold text-gray-700">🏠 홈</span>
       </Flex>
@@ -58,11 +58,11 @@ const { toggle, boxClass } = useScreenPin()
             <div v-for="n in 25" :key="n" :class="['h-4 w-4 rounded-xs', n % 2 === 0 ? 'bg-gray-900' : 'bg-gray-300']" />
           </div>
           <div class="absolute inset-x-3 rounded-xl border-2 border-gray-900 bg-white/95 px-3 py-3 text-center shadow-lg">
-            <div class="text-[0.85rem] font-bold text-orange-700">현장결제 코드 (A게이트 결제 데스크)</div>
+            <div class="text-[0.85rem] font-bold text-orange-700">현장결제 코드 · 순번 #42 (1타임 10:00~11:00)</div>
             <div class="mt-0.5 font-mono text-[2.2rem] font-black tracking-wider text-gray-900">A-042</div>
-            <div class="text-[0.82rem] font-semibold text-red-600">결제 완료 전 재고 미확보 (필요 시 스태프 수동 홀드)</div>
-            <div class="mt-1 rounded bg-orange-50 px-2 py-0.5 text-[0.78rem] font-bold text-orange-900">
-              하단에 결제 예정 상품 표시 · 품절 시 [재주문/퀵담기 → APP_10_02]
+            <div class="text-[0.82rem] font-bold text-emerald-700">재고 확보 완료 ✓ (판매재고 차감됨)</div>
+            <div class="mt-1 rounded bg-red-50 px-2 py-0.5 text-[0.78rem] font-extrabold text-red-700">
+              ⏰ 11:00까지 미결제 시 자동 취소 &amp; 재고 반환
             </div>
           </div>
         </div>
@@ -93,8 +93,12 @@ const { toggle, boxClass } = useScreenPin()
           <div class="flex h-[14rem] w-[14rem] items-center justify-center rounded-lg border-4 border-gray-900 bg-white font-mono text-[1rem] font-black text-gray-900">
             [실제 1회성 QR]
           </div>
-          <div class="text-[0.95rem] font-bold text-gray-900">주문번호 A-042 · B게이트 픽업</div>
-          <div class="text-[0.82rem] text-gray-500">ONSITE_PAYMENT_CONFIRMED 즉시 블러 해제</div>
+          <div class="text-[0.95rem] font-bold text-gray-900">주문번호 A-042 · 1타임(10:00~11:00) · B게이트</div>
+          <div class="text-[0.8rem] font-semibold text-emerald-700">※ 온라인 결제는 배정 시간 미방문 시에도 자동 취소되지 않음</div>
+          <Flex align="bwc" class="w-full rounded-lg border border-sky-400 bg-sky-50 px-2.5 py-1.5 text-[0.78rem] font-bold text-sky-950">
+            <span>🎁 사은품 대상 (QR 스캔 시 버튼 생성)</span>
+            <span class="rounded bg-sky-600 px-2 py-0.5 text-white">사은품 교환 (스태프 클릭)</span>
+          </Flex>
         </Flex>
 
         <!-- 3. 2단계 픽업 상태 트래커 (즉석 픽업 방식) -->

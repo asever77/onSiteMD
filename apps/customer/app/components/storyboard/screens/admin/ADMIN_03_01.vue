@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { Flex, Grid } from '~/components/common/Layout'
 import StoryboardPin from '../../StoryboardPin.vue'
+import AdminShell from '../../chrome/AdminShell.vue'
 import type { StoryboardSlideData } from '../../types'
 import { useScreenPin } from '../useScreenPin'
 
@@ -9,6 +10,7 @@ const { toggle, boxClass } = useScreenPin()
 </script>
 
 <template>
+  <AdminShell active-menu="ADMIN-03" scope-mode="global">
   <Flex dir="col" gap="2.5" class="flex-1">
     <!-- 1. 하위 탭 & 상품 복제 -->
     <Flex
@@ -20,8 +22,8 @@ const { toggle, boxClass } = useScreenPin()
     >
       <Flex align="sc" gap="1.5">
         <StoryboardPin description="1" :inline="false" />
-        <span class="rounded bg-gray-900 px-2.5 py-0.5 text-white">상품 목록 &amp; 정렬</span>
-        <span class="rounded bg-gray-100 px-2.5 py-0.5 text-gray-600">신규 상품 등록</span>
+        <span class="rounded bg-gray-900 px-2.5 py-0.5 text-white">아티스트별 상품 마스터 (사전 등록)</span>
+        <span class="rounded bg-gray-100 px-2.5 py-0.5 text-gray-600">선택 행사 연동 상품</span>
         <span class="rounded bg-gray-100 px-2.5 py-0.5 text-gray-600">아티스트 · 공용 굿즈 마스터</span>
       </Flex>
       <span class="rounded bg-blue-600 px-2.5 py-0.5 text-[0.88rem] text-white">상품 복제 (다음 일자 1초 복제)</span>
@@ -41,7 +43,9 @@ const { toggle, boxClass } = useScreenPin()
           <StoryboardPin description="2" :inline="false" />
           <span>분류 · 국/영 상품명 · 다중 이미지(최대 8장)</span>
         </Flex>
-        <div class="rounded border border-gray-200 bg-gray-50 px-2 py-1">연동 행사: <strong>ATEEZ GLENDALE</strong> (고정 통화·세율·참여 아티스트 자동 제한)</div>
+        <div class="rounded border border-emerald-200 bg-emerald-50/60 px-2 py-1 text-[0.84rem]">
+          <strong>아티스트별 사전 마스터:</strong> 행사 생성(`ADMIN-02`) 시 해당 아티스트 선택하면 관련 상품 자동 연동!
+        </div>
         <Grid cols="2" gap="1.5">
           <div class="rounded border border-violet-200 bg-violet-50/60 px-2 py-1">참여 아티스트: <strong>ATEEZ ▾</strong></div>
           <div class="rounded border border-blue-200 bg-blue-50/60 px-2 py-1">공용 굿즈 분류: <strong>의류 ▾</strong></div>
@@ -96,4 +100,5 @@ const { toggle, boxClass } = useScreenPin()
       </Flex>
     </Grid>
   </Flex>
+  </AdminShell>
 </template>

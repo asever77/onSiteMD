@@ -20,8 +20,8 @@ const { toggle, boxClass } = useScreenPin()
       <div class="mt-1.5 flex flex-wrap gap-1.5 text-[0.95rem]">
         <span class="rounded bg-white/15 px-2 py-0.5">2원화 구조</span>
         <span class="rounded bg-white/15 px-2 py-0.5">필수 3종 회원가입</span>
-        <span class="rounded bg-white/15 px-2 py-0.5">온라인결제 GPS 체크 (예외 방식 논의중)</span>
-        <span class="rounded bg-white/15 px-2 py-0.5">현장결제 GPS 무관 · 블러 더미 QR</span>
+        <span class="rounded bg-white/15 px-2 py-0.5">온라인·현장 공통 GPS · 주문 시 재고차감</span>
+        <span class="rounded bg-white/15 px-2 py-0.5">타임슬롯 배정 · 현장 미결제 자동취소</span>
         <span class="rounded bg-white/15 px-2 py-0.5">활성 15화면 (APP-05/06/08/11 폐지)</span>
       </div>
     </div>
@@ -41,11 +41,11 @@ const { toggle, boxClass } = useScreenPin()
         </Flex>
         <ul class="space-y-1 text-[1rem] text-gray-700">
           <li><strong>APP-01</strong> 로그인 · 회원가입 · 약관모달 (3p)</li>
-          <li><strong>APP-02</strong> 행사 홈 · 전역 현장결제 대기 바</li>
+          <li><strong>APP-02</strong> 행사 홈 · 전역 교환타임 고정 바</li>
           <li><strong>APP-03</strong> MD 상품 목록 (단독/합동 분기)</li>
           <li><strong>APP-04</strong> 상품 상세 · 다중 옵션 · 재고 알림</li>
           <li class="text-gray-400 line-through">APP-05 / APP-06 (TOTP·Pass 폐지)</li>
-          <li><strong>APP-07</strong> 장바구니 &amp; 바로 결제 (온라인 GPS/현장)</li>
+          <li><strong>APP-07</strong> 장바구니 &amp; 바로 결제 (공통 GPS · 재고차감)</li>
           <li class="text-gray-400 line-through">APP-08 (장바구니로 통합 폐지)</li>
         </ul>
       </Flex>
@@ -64,7 +64,7 @@ const { toggle, boxClass } = useScreenPin()
         </Flex>
         <ul class="space-y-1 text-[1rem] text-gray-700">
           <li><strong>APP-09</strong> 픽업 QR 리스트 · 현장대기 개별목록</li>
-          <li><strong>APP-10</strong> 주문·결제 상세 · QR · 퀵 재주문 (3p)</li>
+          <li><strong>APP-10</strong> 주문·결제 상세 · QR · 타임슬롯 (2p)</li>
           <li class="text-gray-400 line-through">APP-11 (별도 영수증 → APP-10 통합 폐지)</li>
           <li><strong>APP-12</strong> 주문 취소 신청 (QR 스캔 전까지)</li>
         </ul>
