@@ -15,7 +15,7 @@ const mswBadgeText = computed(() => {
 <template>
   <div class="min-h-screen bg-background text-foreground print:min-h-0">
     <header class="sticky top-0 z-20 border-b bg-background/95 backdrop-blur print:hidden">
-      <div class="mx-auto flex max-w-[1600px] flex-wrap items-center justify-between gap-3 px-4 py-3">
+      <div class="mx-auto flex max-w-[1600px] flex-wrap items-center justify-between gap-3 px-4 py-1">
         <div class="flex items-center gap-2">
           <span class="text-base font-bold">onSiteMD QR 픽업 프로토타입</span>
           <span
