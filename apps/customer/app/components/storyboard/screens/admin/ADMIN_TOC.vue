@@ -18,12 +18,12 @@ const { toggle, boxClass } = useScreenPin()
         관리자·스태프 통합페이지 (apps/admin) 화면설계서
       </div>
       <div class="mt-1.5 flex flex-wrap gap-1.5 text-[0.95rem]">
-        <span class="rounded bg-white/15 px-2 py-0.5">전 화면 반응형 웹</span>
+        <span class="rounded bg-white/15 px-2 py-0.5">전 화면 반응형 웹 · KO/EN 다국어</span>
         <span class="rounded bg-emerald-500/30 px-2 py-0.5 font-bold text-emerald-200">운영자 · 스태프 권한별 메뉴 구분 (p.2)</span>
-        <span class="rounded bg-white/15 px-2 py-0.5">3분할 재고 (판매·보류·불량)</span>
-        <span class="rounded bg-white/15 px-2 py-0.5">[환불]/[교환] 2탭 분리</span>
-        <span class="rounded bg-white/15 px-2 py-0.5">결제 시 GPS 공통 체크 · 타임슬롯 자동취소</span>
-        <span class="rounded bg-white/15 px-2 py-0.5">세금 포함 정산 엑셀(.xlsx)</span>
+        <span class="rounded bg-white/15 px-2 py-0.5">3분할 재고 + 사은품 재고</span>
+        <span class="rounded bg-white/15 px-2 py-0.5">[환불]/[교환] 2탭 · 부분환불 통일</span>
+        <span class="rounded bg-white/15 px-2 py-0.5">결제 시 GPS · 타임슬롯 잠금</span>
+        <span class="rounded bg-white/15 px-2 py-0.5">당일 감사로그 CSV · 정산 엑셀</span>
       </div>
     </div>
 
@@ -41,11 +41,11 @@ const { toggle, boxClass } = useScreenPin()
           <span class="text-[1.12rem] font-extrabold text-gray-900">1. 관제 · 행사 · 상품 · 재고 (5종)</span>
         </Flex>
         <ul class="space-y-1 text-[0.98rem] text-gray-700">
-          <li><strong>ADMIN-00</strong> 통합 로그인 (권한별 랜딩)</li>
+          <li><strong>ADMIN-00</strong> 통합 로그인 (KO/EN · 권한별 랜딩)</li>
           <li><strong>ADMIN-01</strong> 전체 통합 · 행사 대시보드 (2p)</li>
-          <li><strong>ADMIN-02</strong> 행사 등록(6대설정)·GPS·세율</li>
+          <li><strong>ADMIN-02 (2p)</strong> 행사 등록(1일=1행사)·상품/재고 이월·인력 배정</li>
           <li><strong>ADMIN-03</strong> 아티스트·상품목록·상품등록 (3p)</li>
-          <li><strong>ADMIN-04</strong> 3분할 재고 (`Hold↔Sale` · 불량)</li>
+          <li><strong>ADMIN-04</strong> 3분할 재고(`Hold↔Sale`·출처) · 사은품 재고</li>
         </ul>
       </Flex>
 
@@ -62,8 +62,8 @@ const { toggle, boxClass } = useScreenPin()
           <span class="text-[1.12rem] font-extrabold text-blue-950">2. 주문 · 정산 · 현장 작업 (2종)</span>
         </Flex>
         <ul class="space-y-1.5 text-[0.98rem] text-gray-800">
-          <li><strong>ADMIN-05 (3p)</strong> 전체 주문 목록 · 상세 팝업(`[환불]`/`[교환]`) · <strong>미수령 마감 &amp; 정산 엑셀</strong></li>
-          <li><strong>ADMIN-06 [현장 메뉴 · 3p]</strong> 06-1 현장결제 · 06-2 <strong>픽업 QR 스캔</strong> · 06-3 <strong>사후 교환·환불(선택 권한)</strong></li>
+          <li><strong>ADMIN-05 (3p)</strong> 전체 주문 목록 · 상세 팝업(`[환불]`/`[교환]`) · <strong>미수령 마감(연장/재시도) &amp; 정산 엑셀</strong></li>
+          <li><strong>ADMIN-06 [현장 메뉴 · 4p]</strong> 06-1 현장결제(카드/현금) · 06-2 <strong>픽업 QR(썸네일·1기기 사은품)</strong> · 06-3 <strong>사후 교환·환불</strong> · 06-4 <strong>모바일 UI &amp; 폴백/GPS 팝업</strong></li>
         </ul>
       </Flex>
 
@@ -80,11 +80,11 @@ const { toggle, boxClass } = useScreenPin()
           <span class="text-[1.12rem] font-extrabold text-gray-900">3. 푸시 · 회원 · 권한 · 설정 (5종)</span>
         </Flex>
         <ul class="space-y-1 text-[0.98rem] text-gray-700">
-          <li><strong>ADMIN-07 (2p)</strong> 교환 타임슬롯 · 순번 푸시 / 긴급 배너 · 공지 · 4대 FAQ</li>
+          <li><strong>ADMIN-07 (2p)</strong> 타임슬롯(기배정 잠금)·순번 푸시 / 배너 프리셋·공지·FAQ</li>
           <li><strong>ADMIN-08</strong> 회원 · GPS 예외 · 구매 이력</li>
-          <li><strong>ADMIN-09</strong> 관리자·스태프 계정 · ACL</li>
+          <li><strong>ADMIN-09</strong> 정직원·스태프(EN·스냅샷 보존) · ACL</li>
           <li><strong>ADMIN-10</strong> 1:1 고객 문의(CS) 게시판</li>
-          <li><strong>ADMIN-11</strong> 약관 · 공통 규정 · 감사로그</li>
+          <li><strong>ADMIN-11</strong> 약관·규정 · 당일 감사로그 조회/CSV</li>
         </ul>
       </Flex>
     </Grid>

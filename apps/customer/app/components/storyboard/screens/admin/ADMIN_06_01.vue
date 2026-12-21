@@ -40,11 +40,16 @@ const { toggle, boxClass, darkBoxClass, dangerBoxClass } = useScreenPin()
         </Flex>
         <Flex gap="1.5">
           <Flex align="bwc" class="flex-1 rounded border-2 border-gray-900 bg-white px-2.5 py-1">
-            <span class="font-mono text-[1.18rem] font-black tracking-wider text-gray-900">A-042</span>
-            <span class="rounded bg-emerald-600 px-1.5 py-0.5 text-[0.74rem] font-bold text-white">1타임 10:00~11:00 유효 ✓</span>
+            <Flex align="sc" gap="1">
+              <span class="rounded bg-gray-200 px-1.5 py-0.5 font-mono text-[0.82rem] font-extrabold text-gray-700">A-</span>
+              <span class="font-mono text-[1.18rem] font-black tracking-wider text-gray-900">042</span>
+            </Flex>
+            <span class="rounded bg-emerald-600 px-1.5 py-0.5 text-[0.72rem] font-bold text-white">1타임 10:00~11:00 유효 ✓</span>
           </Flex>
-          <div class="flex items-center rounded bg-gray-900 px-3.5 text-[0.9rem] font-bold text-white">조회</div>
+          <div class="flex items-center rounded border border-gray-400 bg-white px-2 text-[0.76rem] font-bold text-gray-800">📷 바코드</div>
+          <div class="flex items-center rounded bg-gray-900 px-3 text-[0.86rem] font-bold text-white">조회</div>
         </Flex>
+        <div class="text-[0.7rem] text-gray-500">※ 접두 `A-` 자동 고정 · 숫자패드 3자리 입력 또는 고객 대기화면 조회 바코드 스캔 지원</div>
       </Flex>
 
       <!-- 2. 선차감 품목 · 타임슬롯 잔여시간 & POS 수납 총 결제금액 -->
@@ -74,20 +79,27 @@ const { toggle, boxClass, darkBoxClass, dangerBoxClass } = useScreenPin()
           <Flex align="bwc"><span>Tour T-Shirt (Black / L) × 1</span><span class="font-bold">$45.00</span></Flex>
         </div>
 
-        <!-- 대형 결제 금액 박스 -->
+        <!-- 대형 결제 금액 박스 + POS 결제수단(카드/현금) 구분 -->
         <div class="rounded-lg border-2 border-blue-600 bg-blue-50/70 p-2">
-          <Flex align="bwc" class="text-[0.82rem] text-gray-600">
+          <Flex align="bwc" class="text-[0.8rem] text-gray-600">
             <span>세전 $90.00 + 현지 판매세(9.2%) $8.28</span>
-            <span class="text-[0.76rem] text-blue-800">POS $0.01 차이 시 낮은 세액</span>
+            <span class="text-[0.74rem] text-blue-800">POS $0.01 차이 시 낮은 세액</span>
           </Flex>
           <Flex align="bwc" class="mt-1 border-t border-blue-200 pt-1">
-            <span class="text-[0.95rem] font-extrabold text-blue-950">현장 수납 총 결제금액</span>
-            <span class="font-mono text-[1.45rem] font-black text-blue-700">$98.28</span>
+            <span class="text-[0.92rem] font-extrabold text-blue-950">현장 수납 총 결제금액</span>
+            <span class="font-mono text-[1.4rem] font-black text-blue-700">$98.28</span>
+          </Flex>
+          <Flex align="bwc" class="mt-1.5 border-t border-blue-200 pt-1 text-[0.74rem]">
+            <Flex align="sc" gap="1.5" class="font-bold">
+              <span class="rounded bg-blue-700 px-2 py-0.5 text-white">◉ 카드 POS</span>
+              <span class="rounded border border-blue-300 bg-white px-2 py-0.5 text-blue-900">○ 현금 (Cash)</span>
+            </Flex>
+            <span class="rounded border border-gray-300 bg-white px-2 py-0.5 font-mono text-[0.7rem] text-gray-500">POS 영수증 # (선택)</span>
           </Flex>
         </div>
       </Flex>
 
-      <!-- 3. POS 수납 완료 후 결제 확정 · 교환 QR 생성 CTA -->
+      <!-- 3. POS 수납 완료 후 결제 확정(메인) / 취소 분리 배치(오클릭 방지) -->
       <Flex
         dir="col"
         gap="1"
@@ -96,18 +108,22 @@ const { toggle, boxClass, darkBoxClass, dangerBoxClass } = useScreenPin()
         :class="['cursor-pointer rounded-lg border p-2 transition', boxClass('3')]"
         @click="toggle('3')"
       >
-        <Flex align="sc" gap="1.5" class="text-[0.82rem] font-bold text-gray-700">
-          <StoryboardPin description="3" :inline="false" />
-          <span>Step 3. POS 수납 완료 확정 / 고객 요청 현장 취소</span>
+        <Flex align="bwc" class="text-[0.78rem] font-bold text-gray-700">
+          <Flex align="sc" gap="1.5">
+            <StoryboardPin description="3" :inline="false" />
+            <span>Step 3. POS 수납 완료 확정 (중복제출 방지 잠금)</span>
+          </Flex>
+          <span class="text-[0.68rem] text-red-600">오클릭 방지: 취소 분리</span>
         </Flex>
-        <Grid cols="1fr 1.6fr" gap="1.5">
-          <div class="rounded-lg border border-red-300 bg-red-50 py-2 text-center text-[0.84rem] font-extrabold text-red-700">
-            현장결제 취소 (재고 원복)
-          </div>
-          <div :class="['rounded-lg border py-2 text-center text-[0.94rem] font-extrabold', darkBoxClass('3')]">
-            ✓ 현장결제 완료 · 교환 QR 생성
-          </div>
-        </Grid>
+        <div :class="['rounded-lg border py-2 text-center text-[0.94rem] font-extrabold', darkBoxClass('3')]">
+          ✓ 현장결제 완료 · 교환 QR 생성 (POS 승인 확인 후 클릭)
+        </div>
+        <Flex align="bwc" class="pt-0.5 text-[0.73rem]">
+          <span class="text-gray-500">※ 클릭 즉시 로딩 잠금 · 멱등키 적용</span>
+          <span class="rounded border border-red-300 bg-red-50 px-2 py-0.5 font-bold text-red-700">
+            고객 요청 현장 취소 (2차 확인 · 재고 원복)
+          </span>
+        </Flex>
       </Flex>
     </Flex>
 
@@ -180,9 +196,10 @@ const { toggle, boxClass, darkBoxClass, dangerBoxClass } = useScreenPin()
           </div>
         </div>
 
-        <div class="mt-auto rounded bg-gray-900 py-1.5 text-center text-[0.88rem] font-bold text-white">
-          다음 현장결제 코드 입력하기
-        </div>
+        <Grid cols="1.15fr 1fr" gap="1.5" class="mt-auto text-center text-[0.8rem] font-bold">
+          <div class="rounded bg-gray-900 py-1.5 text-white">다음 현장결제 코드 입력</div>
+          <div class="rounded border border-emerald-600 bg-emerald-600 py-1.5 text-white">바로 픽업 처리 → (06-2 겸임 시)</div>
+        </Grid>
       </Flex>
     </Flex>
   </Grid>

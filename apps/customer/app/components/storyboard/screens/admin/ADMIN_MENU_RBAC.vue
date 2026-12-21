@@ -74,7 +74,7 @@ const menuRows: MenuRow[] = [
     scope: '전사',
     id: 'ADMIN-11',
     name: '11 약관·규정',
-    desc: '국/영 서비스 이용약관 · 개인정보처리방침 · 공통 수령/교환 규정 CMS',
+    desc: '약관·규정 국/영 CMS + 당일 현장 작업 감사 로그(audit_logs) 간이 조회/CSV',
     master: '마스터 전용',
     admin: '조회/숨김',
     staffDefault: '숨김',
@@ -115,7 +115,7 @@ const menuRows: MenuRow[] = [
     scope: '행사',
     id: 'ADMIN-06-1',
     name: '06-1 💳 현장결제',
-    desc: '현장결제 코드(A-042) 조회 · 타임슬롯 확인 · POS 수납 확정 및 QR 생성',
+    desc: '현장결제 코드(숫자패드/바코드) · 카드/현금 구분 · POS 확정 및 QR 생성',
     master: '전체',
     admin: '노출',
     staffDefault: '기본 노출',
@@ -126,7 +126,7 @@ const menuRows: MenuRow[] = [
     scope: '행사',
     id: 'ADMIN-06-2',
     name: '06-2 📷 픽업 QR 스캔',
-    desc: '카메라 교환 QR 스캔(취소잠금) · 즉석 불량교환/옵션변경 · 전달 완료',
+    desc: '카메라 QR 스캔(잠금해제) · 썸네일/1개=1행 불량·옵션 · 사은품 1기기 체크',
     master: '전체',
     admin: '노출',
     staffDefault: '기본 노출',
@@ -137,7 +137,7 @@ const menuRows: MenuRow[] = [
     scope: '행사',
     id: 'ADMIN-06-3',
     name: '06-3 🔄 사후 교환·환불',
-    desc: '수령 완료 후 재방문 교환 · 현장결제(PAID) POS 환불 처리 (제안 메뉴)',
+    desc: '수령 후 재방문 교환 · 불량(재고0) 1건 부분환불 · 현장결제 POS 환불',
     master: '전체',
     admin: '운영·CS',
     staffDefault: '숨김',
@@ -363,8 +363,8 @@ const menuRows: MenuRow[] = [
             <div class="font-extrabold text-emerald-950">📱 스태프 로그인 시 (최소 메뉴)</div>
             <div class="mt-0.5 text-[0.69rem] leading-snug text-gray-800">
               • <strong>배정 행사 자동 고정</strong> (`전사 공용` 구역 전체 숨김)<br>
-              • <strong>노출 메뉴</strong>: <strong>`06-1 💳 현장결제`</strong> / <strong>`06-2 📷 픽업 QR 스캔`</strong> *(담당 1개 또는 2개)*<br>
-              • 상단 프로필에서 공용 태블릿 교대 전환(`ID+PW`) 지원
+              • <strong>노출 메뉴</strong>: <strong>`06-1 💳 현장결제`</strong> / <strong>`06-2 📷 픽업 QR 스캔`</strong> *(모바일 하단 3탭 · `EN` 자동 적용)*<br>
+              • 상단 헤더: `● ONLINE` · `🌐 EN/KO` · 공용 태블릿 교대(`ID+PW`) 지원
             </div>
           </div>
         </Grid>

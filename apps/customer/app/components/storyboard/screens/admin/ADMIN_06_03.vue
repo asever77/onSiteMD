@@ -40,8 +40,8 @@ const { toggle, boxClass, darkBoxClass } = useScreenPin()
               <span class="rounded bg-gray-900 px-2 py-0.5 text-white">주문번호·뒷4자리 조회</span>
             </Flex>
           </Flex>
-          <div class="rounded border border-amber-300 bg-white px-2.5 py-1.5 text-[0.74rem] text-gray-700">
-            <strong>대상 주문</strong>: ① <strong>수령완료(`PICKED_UP`, QR 만료)</strong> 후 재방문 불량/옵션 교환 · ② <strong>현장결제 `PAID`</strong> 건의 데스크 POS 취소 환불
+          <div class="rounded border border-amber-300 bg-white px-2.5 py-1.5 text-[0.73rem] text-gray-700">
+            <strong>대상 주문</strong>: ① <strong>수령완료(`PICKED_UP`)</strong> 후 재방문 교환·환불 · ② <strong>`06-2` 불량+재고 0개 1건 부분환불</strong> · ③ <strong>현장결제 `PAID`</strong> POS 취소
           </div>
         </Grid>
       </Flex>
@@ -78,13 +78,13 @@ const { toggle, boxClass, darkBoxClass } = useScreenPin()
             </Flex>
           </div>
 
-          <div class="rounded bg-white p-2 text-[0.74rem] text-gray-600">
+          <div class="rounded bg-white p-2 text-[0.73rem] text-gray-600">
             • 출고 차감: <strong>판매 → 보류(`Hold`) 순차 차감</strong> (보류 출처 명시)<br>
-            • 오조작 방지: 정상 + 동일 옵션 선택 시 `[교환 확정]` 자동 비활성화
+            • <strong>동일 단가 옵션 전용</strong> (타 상품·차액 발생 시 `[환불]` 후 재결제) · 정상+동일옵션 비활성화
           </div>
 
-          <div :class="['mt-auto rounded-lg border py-1.5 text-center text-[0.84rem] font-extrabold', darkBoxClass('2')]">
-            현장 교환 확정 (재고 즉시 반영 · 이중 확인)
+          <div :class="['mt-auto rounded-lg border py-1.5 text-center text-[0.82rem] font-extrabold', darkBoxClass('2')]">
+            현장 교환 확정 (로딩 잠금 · 이중 확인)
           </div>
         </Flex>
 
@@ -116,17 +116,17 @@ const { toggle, boxClass, darkBoxClass } = useScreenPin()
             </Flex>
           </div>
 
-          <div class="space-y-1 text-[0.74rem]">
+          <div class="space-y-1 text-[0.73rem]">
             <div class="rounded border border-orange-300 bg-orange-50 px-2 py-1 font-bold text-orange-950">
-              [☑] 현장결제 건: 오프라인 POS 카드/현금 취소 완료 확인 *(필수)*
+              [☑] 현장결제 건: 오프라인 POS <strong>[◉ 카드 취소 / ○ 현금 환불]</strong> 완료 확인 *(필수)*
             </div>
             <div class="rounded border border-sky-300 bg-sky-50 px-2 py-1 font-bold text-sky-950">
-              [☑] 사은품 회수 확인 *(환불 후 기준 금액 미만 하락 시 필수)*
+              [☑] 사은품 회수 확인 *(환불 후 <strong>세전 금액 $50 미만</strong> 하락 시 필수)*
             </div>
           </div>
 
-          <div class="mt-auto rounded-lg bg-red-700 py-1.5 text-center text-[0.84rem] font-extrabold text-white">
-            현장 환불 확정 (PG 1회 취소 / POS 기록)
+          <div class="mt-auto rounded-lg bg-red-700 py-1.5 text-center text-[0.82rem] font-extrabold text-white">
+            현장 환불 확정 (로딩 잠금 · PG 1회 취소 / POS 기록)
           </div>
         </Flex>
       </Grid>

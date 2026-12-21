@@ -47,8 +47,9 @@ const { toggle, boxClass, darkBoxClass } = useScreenPin()
             <span>② 미수령(No-show) 일괄 마감 — 현지 픽업 마감 시각(20:00 America/Phoenix) 도래 시 활성화</span>
           </Flex>
           <Flex align="sc" gap="1.5" class="text-[0.72rem]">
+            <span class="rounded border border-amber-500 bg-white px-2 py-0.5 font-bold text-amber-900">⏰ 마감 +30분 연장 &amp; 알림</span>
             <span class="rounded bg-amber-200 px-2 py-0.5 font-bold text-amber-950">스캔 대상 14건 (온라인 11 · 현장 3)</span>
-            <span :class="['rounded border px-2.5 py-0.5 font-extrabold', darkBoxClass('2')]">미수령 일괄 마감 실행 (이중 확인)</span>
+            <span :class="['rounded border px-2.5 py-0.5 font-extrabold', darkBoxClass('2')]">미수령 일괄 마감 실행</span>
           </Flex>
         </Flex>
 
@@ -81,16 +82,19 @@ const { toggle, boxClass, darkBoxClass } = useScreenPin()
                 <span class="font-mono font-bold">A-121</span>
                 <span class="font-bold text-orange-700">현장 POS</span>
                 <span class="truncate">박지민 · T-Shirt × 1</span>
-                <span class="text-right font-bold text-orange-800">현장환불 분류</span>
+                <span class="text-right font-bold text-orange-800">현장환불대기</span>
               </Grid>
             </div>
           </div>
 
-          <div class="space-y-1 rounded border border-amber-200 bg-white p-2 text-[0.74rem] text-gray-700">
-            <div class="font-extrabold text-amber-950">일괄 마감 자동 처리 규칙</div>
-            <div>• <strong>온라인 PG 건</strong>: 원승인 통화 PG 일괄 취소 + <strong>`saleStock` 즉시 원복</strong> + `NOSHOW_REFUNDED` 푸시 발송</div>
-            <div>• <strong>현장결제 PAID 건</strong>: POS 별도 취소 대상 리스트 분리 마감</div>
-            <div>• <strong>예외 제외 체크</strong>: 부스 연장 대기 승인 고객은 일괄 환불에서 제외</div>
+          <div class="space-y-1 rounded border border-amber-200 bg-white p-2 text-[0.73rem] text-gray-700">
+            <div class="font-extrabold text-amber-950">일괄 마감 처리 · 해외 PG 실패 재시도 규칙</div>
+            <div>• <strong>온라인 PG</strong>: 원승인 통화 취소 + `saleStock` 원복 + `NOSHOW_REFUNDED` 푸시</div>
+            <div>• <strong>현장결제 PAID 미수령</strong>: `미수령·현장환불대기` 별도 상태(실환불 완료 전 매출 오차감 방지)</div>
+            <Flex align="bwc" class="rounded border border-red-200 bg-red-50 px-2 py-1 text-[0.7rem]">
+              <span class="font-bold text-red-800">PG 처리: 10/11 성공 · 타임아웃 1건 (A-109)</span>
+              <span class="rounded bg-red-600 px-1.5 py-0.5 font-bold text-white">실패 건만 재시도</span>
+            </Flex>
           </div>
         </Grid>
       </Flex>
@@ -177,10 +181,10 @@ const { toggle, boxClass, darkBoxClass } = useScreenPin()
           </Flex>
           <div class="space-y-1 text-[0.72rem]">
             <div class="rounded border border-gray-200 bg-white px-2 py-1">
-              <strong class="text-gray-800">① 상품·재고</strong>: 상품명 · 옵션 · 입고 · 잔여(`판매+보류`) · 불량/분실
+              <strong class="text-gray-800">① 상품·재고</strong>: 상품명 · 옵션 · 입고 · 잔여(`판매+보류`) · 불량 · 예외출고(비매출) 분리
             </div>
             <div class="rounded border border-blue-200 bg-blue-50/50 px-2 py-1">
-              <strong class="text-blue-900">②·③ 일별 판매</strong>: 일자별 판매 수량(`MM-DD Q'ty`) · 세전 금액(`YYYY-MM-DD`)
+              <strong class="text-blue-900">②·③ 일별 판매</strong>: 일자별 판매 수량(`MM-DD Q'ty`) · 세전 금액 · <strong>현장 카드/현금 구분</strong>
             </div>
             <div class="rounded border border-emerald-200 bg-white px-2 py-1">
               <strong class="text-emerald-900">④ 세금 정산</strong>: 총 수량 · 세전 총액 · <strong>`Sales Tax Rate`</strong> · <strong>`Include Sales Tax`</strong>

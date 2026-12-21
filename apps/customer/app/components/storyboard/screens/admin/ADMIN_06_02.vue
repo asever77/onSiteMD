@@ -41,65 +41,83 @@ const { toggle, boxClass, darkBoxClass, dangerBoxClass } = useScreenPin()
               <span class="rounded bg-white/20 px-1.5 py-0.5">🔍 주문번호·뒷4자리 조회</span>
             </Flex>
           </Flex>
-          <Flex align="cc" class="h-44 rounded border-2 border-dashed border-emerald-400 bg-black/40 text-center text-[0.78rem]">
-            <div>
-              <span class="font-extrabold text-emerald-300">📷 [QR 인식] 주문 1615 · #15 (홍길동)</span>
-              <span class="ml-2 text-[0.72rem] text-sky-300">🎁 사은품 대상 ✓</span>
-            </div>
+          <Flex align="cc" class="h-28 rounded border-2 border-dashed border-emerald-400 bg-black/40 px-2 text-center text-[0.76rem]">
+            <Flex dir="col" align="cc" gap="1">
+              <div>
+                <span class="font-extrabold text-emerald-300">📷 [QR 인식] 주문 1615 · #15 (홍길동)</span>
+                <span class="ml-2 text-[0.7rem] text-sky-300">🎁 사은품 대상 ✓</span>
+              </div>
+              <span class="rounded border border-amber-400/80 bg-amber-950/70 px-2 py-0.5 text-[0.68rem] font-bold text-amber-200">
+                ↩ 스캔 취소 (오스캔·수령 전 취소 시 잠금 해제)
+              </span>
+            </Flex>
           </Flex>
         </Flex>
 
-        <!-- 2. 상품 리스트 + 즉석 [불량 교환] & [옵션 변경] (재고 실시간 반영) -->
+        <!-- 2. 상품 썸네일 + 1개=1행 리스트(부분 불량/옵션변경) + 사은품 1기기 통합 체크 -->
         <Flex
           dir="col"
           gap="1.5"
           role="button"
           tabindex="0"
-          :class="['flex-1 cursor-pointer rounded-lg border p-2.5 text-[0.78rem] transition', boxClass('2', 'border-emerald-300 bg-white')]"
+          :class="['flex-1 cursor-pointer rounded-lg border p-2.5 text-[0.76rem] transition', boxClass('2', 'border-emerald-300 bg-white')]"
           @click="toggle('2')"
         >
           <Flex align="bwc" class="font-extrabold text-gray-900">
             <Flex align="sc" gap="1">
               <StoryboardPin description="2" :inline="false" />
-              <span>Step 2. 상품 대조 · 즉석 불량교환 / 옵션변경</span>
+              <span>Step 2. 썸네일 대조 · 1개=1행 불량/옵션 · 사은품 1기기 체크</span>
             </Flex>
-            <span class="rounded bg-blue-50 px-1.5 py-0.5 text-[0.7rem] text-blue-700">변경 시 재고 즉시 반영</span>
+            <span class="rounded bg-blue-50 px-1.5 py-0.5 text-[0.68rem] text-blue-700">재고 실시간 반영</span>
           </Flex>
 
-          <div class="space-y-1.5">
-            <!-- 단품 + 불량교환 버튼 -->
-            <Flex align="bwc" class="rounded border border-gray-200 bg-gray-50 px-2 py-1.5">
+          <div class="space-y-1">
+            <!-- 단품 + 1:1 썸네일 -->
+            <Flex align="bwc" class="rounded border border-gray-200 bg-gray-50 px-2 py-1">
               <Flex align="sc" gap="1.5">
                 <span class="font-extrabold text-emerald-700">☑</span>
+                <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded bg-gray-800 text-[0.6rem] font-bold text-white">IMG</span>
                 <div>
-                  <div class="font-bold text-gray-900">OFFICIAL LIGHTSTICK (Ver.2) × 1</div>
-                  <div class="text-[0.7rem] text-gray-500">단품 · 잔여 재고 42개</div>
+                  <div class="font-bold text-gray-900">Official Lightstick Ver.2 <span class="rounded bg-gray-900 px-1 text-[0.68rem] text-white">×1</span></div>
+                  <div class="text-[0.68rem] text-gray-500">단품 · 잔여 42개</div>
                 </div>
               </Flex>
-              <span class="rounded border border-red-400 bg-red-50 px-2 py-0.5 text-[0.72rem] font-extrabold text-red-700">불량 교환</span>
+              <span class="rounded border border-red-400 bg-red-50 px-1.5 py-0.5 text-[0.7rem] font-extrabold text-red-700">불량 교환</span>
             </Flex>
 
-            <!-- 옵션 상품 + 재고 있는 옵션만 변경 가능 + 불량교환 -->
-            <Flex dir="col" gap="1" class="rounded border border-blue-200 bg-blue-50/30 px-2 py-1.5">
+            <!-- 다수량(×2) → 1개=1행 펼침 (#1, #2 개별 불량/옵션변경) -->
+            <Flex dir="col" gap="1" class="rounded border border-blue-200 bg-blue-50/30 px-2 py-1">
               <Flex align="bwc">
                 <Flex align="sc" gap="1.5">
                   <span class="font-extrabold text-emerald-700">☑</span>
-                  <span class="font-bold text-gray-900">Tour T-Shirt (Black / L) × 1</span>
+                  <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded bg-indigo-900 text-[0.6rem] font-bold text-white">IMG</span>
+                  <div class="font-bold text-gray-900">
+                    Tour T-Shirt <span class="rounded bg-blue-700 px-1 text-[0.68rem] text-white">L</span>
+                    <span class="ml-1 rounded bg-red-600 px-1 text-[0.66rem] text-white">#1 / 2</span>
+                  </div>
                 </Flex>
-                <span class="rounded border border-red-400 bg-red-50 px-2 py-0.5 text-[0.72rem] font-extrabold text-red-700">불량 교환</span>
+                <Flex align="sc" gap="1">
+                  <span class="rounded border border-blue-400 bg-white px-1.5 py-0.5 font-mono text-[0.68rem] font-bold text-blue-900">옵션: L ▾</span>
+                  <span class="rounded border border-red-400 bg-red-50 px-1.5 py-0.5 text-[0.68rem] font-extrabold text-red-700">불량</span>
+                </Flex>
               </Flex>
-              <Flex align="bwc" class="pl-5 text-[0.72rem]">
-                <span class="font-semibold text-blue-900">옵션 변경 (재고 있을 때만 선택):</span>
-                <span class="rounded border border-blue-400 bg-white px-2 py-0.5 font-mono font-bold text-blue-900">
-                  XL (재고 5) ▾ / M (품절·불가)
-                </span>
+              <Flex align="bwc" class="border-t border-blue-100 pt-1">
+                <Flex align="sc" gap="1.5" class="pl-8">
+                  <span class="font-extrabold text-emerald-700">☑</span>
+                  <span class="font-bold text-gray-900">Tour T-Shirt <span class="rounded bg-blue-700 px-1 text-[0.68rem] text-white">L → XL</span> <span class="rounded bg-red-600 px-1 text-[0.66rem] text-white">#2 / 2</span></span>
+                </Flex>
+                <Flex align="sc" gap="1">
+                  <span class="rounded border border-blue-500 bg-blue-50 px-1.5 py-0.5 font-mono text-[0.68rem] font-bold text-blue-900">XL (재고5) ▾</span>
+                  <span class="rounded border border-red-400 bg-red-50 px-1.5 py-0.5 text-[0.68rem] font-extrabold text-red-700">불량</span>
+                </Flex>
               </Flex>
             </Flex>
           </div>
 
-          <Flex align="bwc" class="rounded border border-sky-300 bg-sky-50 px-2 py-1 text-[0.73rem] font-bold text-sky-950">
-            <span>🎁 사은품 대상 (포토카드 1종 · $50+) · 고객 폰 [사은품 교환] 터치</span>
-            <span class="shrink-0 rounded bg-sky-700 px-1.5 py-0.5 text-[0.68rem] text-white">수동 지급 완료 (폴백)</span>
+          <!-- 사은품 1기기 통합 필수 체크 (고객 폰 오프라인·터치 병목 제거) -->
+          <Flex align="bwc" class="rounded border-2 border-sky-400 bg-sky-50 px-2 py-1 text-[0.72rem] font-extrabold text-sky-950">
+            <span>[☑] 🎁 사은품 (포토카드 1종 · $50+ 세전) 전달 확인 — 스태프 1기기 완료</span>
+            <span class="shrink-0 rounded bg-sky-700 px-1.5 py-0.5 text-[0.66rem] text-white">고객 앱 자동 반영</span>
           </Flex>
         </Flex>
 
@@ -112,12 +130,15 @@ const { toggle, boxClass, darkBoxClass, dangerBoxClass } = useScreenPin()
           :class="['cursor-pointer rounded-lg border p-2 transition', boxClass('3')]"
           @click="toggle('3')"
         >
-          <Flex align="sc" gap="1.5" class="text-[0.78rem] font-bold text-gray-700">
-            <StoryboardPin description="3" :inline="false" />
-            <span>Step 3. 구매자 전달 완료 → 최종 완료 &amp; 주문정산 자동 반영</span>
+          <Flex align="bwc" class="text-[0.75rem] font-bold text-gray-700">
+            <Flex align="sc" gap="1.5">
+              <StoryboardPin description="3" :inline="false" />
+              <span>Step 3. 상품+사은품 전달 완료 (중복제출 방지 로딩 잠금)</span>
+            </Flex>
+            <span class="text-[0.68rem] text-emerald-700">모바일 시안 → p.18</span>
           </Flex>
-          <div :class="['rounded-lg border py-2 text-center text-[0.94rem] font-extrabold', darkBoxClass('3')]">
-            ✓ 상품 전달 완료 · 최종 픽업 확정 (PICKED_UP)
+          <div :class="['rounded-lg border py-1.5 text-center text-[0.92rem] font-extrabold', darkBoxClass('3')]">
+            ✓ 상품 · 사은품 전달 완료 · 최종 픽업 확정 (PICKED_UP)
           </div>
         </Flex>
       </Flex>
@@ -138,16 +159,15 @@ const { toggle, boxClass, darkBoxClass, dangerBoxClass } = useScreenPin()
               <StoryboardPin description="4" :inline="false" />
               <span class="text-[0.92rem] font-extrabold">예외 — 불량 시 재고 없음 / 중복 QR</span>
             </Flex>
-            <span class="rounded bg-amber-500 px-1.5 py-0.5 text-[0.72rem] font-bold text-white">Q7 논의 필요</span>
+            <span class="rounded bg-blue-600 px-1.5 py-0.5 text-[0.7rem] font-bold text-white">부분환불 통일</span>
           </Flex>
-          <div class="space-y-1.5 rounded border border-red-200 bg-white p-2.5 text-[0.78rem] text-gray-800">
+          <div class="space-y-1.5 rounded border border-red-200 bg-white p-2.5 text-[0.76rem] text-gray-800">
             <div>
-              <strong class="text-red-700">① 불량 발생 + 대체 재고 0개 시:</strong><br>
-              교환 불가 → <strong>전체 주문 취소 후 재결제 안내</strong><br>
-              <span class="font-bold text-amber-800">※ 부분 취소 가능 여부는 PG·운영 정책 논의 필요 (Q7)</span>
+              <strong class="text-red-700">① 불량 발생 + 대체 재고 0개 시 (부분환불 통일):</strong><br>
+              전체 취소 대신 <strong>해당 1건만 불량+1 &amp; 부분 환불 처리</strong>(`06-3` 선임 권한자 연동) 후 나머지 정상 상품 픽업 완료 (타 상품 품절·카드 이중결제 방지)
             </div>
             <div class="border-t border-gray-100 pt-1">
-              <strong>② 중복·취소·타 행사 QR</strong>: 경고음 및 적색 화면으로 즉시 차단.
+              <strong>② 오스캔 / 수령 전 취소</strong>: `[↩ 스캔 취소]`로 잠금 해제 · 중복/타 행사 QR은 경고음+적색 차단.
             </div>
           </div>
         </Flex>

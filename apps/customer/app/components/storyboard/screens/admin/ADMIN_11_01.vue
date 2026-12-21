@@ -57,19 +57,39 @@ const { toggle, boxClass, darkBoxClass } = useScreenPin()
       </Grid>
     </Flex>
 
-    <!-- 3. 감사 로그 정책 안내 -->
+    <!-- 3. 당일 현장 작업 감사 로그 (1차 MVP 간이 조회 · CSV 추출) -->
     <Flex
-      align="bwc"
+      dir="col"
+      gap="1.5"
       role="button"
       tabindex="0"
-      :class="['cursor-pointer rounded-lg border px-3 py-2 text-[0.88rem] transition', boxClass('3', 'border-slate-300 bg-slate-50')]"
+      :class="['cursor-pointer rounded-lg border-2 p-2.5 text-[0.78rem] transition', boxClass('3', 'border-slate-400 bg-slate-50')]"
       @click="toggle('3')"
     >
-      <Flex align="sc" gap="1.5">
-        <StoryboardPin description="3" :inline="false" />
-        <span><strong>감사 로그(audit_logs):</strong> 로그인 · GPS 예외 · Hold↔Sale · 불량 · 현장결제 · QR수령 · 교환/환불 · 마스킹 해제 전 이력 1차부터 DB 필수 적재</span>
+      <Flex align="bwc" class="font-extrabold text-slate-900">
+        <Flex align="sc" gap="1.5">
+          <StoryboardPin description="3" :inline="false" />
+          <span>당일 현장 작업 감사 로그 (`audit_logs`) 간이 조회 &amp; CSV 추출 (1차 MVP 포함)</span>
+        </Flex>
+        <Flex align="sc" gap="1" class="text-[0.72rem] font-bold">
+          <span class="rounded border border-slate-300 bg-white px-2 py-0.5 text-slate-700">유형: 전체 ▾ (환불·교환·재고·폴백조회)</span>
+          <span class="rounded bg-slate-800 px-2 py-0.5 text-white">당일 로그 CSV ↓</span>
+        </Flex>
       </Flex>
-      <span class="rounded bg-slate-200 px-2 py-0.5 text-[0.8rem] font-bold">조회 UI: 2차</span>
+      <div class="space-y-1 font-mono text-[0.72rem]">
+        <Flex align="bwc" class="rounded border border-slate-200 bg-white px-2 py-1">
+          <span>14:22 · <strong class="text-red-700">POS_REFUND</strong> · A-019 (현금 -$45.00 · 사은품 회수✓)</span>
+          <span class="font-sans text-gray-600">staff07 (Sarah K.)</span>
+        </Flex>
+        <Flex align="bwc" class="rounded border border-slate-200 bg-white px-2 py-1">
+          <span>13:50 · <strong class="text-blue-700">ORDER_FALLBACK_LOOKUP</strong> · 1615 (폰 방전 · 이메일 대조✓)</span>
+          <span class="font-sans text-gray-600">staff02 (Mike T.)</span>
+        </Flex>
+        <Flex align="bwc" class="rounded border border-slate-200 bg-white px-2 py-1">
+          <span>11:05 · <strong class="text-amber-700">INVENTORY_HOLD_TO_SALE</strong> · T-Shirt M (보류→판매 +5)</span>
+          <span class="font-sans text-gray-600">admin (홍길동)</span>
+        </Flex>
+      </div>
     </Flex>
   </Flex>
   </AdminShell>

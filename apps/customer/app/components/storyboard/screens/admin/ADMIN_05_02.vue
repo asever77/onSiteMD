@@ -64,15 +64,15 @@ const { toggle, boxClass } = useScreenPin()
               <span class="rounded-full bg-red-600 px-2 py-0.5 text-[0.76rem] font-bold text-white">회수품: 불량 (불량+1)</span>
             </Flex>
           </div>
-          <div class="rounded bg-gray-50 p-2 text-[0.78rem] text-gray-600">
-            • 온라인 PG: 1회 부분/전체 원승인 취소 자동 연동<br>
-            • 현장결제: POS 수동 취소 확인 체크 후 환불 기록
+          <div class="rounded bg-gray-50 p-2 text-[0.76rem] text-gray-600">
+            • 온라인 PG: 1회 부분/전체 원승인 취소 자동 연동 (불량·대체재고 0개 시 1건 부분환불 포함)<br>
+            • 현장결제: 오프라인 POS <strong>카드 / 현금</strong> 수동 취소 확인 체크 후 환불 기록
           </div>
-          <div class="rounded border border-sky-300 bg-sky-50 px-2.5 py-1 text-[0.76rem] font-bold text-sky-950">
-            [☑] 사은품 회수 확인 (환불 후 기준 금액 $50 미만 하락 시 필수)
+          <div class="rounded border border-sky-300 bg-sky-50 px-2.5 py-1 text-[0.75rem] font-bold text-sky-950">
+            [☑] 사은품 회수 확인 (환불 후 <strong>세전 금액 $50 미만</strong> 하락 시 필수)
           </div>
-          <div class="mt-auto rounded-lg bg-gray-900 py-1.5 text-center text-[0.86rem] font-bold text-white">
-            환불 확정 (PG 1회 취소 · 판매+1 / 불량+1)
+          <div class="mt-auto rounded-lg bg-gray-900 py-1.5 text-center text-[0.84rem] font-bold text-white">
+            환불 확정 (중복제출 방지 잠금 · 판매+1 / 불량+1)
           </div>
         </Flex>
 
@@ -103,6 +103,9 @@ const { toggle, boxClass } = useScreenPin()
               <span class="rounded-full bg-red-600 px-1.5 py-0.5 text-[0.74rem] font-bold text-white">불량</span>
               <span class="rounded border border-gray-300 px-1.5 py-0.5 font-mono text-[0.76rem]">L (동일 불량교환) ▾</span>
             </Flex>
+          </div>
+          <div class="rounded border border-blue-200 bg-white px-2.5 py-1.5 text-[0.74rem] text-gray-600">
+            ※ <strong>동일 단가 옵션 교환 전용</strong> — 타 상품 또는 차액 발생 옵션 변경은 <strong>[환불] 탭 부분환불 후 재결제</strong>로 안내
           </div>
           <Flex
             align="cc"

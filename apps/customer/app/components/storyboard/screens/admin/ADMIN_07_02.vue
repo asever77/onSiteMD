@@ -43,13 +43,23 @@ const { toggle, boxClass, darkBoxClass } = useScreenPin()
             <StoryboardPin description="2" :inline="false" />
             <span>② 긴급 공지 배너 (`APP-03` 상단 고정 · `URGENT_NOTICE_UPDATED`) &amp; 전체 푸시</span>
           </Flex>
-          <Flex align="sc" gap="1.5" class="text-[0.74rem]">
-            <span class="rounded-full bg-red-600 px-2.5 py-0.5 font-bold text-white">긴급 배너 ON</span>
-            <span :class="['rounded border px-2.5 py-0.5 font-bold', darkBoxClass('2')]">배너 저장 · 푸시 발송</span>
+          <Flex align="sc" gap="1.5" class="text-[0.72rem]">
+            <span class="rounded-full bg-red-600 px-2 py-0.5 font-bold text-white">긴급 배너 ON</span>
+            <span class="rounded border border-gray-400 bg-white px-2 py-0.5 font-bold text-gray-800">배너만 저장 (푸시 미발송)</span>
+            <span :class="['rounded border px-2 py-0.5 font-bold', darkBoxClass('2')]">저장 + 전체 푸시 발송</span>
           </Flex>
         </Flex>
 
-        <Grid cols="2" gap="2" class="text-[0.76rem]">
+        <!-- 자주 쓰는 국/영 긴급 문구 프리셋 4종 -->
+        <Flex align="sc" wrap gap="1" class="text-[0.7rem] font-bold">
+          <span class="text-gray-600">국/영 프리셋:</span>
+          <span class="rounded border border-red-200 bg-white px-1.5 py-0.5 text-red-800">⚡ 품절 안내</span>
+          <span class="rounded border border-red-200 bg-white px-1.5 py-0.5 text-red-800">🚧 게이트 혼잡</span>
+          <span class="rounded border border-red-200 bg-white px-1.5 py-0.5 text-red-800">⏰ 마감 30분 연장</span>
+          <span class="rounded border border-red-200 bg-white px-1.5 py-0.5 text-red-800">📢 타임 호출</span>
+        </Flex>
+
+        <Grid cols="2" gap="2" class="text-[0.75rem]">
           <div class="rounded border border-red-200 bg-white p-2">
             <div class="font-bold text-gray-700">국문 (`KO`) 긴급 배너</div>
             <div class="mt-0.5 text-gray-800">[긴급] Tour T-Shirt (M) 현장 품절 안내 및 B게이트 픽업 대기열 확장 운영 중입니다.</div>
@@ -60,9 +70,9 @@ const { toggle, boxClass, darkBoxClass } = useScreenPin()
           </div>
         </Grid>
 
-        <Flex align="bwc" class="text-[0.75rem] font-semibold text-gray-700">
-          <span>[☑ 게시 시 즉시 전체 FCM 푸시 동시 발송] — 대상: <strong>◉ 행사 전체 결제 회원 (412명)</strong> ○ 미수령 회원만 (144명)</span>
-          <span class="text-red-700">※ OFF 전환 시 앱 상단 배너 즉시 소멸</span>
+        <Flex align="bwc" class="text-[0.73rem] font-semibold text-gray-700">
+          <span>[ ] 게시 시 전체 FCM 푸시 발송 <strong>(수정 시 기본 해제 · 오타 중복 발송 방지)</strong> — ◉ 전체 결제 (412명) ○ 미수령 (144명)</span>
+          <span class="text-red-700">※ OFF 시 즉시 소멸</span>
         </Flex>
       </Flex>
 

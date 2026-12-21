@@ -70,8 +70,8 @@ const { toggle, boxClass } = useScreenPin()
             <span class="rounded border border-gray-400 bg-white px-2 py-0.5 text-[0.72rem] font-bold text-gray-800">이미지 등록 (1:1)</span>
           </Flex>
           <Flex dir="col" gap="1">
-            <div class="rounded border border-gray-200 bg-gray-50 px-2 py-1">지역 · 기간: <strong>US Glendale · 08.11~12</strong> · 판매 <strong>10:00~19:30</strong> · 픽업 마감 <strong>20:00</strong></div>
-            <div class="rounded border border-blue-200 bg-blue-50 px-2 py-1 font-bold text-blue-800">IANA 타임존: America/Phoenix ▾ · 기본 언어: EN ▾</div>
+            <div class="rounded border border-gray-200 bg-gray-50 px-2 py-1">지역 · 단일 행사일(1일=1행사): <strong>US Glendale · 2025-08-11</strong> · 판매 <strong>10:00~19:30</strong> · 픽업 마감 <strong>20:00</strong></div>
+            <div class="rounded border border-blue-200 bg-blue-50 px-2 py-1 font-bold text-blue-800">IANA 타임존: America/Phoenix ▾ · 기본/스태프 UI 언어: EN ▾</div>
             <div class="rounded border border-gray-200 bg-gray-50 px-2 py-1">행사 장소: <strong>Desert Diamond Arena</strong></div>
             <div class="rounded border border-gray-200 bg-gray-50 px-2 py-1">부스 위치 안내(KO/EN): <strong>현장결제 A게이트 / 픽업 B게이트</strong></div>
           </Flex>
@@ -83,13 +83,13 @@ const { toggle, boxClass } = useScreenPin()
             <span class="rounded bg-emerald-100 px-1.5 py-0.5 font-bold text-emerald-800">✓ 사전 등록 상품 14종 자동 불러옴</span>
           </Flex>
           <Flex align="sc" gap="1">
-            <span class="rounded border border-violet-500 bg-violet-600 px-1.5 py-0.5 font-bold text-white">행사별 상품·초기재고 설정</span>
+            <span class="rounded border border-violet-500 bg-violet-600 px-1.5 py-0.5 font-bold text-white">행사별 상품·초기재고 설정 (p.7)</span>
             <span class="rounded border border-dashed border-violet-400 bg-white px-1.5 py-0.5 font-semibold text-violet-700">+ 아티스트 추가</span>
           </Flex>
         </Flex>
         <Flex align="bwc" class="rounded border border-emerald-200 bg-emerald-50/50 px-2 py-1 text-[0.78rem]">
           <span><strong>투입 인력:</strong> 정직원 2명(홍길동·박지민) · 스태프 8명(staff01~08)</span>
-          <span class="rounded bg-emerald-700 px-2 py-0.5 text-[0.74rem] font-bold text-white">투입 인력 설정 (등록 인력 선택)</span>
+          <span class="rounded bg-emerald-700 px-2 py-0.5 text-[0.74rem] font-bold text-white">투입 인력 설정 (p.7 팝업)</span>
         </Flex>
       </Flex>
 
@@ -170,15 +170,15 @@ const { toggle, boxClass } = useScreenPin()
           </Flex>
           <div class="space-y-1 text-[0.78rem]">
             <Flex align="bwc" class="rounded border border-sky-200 bg-white px-2 py-1">
-              <span>단일 주문 <strong>$50.00+</strong> → <strong class="text-sky-800">포토카드 1종</strong></span>
+              <span>단일 주문 <strong>$50.00+ (세전 기준)</strong> → <strong class="text-sky-800">포토카드 1종</strong></span>
               <span class="rounded bg-sky-100 px-1.5 py-0.5 font-mono text-[0.72rem] font-bold text-sky-900">준비 200개</span>
             </Flex>
             <Flex align="bwc" class="rounded border border-sky-200 bg-white px-2 py-1">
-              <span>단일 주문 <strong>$100.00+</strong> → <strong class="text-sky-800">에코백 1개</strong></span>
+              <span>단일 주문 <strong>$100.00+ (세전 기준)</strong> → <strong class="text-sky-800">에코백 1개</strong></span>
               <span class="rounded bg-sky-100 px-1.5 py-0.5 font-mono text-[0.72rem] font-bold text-sky-900">준비 50개</span>
             </Flex>
           </div>
-          <div class="text-[0.73rem] text-sky-900">※ [☑ 수량 소진 시 자동 종료] · 대시보드 지급/잔여 실시간 연동 · QR 스캔 시 고객 [사은품 교환] 생성</div>
+          <div class="text-[0.72rem] text-sky-900">※ <strong>세전 상품 합계 기준</strong> · [☑ 수량 소진 시 자동 종료] · 스태프 `06-2` 체크리스트 원터치 지급 확인 (재고 조정 `ADMIN-04`)</div>
         </Flex>
       </Grid>
     </Flex>

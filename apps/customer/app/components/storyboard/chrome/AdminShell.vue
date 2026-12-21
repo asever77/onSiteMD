@@ -14,6 +14,7 @@ const props = withDefaults(
       | 'ADMIN-06-ONSITE'
       | 'ADMIN-06-PICKUP'
       | 'ADMIN-06-EXCHANGE'
+      | 'ADMIN-06-MOBILE'
       | 'ADMIN-07'
       | 'ADMIN-08'
       | 'ADMIN-09'
@@ -79,12 +80,20 @@ function audienceTag(audience: MenuAudience) {
           <span class="rounded bg-white/15 px-2 py-0.5 font-bold text-white">
             🎪 2025 ATEEZ GLENDALE · 08.11 ▾
           </span>
-          <span class="rounded bg-blue-600/80 px-1.5 py-0.5 text-[0.72rem] font-bold">USD $ 🔒 · 9.2% · EN</span>
-          <span class="text-[0.72rem] text-gray-300">America/Phoenix</span>
+          <span class="rounded bg-blue-600/80 px-1.5 py-0.5 text-[0.72rem] font-bold">USD $ 🔒 · 9.2%</span>
+          <span class="rounded bg-slate-800 px-1.5 py-0.5 font-mono text-[0.7rem] font-bold text-amber-300">
+            🕒 현지 11:42 (MST)
+          </span>
         </template>
       </Flex>
 
-      <Flex align="sc" gap="1.5" class="shrink-0 text-[0.74rem] font-bold">
+      <Flex align="sc" gap="1.5" class="shrink-0 text-[0.72rem] font-bold">
+        <span class="rounded bg-emerald-950/90 px-1.5 py-0.5 text-[0.68rem] text-emerald-300">
+          ● ONLINE
+        </span>
+        <span class="rounded border border-sky-400/60 bg-sky-900/50 px-1.5 py-0.5 text-[0.68rem] text-sky-200">
+          🌐 {{ showStaffSwitch ? 'EN / KO' : 'KO / EN' }}
+        </span>
         <span
           v-if="showStaffSwitch"
           class="rounded border border-emerald-400 bg-emerald-900/60 px-2 py-0.5 text-emerald-200"

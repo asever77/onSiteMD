@@ -108,62 +108,77 @@ const { toggle, boxClass, dangerBoxClass } = useScreenPin()
           </Grid>
         </div>
       </div>
+
+      <!-- 사은품(Gift) 실시간 재고 제어 바 -->
+      <Flex align="bwc" wrap gap="1.5" class="rounded border border-sky-300 bg-sky-50/70 px-2.5 py-1.5 text-[0.74rem]">
+        <Flex align="sc" gap="1.5" wrap>
+          <span class="font-extrabold text-sky-950">🎁 사은품 실시간 재고:</span>
+          <span class="rounded border border-sky-200 bg-white px-2 py-0.5 font-mono text-sky-950">
+            포토카드($50+) 준비 200 · 지급 142 · 불량 2 · <strong>잔여 56</strong>
+          </span>
+          <span class="rounded border border-sky-200 bg-white px-2 py-0.5 font-mono text-sky-950">
+            에코백($100+) 준비 50 · 지급 31 · <strong>잔여 19</strong>
+          </span>
+        </Flex>
+        <Flex align="sc" gap="1" class="text-[0.7rem] font-bold">
+          <span class="rounded bg-sky-700 px-1.5 py-0.5 text-white">+ 추가입고/불량</span>
+          <span class="rounded border border-red-300 bg-white px-1.5 py-0.5 text-red-700">조기 소진 종료</span>
+        </Flex>
+      </Flex>
     </Flex>
 
-    <!-- 3·4. 상품명 클릭 시 재고 수정 팝업 & 이전→변경 증감 히스토리 로그 -->
-    <Grid cols="1.05fr 1.15fr" gap="2">
-      <!-- 3. 상품명 클릭 팝업: 재고·보류 추가 + 수동 판매완료/불량 수정 -->
+    <!-- 3·4. 상품명 클릭 시 재고 수정 팝업(3모드 정합성 보장) & 이전→변경 증감 히스토리 로그 -->
+    <Grid cols="1.15fr 1.05fr" gap="2">
+      <!-- 3. 상품명 클릭 팝업: ① 추가입고 ② 풀 이동(Hold↔Sale·불량출처) ③ 예외출고(매출제외) -->
       <Flex
         dir="col"
         gap="1"
         role="button"
         tabindex="0"
-        :class="['cursor-pointer rounded-lg border-2 p-2.5 text-[0.77rem] transition', boxClass('3', 'border-blue-400 bg-blue-50/30')]"
+        :class="['cursor-pointer rounded-lg border-2 p-2.5 text-[0.76rem] transition', boxClass('3', 'border-blue-400 bg-blue-50/30')]"
         @click="toggle('3')"
       >
         <Flex align="bwc" class="font-extrabold text-blue-950">
           <Flex align="sc" gap="1">
             <StoryboardPin description="3" :inline="false" />
-            <span>[팝업] SKU 재고·보류·수동 판매완료/불량 수정</span>
+            <span>[팝업] SKU 재고 제어 (입고 = 판매+보류+판매됨+불량 정합성)</span>
           </Flex>
-          <span class="rounded bg-blue-600 px-1.5 py-0.5 text-[0.7rem] text-white">상품명 클릭 시</span>
+          <span class="rounded bg-blue-600 px-1.5 py-0.5 text-[0.68rem] text-white">상품명 클릭 시</span>
         </Flex>
-        <div class="space-y-1 text-[0.73rem]">
-          <Flex align="bwc" class="rounded border border-gray-200 bg-white px-2 py-1">
-            <span class="font-bold text-gray-800">판매 재고 <span class="font-mono text-gray-500">(기존 0)</span></span>
+        <div class="space-y-1 text-[0.72rem]">
+          <Flex align="bwc" class="rounded border border-blue-200 bg-white px-2 py-1">
+            <span class="font-bold text-blue-900">① 추가 입고 <span class="font-normal text-gray-500">(총 입고 증가)</span></span>
             <Flex align="sc" gap="1" class="font-mono">
-              <span class="rounded border border-blue-300 bg-blue-50 px-1.5 py-0.5 font-sans font-bold text-blue-800">+ 추가 ▾</span>
-              <span class="w-10 rounded border border-gray-400 bg-white px-1.5 py-0.5 text-right font-bold">20</span>
-              <span class="font-bold text-blue-700">→ 20</span>
+              <span class="rounded bg-blue-50 px-1.5 py-0.5 font-sans font-bold text-blue-800">판매(Sale) ▾</span>
+              <span class="rounded border border-gray-400 bg-white px-1.5 py-0.5 font-bold">+20</span>
+              <span class="font-bold text-blue-700">입고 100→120</span>
             </Flex>
           </Flex>
-          <Flex align="bwc" class="rounded border border-gray-200 bg-white px-2 py-1">
-            <span class="font-bold text-gray-800">보류 수량 <span class="font-mono text-gray-500">(기존 5)</span></span>
+          <Flex align="bwc" class="rounded border border-amber-300 bg-amber-50/50 px-2 py-1">
+            <span class="font-bold text-amber-950">②-A 풀 이동 <span class="font-normal text-gray-600">(총 입고 불변)</span></span>
             <Flex align="sc" gap="1" class="font-mono">
-              <span class="rounded border border-amber-300 bg-amber-50 px-1.5 py-0.5 font-sans font-bold text-amber-800">+ 추가 ▾</span>
-              <span class="w-10 rounded border border-gray-400 bg-white px-1.5 py-0.5 text-right font-bold">5</span>
-              <span class="font-bold text-amber-700">→ 10</span>
-            </Flex>
-          </Flex>
-          <Flex align="bwc" class="rounded border border-emerald-200 bg-emerald-50/40 px-2 py-1">
-            <span class="font-bold text-emerald-950">수동 판매완료 <span class="font-mono text-gray-500">(기존 93)</span></span>
-            <Flex align="sc" gap="1" class="font-mono">
-              <span class="rounded border border-emerald-300 bg-white px-1.5 py-0.5 font-sans font-bold text-emerald-800">+ 추가 ▾</span>
-              <span class="w-10 rounded border border-gray-400 bg-white px-1.5 py-0.5 text-right font-bold">1</span>
-              <span class="font-bold text-emerald-700">→ 94</span>
+              <span class="rounded border border-amber-400 bg-white px-1.5 py-0.5 font-sans font-bold text-amber-900">보류 → 판매 (Hold↔Sale) ▾</span>
+              <span class="rounded border border-gray-400 bg-white px-1.5 py-0.5 font-bold">5</span>
             </Flex>
           </Flex>
           <Flex align="bwc" class="rounded border border-red-200 bg-red-50/40 px-2 py-1">
-            <span class="font-bold text-red-950">수동 불량 수정 <span class="font-mono text-gray-500">(기존 2)</span></span>
+            <span class="font-bold text-red-950">②-B 불량 등록 <span class="font-normal text-gray-600">(차감 출처 필수)</span></span>
             <Flex align="sc" gap="1" class="font-mono">
-              <span class="rounded border border-red-300 bg-white px-1.5 py-0.5 font-sans font-bold text-red-700">+ 추가 ▾</span>
-              <span class="w-10 rounded border border-gray-400 bg-white px-1.5 py-0.5 text-right font-bold">1</span>
-              <span class="font-bold text-red-700">→ 3</span>
+              <span class="rounded border border-red-300 bg-white px-1.5 py-0.5 font-sans font-bold text-red-700">판매(Sale)에서 차감 ▾</span>
+              <span class="rounded border border-gray-400 bg-white px-1.5 py-0.5 font-bold">1</span>
+              <span class="font-bold text-red-700">불량 +1</span>
+            </Flex>
+          </Flex>
+          <Flex align="bwc" class="rounded border border-purple-200 bg-purple-50/40 px-2 py-1">
+            <span class="font-bold text-purple-950">③ 예외 출고 <span class="font-normal text-gray-600">(VIP·스태프 · 매출 제외)</span></span>
+            <Flex align="sc" gap="1" class="font-mono">
+              <span class="rounded border border-purple-300 bg-white px-1.5 py-0.5 font-sans font-bold text-purple-800">보류에서 차감 ▾</span>
+              <span class="rounded border border-gray-400 bg-white px-1.5 py-0.5 font-bold">1</span>
             </Flex>
           </Flex>
         </div>
-        <Flex align="bwc" class="text-[0.73rem]">
-          <span class="rounded border border-gray-300 bg-white px-2 py-0.5 text-gray-600">변경 사유 *: 2차 추가 입고 / 현장 검수</span>
+        <Flex align="bwc" class="text-[0.72rem]">
+          <span class="rounded border border-gray-300 bg-white px-2 py-0.5 text-gray-600">변경 사유 *: 2차 추가 입고 / 보류 해제 / VIP 증정</span>
           <span class="rounded bg-gray-900 px-2.5 py-0.5 font-bold text-white">수정 반영</span>
         </Flex>
       </Flex>
@@ -180,26 +195,30 @@ const { toggle, boxClass, dangerBoxClass } = useScreenPin()
         <Flex align="bwc" class="font-extrabold text-gray-900">
           <Flex align="sc" gap="1">
             <StoryboardPin description="4" :inline="false" />
-            <span>변동 히스토리 (이전 수량 → 변경 · 증감량 자동 기록)</span>
+            <span>변동 히스토리 (이전 → 변경 · 작업자 기록)</span>
           </Flex>
           <span class="rounded border border-gray-300 bg-white px-1.5 py-0.5 text-[0.7rem] font-bold">CSV 추출</span>
         </Flex>
-        <div class="space-y-0.5 font-mono text-[0.71rem]">
+        <div class="space-y-0.5 font-mono text-[0.7rem]">
           <Flex align="bwc" class="rounded bg-blue-50/70 px-2 py-0.5">
-            <span>11:20 · <strong>판매추가</strong> · 0→20 (<strong class="text-blue-700">+20</strong>)</span>
-            <span class="font-sans text-gray-600">2차 입고 · 홍길동</span>
+            <span>11:20 · <strong>추가입고</strong> · 입고100→120 (<strong class="text-blue-700">판매+20</strong>)</span>
+            <span class="font-sans text-gray-600">2차입고 · 홍길동</span>
           </Flex>
           <Flex align="bwc" class="rounded bg-amber-50/70 px-2 py-0.5">
-            <span>11:05 · <strong>보류추가</strong> · 5→10 (<strong class="text-amber-700">+5</strong>)</span>
-            <span class="font-sans text-gray-600">교환 예비 · 홍길동</span>
+            <span>11:05 · <strong>Hold→Sale</strong> · 보류5→0 / 판매0→5</span>
+            <span class="font-sans text-gray-600">잔여방출 · 홍길동</span>
           </Flex>
           <Flex align="bwc" class="rounded bg-red-50/70 px-2 py-0.5">
-            <span>10:42 · <strong>수동불량</strong> · 1→2 (<strong class="text-red-700">+1</strong>)</span>
-            <span class="font-sans text-gray-600">오염 검수 · 박지민</span>
+            <span>10:42 · <strong>불량(판매차감)</strong> · 판매-1 / 불량+1</span>
+            <span class="font-sans text-gray-600">오염검수 · 박지민</span>
           </Flex>
-          <Flex align="bwc" class="rounded bg-emerald-50/70 px-2 py-0.5">
-            <span>10:18 · <strong>수동판매</strong> · 92→93 (<strong class="text-emerald-700">+1</strong>)</span>
-            <span class="font-sans text-gray-600">현장 예외 · 홍길동</span>
+          <Flex align="bwc" class="rounded bg-purple-50/70 px-2 py-0.5">
+            <span>10:18 · <strong>예외출고(비매출)</strong> · 보류-1</span>
+            <span class="font-sans text-gray-600">VIP증정 · 홍길동</span>
+          </Flex>
+          <Flex align="bwc" class="rounded bg-sky-50/70 px-2 py-0.5">
+            <span>10:05 · <strong>🎁사은품입고</strong> · 포토카드 +100</span>
+            <span class="font-sans text-gray-600">추가박스 · 홍길동</span>
           </Flex>
         </div>
       </Flex>

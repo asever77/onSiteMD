@@ -21,11 +21,16 @@ const { toggle, boxClass, darkBoxClass, dangerBoxClass } = useScreenPin()
           :class="['cursor-pointer rounded border border-dashed px-3 py-2 text-center transition', boxClass('1')]"
           @click="toggle('1')"
         >
-          <Flex align="cc" gap="1.5">
-            <StoryboardPin description="1" :inline="false" />
-            <span class="text-[1.3rem] font-extrabold text-gray-900">ON-SITE MD</span>
+          <Flex align="bwc" class="w-full">
+            <Flex align="sc" gap="1.5">
+              <StoryboardPin description="1" :inline="false" />
+              <span class="text-[1.3rem] font-extrabold text-gray-900">ON-SITE MD</span>
+            </Flex>
+            <span class="rounded-full border border-blue-300 bg-blue-50 px-2 py-0.5 text-[0.8rem] font-extrabold text-blue-800">
+              🌐 KO / EN
+            </span>
           </Flex>
-          <span class="text-[0.9rem] font-semibold text-gray-500">Admin &amp; Staff 단일 통합 로그인 (PC·태블릿·모바일)</span>
+          <span class="text-[0.88rem] font-semibold text-gray-500">Admin &amp; Staff 단일 통합 로그인 (PC·태블릿·모바일 · 현지 스태프 EN 자동 적용)</span>
         </Flex>
 
         <Flex
@@ -111,11 +116,11 @@ const { toggle, boxClass, darkBoxClass, dangerBoxClass } = useScreenPin()
           </Flex>
           <span class="rounded bg-blue-100 px-1.5 py-0.5 text-[0.76rem] text-blue-800">개인폰은 전환 불필요</span>
         </Flex>
-        <div class="rounded border border-blue-200 bg-white px-2 py-1 text-[0.82rem] text-gray-700">
-          상단 프로필 → <strong>교대 아이디 선택(`staff02 ▾`) → [변경] → 비밀번호 입력 모달</strong>
+        <div class="rounded border border-blue-200 bg-white px-2 py-1 text-[0.8rem] text-gray-700">
+          상단 프로필 → <strong>교대 아이디 선택(`staff02 ▾`) → [변경] → 비밀번호 입력 모달</strong> (실제 교대 시안: `ADMIN-06-4`)
         </div>
-        <div class="text-[0.8rem] text-blue-900">
-          ※ 전환/로그아웃 시 이전 작업자 <strong>로그아웃 시각</strong> + 새 작업자 <strong>로그인 시각</strong> 자동 저장 → 근무시간 집계
+        <div class="text-[0.78rem] text-blue-900">
+          ※ 전환/로그아웃 시 이전 작업자 <strong>로그아웃 시각</strong> + 새 작업자 <strong>로그인 시각 · 이름 스냅샷</strong> 자동 저장 → 근무시간 집계
         </div>
       </Flex>
 
@@ -135,9 +140,9 @@ const { toggle, boxClass, darkBoxClass, dangerBoxClass } = useScreenPin()
           </Flex>
           <span class="rounded bg-amber-200 px-1.5 py-0.5 text-[0.76rem] text-amber-900">로그인 화면 요청</span>
         </Flex>
-        <div class="text-[0.82rem] text-gray-700">
-          • <strong>관리자</strong>: 이메일 재설정 링크 또는 마스터 초기화 요청<br>
-          • <strong>스태프(`staff01`)</strong>: ID 입력 → <strong>운영관리자 `ADMIN-09`로 초기화 요청</strong> (또는 관리자가 최초 비번 설정 요청)
+        <div class="text-[0.8rem] text-gray-700">
+          • <strong>관리자</strong>: 이메일 재설정 링크 발송 또는 마스터 초기화 요청<br>
+          • <strong>스태프(`staff01`)</strong>: ID 입력 → `ADMIN-09` 알림 전송 → <strong>관리자 임시비번 발급/직접 지정</strong> → 최초 로그인 시 본인 비번 변경 모달
         </div>
       </Flex>
     </Grid>

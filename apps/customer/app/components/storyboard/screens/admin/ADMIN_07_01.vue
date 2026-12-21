@@ -32,29 +32,32 @@ const { toggle, boxClass, darkBoxClass } = useScreenPin()
           <span class="rounded bg-gray-900 px-2.5 py-0.5 text-[0.76rem] font-extrabold text-white">+ 타임 추가 / 수정</span>
         </Flex>
 
-        <Grid cols="3" gap="1.5" class="text-[0.76rem]">
+        <Grid cols="3" gap="1.5" class="text-[0.75rem]">
           <div class="rounded border border-gray-300 bg-gray-100/80 px-2 py-1">
             <Flex align="bwc" class="font-bold text-gray-800">
               <span>1타임 · 10:00~11:00</span>
-              <span class="rounded bg-gray-700 px-1.5 py-0.5 text-[0.68rem] text-white">종료</span>
+              <span class="rounded bg-gray-700 px-1.5 py-0.5 text-[0.66rem] text-white">종료 · 잠금</span>
             </Flex>
-            <div class="mt-0.5 text-gray-600">정원 <strong>100명</strong> → <span class="font-mono font-bold text-gray-900">1~100명</span> · 미결제 4건 취소</div>
+            <div class="mt-0.5 text-gray-600"><span class="font-mono font-bold text-gray-900">#1~#100</span> · <strong>유효 94명</strong> (취소 6)</div>
           </div>
           <div class="rounded border-2 border-blue-600 bg-white px-2 py-1">
             <Flex align="bwc" class="font-bold text-blue-900">
               <span>2타임 · 11:00~12:00</span>
-              <span class="rounded bg-emerald-600 px-1.5 py-0.5 text-[0.68rem] text-white">진행 중</span>
+              <span class="rounded bg-emerald-600 px-1.5 py-0.5 text-[0.66rem] text-white">진행 중 · 잠금</span>
             </Flex>
-            <div class="mt-0.5 text-gray-700">정원 <strong>100명</strong> → <span class="font-mono font-bold text-blue-700">101~200명</span> · 미결제 대기 12건</div>
+            <div class="mt-0.5 text-gray-700"><span class="font-mono font-bold text-blue-700">#101~#200</span> · <strong>유효 96명</strong> · 미결제 12</div>
           </div>
           <div class="rounded border border-gray-200 bg-white px-2 py-1">
             <Flex align="bwc" class="font-bold text-gray-800">
               <span>3타임 · 12:00~13:00</span>
-              <span class="rounded bg-blue-100 px-1.5 py-0.5 text-[0.68rem] text-blue-800">예정</span>
+              <span class="rounded bg-blue-100 px-1.5 py-0.5 text-[0.66rem] text-blue-800">예정 · 기배정 잠금</span>
             </Flex>
-            <div class="mt-0.5 text-gray-700">정원 <strong>150명</strong> → <span class="font-mono font-bold text-blue-700">201~350명</span> · 현재 42명 배정</div>
+            <div class="mt-0.5 text-gray-700"><span class="font-mono font-bold text-blue-700">#201~#350</span> · <strong>유효 142명</strong> (취소 8)</div>
           </div>
         </Grid>
+        <div class="rounded border border-orange-200 bg-orange-50/70 px-2 py-1 text-[0.72rem] font-semibold text-orange-950">
+          ※ <strong>미배정 주문(#351~#486) 앱 안내</strong>: 고객 앱에 "교환 타임 배정 대기 중 (자동취소 타이머 미작동)" 표시 → 4타임 등록 시 자동 배정 &amp; 푸시 발송
+        </div>
       </Flex>
 
       <!-- 하단 2단: 좌측(2. 타임 추가·인원 누적 분할 팝업) / 우측(3. 순번 구간 푸시 + 4. 대기열/이력) -->
@@ -111,25 +114,25 @@ const { toggle, boxClass, darkBoxClass } = useScreenPin()
                 <span class="font-mono font-bold text-gray-800">101 ~ 200명 (누적 200)</span>
                 <span class="text-center text-[0.68rem] text-gray-400">진행</span>
               </Grid>
-              <Grid cols="0.65fr 1.35fr 0.95fr 1.55fr 0.45fr" gap="1" class="items-center px-2 py-1">
-                <span class="font-bold text-gray-900">3타임</span>
-                <span class="rounded border border-gray-300 bg-white px-1.5 py-0.5 font-mono">12:00 ~ 13:00</span>
-                <span class="rounded border border-blue-400 bg-white px-1.5 py-0.5 font-mono font-bold text-blue-900">150 명</span>
-                <span class="font-mono font-extrabold text-blue-700">201 ~ 350명 (누적 350)</span>
-                <span class="text-center font-bold text-red-500">✕</span>
+              <Grid cols="0.65fr 1.35fr 0.95fr 1.55fr 0.45fr" gap="1" class="items-center bg-gray-50/70 px-2 py-1 text-gray-600">
+                <span class="font-bold">3타임</span>
+                <span class="font-mono">12:00 ~ 13:00</span>
+                <span class="rounded border border-gray-300 bg-gray-100 px-1.5 py-0.5 font-mono">150 명 🔒</span>
+                <span class="font-mono font-bold text-blue-700">201 ~ 350명 (기배정)</span>
+                <span class="text-center text-[0.66rem] text-gray-400">잠금</span>
               </Grid>
               <Grid cols="0.65fr 1.35fr 0.95fr 1.55fr 0.45fr" gap="1" class="items-center bg-emerald-50/70 px-2 py-1">
                 <span class="font-extrabold text-emerald-800">+ 4타임</span>
                 <span class="rounded border border-emerald-400 bg-white px-1.5 py-0.5 font-mono font-bold">13:00 ~ 14:00</span>
                 <span class="rounded border-2 border-emerald-600 bg-white px-1.5 py-0.5 font-mono font-black text-emerald-900">150 명</span>
-                <span class="font-mono font-extrabold text-emerald-800">351 ~ 500명 (누적 500)</span>
+                <span class="font-mono font-extrabold text-emerald-800">351 ~ 500명 (신규 배정)</span>
                 <span class="text-center font-bold text-red-500">✕</span>
               </Grid>
             </div>
           </div>
 
-          <div class="rounded bg-amber-50 px-2 py-1 text-[0.71rem] font-semibold text-amber-950">
-            ※ <strong>인원수만 입력</strong>하면 직전 타임 종료+1부터 자동 누적 계산 (중간 수정/삭제 시 하위 타임 자동 재계산) · 현장 미결제는 각 종료 시각 자동취소
+          <div class="rounded border border-red-200 bg-red-50/60 px-2 py-1 text-[0.7rem] font-semibold text-red-950">
+            🔒 <strong>기배정 타임 정원 잠금</strong>: 이미 주문이 배정된 타임(#1~#350)은 정원 축소·시간 앞당김을 차단해 기존 고객의 예기치 않은 자동취소 사고를 방지합니다. (신규 타임은 미배정 구간 `#351~`부터 추가)
           </div>
 
           <Flex align="bwc" class="mt-auto text-[0.76rem] font-bold">
@@ -189,7 +192,7 @@ const { toggle, boxClass, darkBoxClass } = useScreenPin()
                 <StoryboardPin description="4" :inline="false" />
                 <span>타임별 호출 대기열 &amp; 발송 이력</span>
               </Flex>
-              <span class="text-[0.7rem] text-blue-700">공지·FAQ → p.18</span>
+              <span class="text-[0.7rem] text-blue-700">공지·FAQ → p.20</span>
             </Flex>
             <Flex align="bwc" class="rounded bg-gray-50 px-2 py-1 text-[0.75rem]">
               <span><strong>3타임 (201~350명)</strong> · 12:00~13:00</span>

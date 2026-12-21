@@ -26,7 +26,7 @@ const { toggle, boxClass } = useScreenPin()
         <StoryboardPin description="1" :inline="false" />
         <span class="rounded border border-gray-300 bg-gray-50 px-2 py-0.5 font-extrabold">2025 ATEEZ GLENDALE · 08.11 ▾</span>
         <span class="rounded bg-gray-900 px-1.5 py-0.5 text-[0.85rem] font-bold text-white">USD $ 🔒 · Tax 9.2%</span>
-        <span class="rounded bg-blue-50 px-1.5 py-0.5 text-[0.85rem] font-bold text-blue-700">America/Phoenix</span>
+        <span class="rounded bg-blue-50 px-1.5 py-0.5 text-[0.85rem] font-bold text-blue-700">🕒 현지 08.11 11:42 (America/Phoenix)</span>
         <span class="rounded bg-emerald-50 px-1.5 py-0.5 text-[0.85rem] font-bold text-emerald-700">결제 GPS ON (공통) · 예외 2명</span>
       </Flex>
       <span class="text-[0.85rem] text-gray-500">30초 자동갱신 ↻</span>
@@ -60,7 +60,10 @@ const { toggle, boxClass } = useScreenPin()
         <div class="text-[0.8rem] text-blue-700">GPS 예외 2명 → ADMIN-08</div>
       </div>
       <div class="rounded border border-amber-200 bg-amber-50 p-2">
-        <div class="text-[0.85rem] font-bold text-amber-800">현지 픽업 마감 (20:00)</div>
+        <Flex align="bwc">
+          <span class="text-[0.82rem] font-bold text-amber-800">현지 픽업 마감 (20:00)</span>
+          <span class="rounded bg-amber-700 px-1.5 py-0.5 text-[0.68rem] font-extrabold text-white">+30분 연장</span>
+        </Flex>
         <div class="mt-0.5 font-mono text-[1.35rem] font-extrabold text-amber-900">02:14:35</div>
         <div class="text-[0.8rem] text-amber-700">미수령 마감 → ADMIN-05 ②</div>
       </div>

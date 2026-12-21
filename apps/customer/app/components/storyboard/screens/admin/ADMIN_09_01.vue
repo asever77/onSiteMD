@@ -26,9 +26,9 @@ const { toggle, boxClass } = useScreenPin()
         <span class="rounded bg-blue-600 px-2.5 py-0.5 text-white">행사별 현장 스태프 배정 · 근무시간</span>
         <span class="rounded-full bg-red-600 px-2 py-0.5 text-[0.76rem] text-white">비번 초기화 요청 1</span>
       </Flex>
-      <Flex gap="1.5" class="text-[0.8rem]">
+      <Flex gap="1.5" class="text-[0.78rem]">
         <span class="rounded bg-gray-900 px-2 py-0.5 text-white">+ 스태프 추가/배정</span>
-        <span class="rounded border border-red-300 bg-red-50 px-2 py-0.5 text-red-700">행사 종료 일괄 리셋</span>
+        <span class="rounded border border-red-300 bg-red-50 px-2 py-0.5 text-red-700">행사 종료 일괄 리셋 (이력 스냅샷 보존)</span>
       </Flex>
     </Flex>
 
@@ -54,30 +54,35 @@ const { toggle, boxClass } = useScreenPin()
 
       <div class="space-y-1">
         <Flex align="bwc" class="rounded border border-gray-200 bg-white px-2.5 py-1.5">
-          <Flex align="sc" gap="2">
+          <Flex align="sc" gap="1.5">
             <span class="font-mono font-black text-gray-900">staff01</span>
-            <span class="font-bold">김민수</span>
-            <span class="text-gray-500">010-1234-5678</span>
-            <span class="rounded bg-orange-100 px-1.5 py-0.5 text-[0.74rem] font-bold text-orange-900">현장 결제 스태프</span>
+            <span class="font-bold">John D.</span>
+            <span class="text-gray-500">+1 602-***-5678</span>
+            <span class="rounded bg-sky-100 px-1.5 py-0.5 text-[0.7rem] font-bold text-sky-900">🌐 EN</span>
+            <span class="rounded bg-orange-100 px-1.5 py-0.5 text-[0.72rem] font-bold text-orange-900">현장 결제 스태프</span>
           </Flex>
           <Flex align="sc" gap="1.5">
-            <span class="rounded bg-emerald-100 px-2 py-0.5 text-[0.76rem] font-bold text-emerald-800">🟢 근무중 (09:00~ · 5h 12m)</span>
-            <span class="rounded border border-gray-300 px-1.5 py-0.5 text-[0.76rem] font-bold">비번 지정</span>
+            <span class="rounded bg-emerald-100 px-2 py-0.5 text-[0.74rem] font-bold text-emerald-800">🟢 근무중 (09:00~ · 5h 12m)</span>
+            <span class="rounded border border-gray-300 px-1.5 py-0.5 text-[0.74rem] font-bold">비번 지정</span>
           </Flex>
         </Flex>
 
         <Flex align="bwc" class="rounded border border-gray-200 bg-white px-2.5 py-1.5">
-          <Flex align="sc" gap="2">
+          <Flex align="sc" gap="1.5">
             <span class="font-mono font-black text-gray-900">staff02</span>
-            <span class="font-bold">이서연</span>
-            <span class="text-gray-500">010-9876-5432</span>
-            <span class="rounded bg-emerald-100 px-1.5 py-0.5 text-[0.74rem] font-bold text-emerald-900">QR 픽업 스태프</span>
+            <span class="font-bold">Sarah K.</span>
+            <span class="text-gray-500">+1 602-***-5432</span>
+            <span class="rounded bg-sky-100 px-1.5 py-0.5 text-[0.7rem] font-bold text-sky-900">🌐 EN</span>
+            <span class="rounded bg-emerald-100 px-1.5 py-0.5 text-[0.72rem] font-bold text-emerald-900">QR 픽업 스태프</span>
           </Flex>
           <Flex align="sc" gap="1.5">
-            <span class="rounded bg-gray-100 px-2 py-0.5 text-[0.76rem] font-bold text-gray-700">⚪ 퇴근 (09:00~14:30 · 5h 30m)</span>
-            <span class="rounded border border-red-300 bg-red-50 px-1.5 py-0.5 text-[0.76rem] font-bold text-red-700">초기화 요청!</span>
+            <span class="rounded bg-gray-100 px-2 py-0.5 text-[0.74rem] font-bold text-gray-700">⚪ 퇴근 (09:00~14:30 · 5h 30m)</span>
+            <span class="rounded border border-red-300 bg-red-50 px-1.5 py-0.5 text-[0.74rem] font-bold text-red-700">초기화 요청 → 임시비번 발급</span>
           </Flex>
         </Flex>
+      </div>
+      <div class="rounded bg-white/80 px-2 py-1 text-[0.72rem] text-emerald-950">
+        ※ <strong>이력 스냅샷 보존</strong>: 행사 종료 후 `staff01` 슬롯을 다음 도시 인력으로 리셋해도 과거 근무시간 CSV 및 감사 로그에는 당시 담당자 이름이 영구 보존됩니다.
       </div>
     </Flex>
 
