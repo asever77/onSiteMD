@@ -1,8 +1,8 @@
 <!--
   StoryboardViewer 컴포넌트
-  08-admin-storyboard.html과 동일한 상단 컨트롤 바 + 전체 펼치기 / 슬라이드 보기 / 검색 / PDF 인쇄 뷰어입니다.
-  - 상단 바: 문서 제목·총 페이지 수 | 이전/선택/다음 페이지 이동 | 키워드 검색 | 전체 펼치기 / 슬라이드 보기 | JSON 편집 | PDF/인쇄
-  - 키보드 단축키: ← (이전 슬라이드), → (다음 슬라이드)
+  08-admin-storyboard.html과 동일한 상단 컨트롤 바 + 전체 펼치기 / 슬라이드 보기 / 확대·축소·화면 맞춤 / 검색 / PDF 인쇄 뷰어입니다.
+  - 상단 바: 문서 제목·총 페이지 수 | 이전/선택/다음 페이지 이동 | 키워드 검색 | 확대·축소·화면 맞춤 | 전체 펼치기 / 슬라이드 보기 | JSON 편집 | PDF/인쇄
+  - 키보드 단축키: ← (이전 슬라이드), → (다음 슬라이드), + / - (확대/축소), 0 (100% 초기화)
 -->
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
@@ -61,6 +61,32 @@ const slideElements = ref<Record<number, HTMLElement | null>>({})
 const showJsonEditor = ref(false)
 const jsonText = ref('')
 const jsonError = ref<string | null>(null)
+
+// 확대/축소 및 화면 맞춤 상수·상태
+const MIN_ZOOM_PERCENT = 30
+const MAX_ZOOM_PERCENT = 200
+const ZOOM_STEP_PERCENT = 10
+const MIN_ZOOM = MIN_ZOOM_PERCENT / 100
+const MAX_ZOOM = MAX_ZOOM_PERCENT / 100
+const SLIDE_MIN_WIDTH_REM = 116
+const SLIDE_MAX_WIDTH_REM = 142
+const SLIDE_MIN_HEIGHT_REM = 76
+
+const manualZoom = ref(1)
+const fitMode = ref(false)
+const viewerBarEl = ref<HTMLElement | null>(null)
+const slidesWrapEl = ref<HTMLElement | null>(null)
+const slideScalerElements = ref<Record<number, HTMLElement | null>>({})
+const slideSizes = ref<Record<number, { width: number, height: number }>>({})
+const containerMetrics = ref({
+  availWidth: 0,
+  availHeight: 0,
+  rootFontSize: 10,
+})
+
+let containerResizeObserver: ResizeObserver | null = null
+let slideResizeObserver: ResizeObserver | null = null
+const scalerElToIndex = new WeakMap<HTMLElement, number>()
 
 // ============================================================================
 // 2. 계산된 상태 — [Vue 내장 함수: computed()]
@@ -143,6 +169,51 @@ const pageCounterText = computed(() => {
   return `전체 ${totalSlides.value}p`
 })
 
+// 확대/축소 기준 슬라이드 너비 (116rem~142rem 사이에서 현재 컨테이너에 맞게 고정)
+const baseSlideWidthPx = computed(() => {
+  const { availWidth, rootFontSize } = containerMetrics.value
+  const minW = SLIDE_MIN_WIDTH_REM * rootFontSize
+  const maxW = SLIDE_MAX_WIDTH_REM * rootFontSize
+  if (availWidth <= 0) return maxW
+  return Math.round(Math.min(maxW, Math.max(minW, availWidth)))
+})
+
+// 화면 맞춤 계산 대상 슬라이드 인덱스
+const targetFitSlideIndex = computed(() => {
+  if (isSlideVisible(selectedIndex.value)) return selectedIndex.value
+  for (let i = 0; i < slides.value.length; i++) {
+    if (isSlideVisible(i)) return i
+  }
+  return 0
+})
+
+// 화면 맞춤 배율 (현재 가용 너비·높이에 슬라이드 전체가 들어오도록 계산)
+const fitZoomScale = computed(() => {
+  const { availWidth, availHeight, rootFontSize } = containerMetrics.value
+  if (availWidth <= 0 || availHeight <= 0) return 1
+
+  const targetSize = slideSizes.value[targetFitSlideIndex.value]
+  const slideW = targetSize?.width || baseSlideWidthPx.value
+  const slideH = targetSize?.height || (SLIDE_MIN_HEIGHT_REM * rootFontSize)
+
+  const raw = Math.min(availWidth / slideW, availHeight / slideH)
+  const floored = Math.floor(raw * 100) / 100
+  return Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, floored))
+})
+
+const zoomScale = computed(() => (fitMode.value ? fitZoomScale.value : manualZoom.value))
+const zoomPercent = computed(() => Math.round(zoomScale.value * 100))
+const isZoomed = computed(() => Math.abs(zoomScale.value - 1) > 0.001)
+
+const slideScalerStyle = computed(() => {
+  if (!isZoomed.value) return undefined
+  return {
+    width: `${baseSlideWidthPx.value}px`,
+    transform: `scale(${zoomScale.value})`,
+    transformOrigin: 'top left',
+  }
+})
+
 // ============================================================================
 // 3. 감시자 — [Vue 내장 함수: watch()]
 // ============================================================================
@@ -166,6 +237,13 @@ watch(searchQuery, (val) => {
   }
 })
 
+// 보기 모드·선택 슬라이드·검색 결과 변경 시 가시 슬라이드 크기 재측정
+watch([viewMode, selectedIndex, searchQuery], async () => {
+  await nextTick()
+  measureContainer()
+  measureVisibleSlides()
+})
+
 // ============================================================================
 // 4. 사용자 정의 헬퍼 & 이벤트 핸들러
 // ============================================================================
@@ -184,6 +262,138 @@ function setActiveDescription(slide: StoryboardSlideData, idx: number, val: Desc
 
 function setSlideElement(idx: number, el: unknown) {
   slideElements.value[idx] = el instanceof HTMLElement ? el : null
+}
+
+function resolveElement(el: unknown): HTMLElement | null {
+  if (el instanceof HTMLElement) return el
+  if (el && typeof el === 'object' && '$el' in el) {
+    const domEl = (el as { $el?: unknown }).$el
+    return domEl instanceof HTMLElement ? domEl : null
+  }
+  return null
+}
+
+function setViewerBarRef(el: unknown) {
+  viewerBarEl.value = resolveElement(el)
+}
+
+function setSlidesWrapRef(el: unknown) {
+  const nextEl = resolveElement(el)
+  if (slidesWrapEl.value === nextEl) return
+  if (slidesWrapEl.value && containerResizeObserver) {
+    containerResizeObserver.unobserve(slidesWrapEl.value)
+  }
+  slidesWrapEl.value = nextEl
+  if (nextEl && containerResizeObserver) {
+    containerResizeObserver.observe(nextEl)
+  }
+}
+
+function setSlideScalerElement(idx: number, el: unknown) {
+  const nextEl = el instanceof HTMLElement ? el : null
+  const prevEl = slideScalerElements.value[idx] ?? null
+  if (prevEl === nextEl) return
+
+  if (prevEl && slideResizeObserver) {
+    slideResizeObserver.unobserve(prevEl)
+  }
+  slideScalerElements.value[idx] = nextEl
+  if (nextEl) {
+    scalerElToIndex.set(nextEl, idx)
+    slideResizeObserver?.observe(nextEl)
+  }
+}
+
+function measureContainer() {
+  if (typeof window === 'undefined') return
+  const rootFontSize = Number.parseFloat(getComputedStyle(document.documentElement).fontSize) || 10
+  const wrap = slidesWrapEl.value
+  let availWidth = window.innerWidth - 32
+  if (wrap) {
+    const cs = getComputedStyle(wrap)
+    const padX = (Number.parseFloat(cs.paddingLeft) || 0) + (Number.parseFloat(cs.paddingRight) || 0)
+    availWidth = Math.max(200, wrap.clientWidth - padX - 4)
+  }
+
+  const navRect = viewerBarEl.value?.getBoundingClientRect()
+  const topOffset = navRect ? Math.max(navRect.bottom, navRect.height) : 56
+  const availHeight = Math.max(240, window.innerHeight - topOffset - 36)
+
+  containerMetrics.value = { availWidth, availHeight, rootFontSize }
+}
+
+function measureSlideSize(idx: number) {
+  const el = slideScalerElements.value[idx]
+  if (!el) return
+  const width = el.offsetWidth
+  const height = el.offsetHeight
+  if (width > 0 && height > 0) {
+    const prev = slideSizes.value[idx]
+    if (!prev || prev.width !== width || prev.height !== height) {
+      slideSizes.value[idx] = { width, height }
+    }
+  }
+}
+
+function measureVisibleSlides() {
+  slides.value.forEach((_, idx) => {
+    if (isSlideVisible(idx)) {
+      measureSlideSize(idx)
+    }
+  })
+}
+
+function getSlideStageStyle(idx: number) {
+  if (!isZoomed.value) return undefined
+  const size = slideSizes.value[idx]
+  const baseW = size?.width || baseSlideWidthPx.value
+  const scaledW = Math.round(baseW * zoomScale.value)
+  if (!size?.height) {
+    return { width: `${scaledW}px` }
+  }
+  return {
+    width: `${scaledW}px`,
+    height: `${Math.round(size.height * zoomScale.value)}px`,
+  }
+}
+
+function zoomIn() {
+  const current = zoomPercent.value
+  const next = Math.min(
+    MAX_ZOOM_PERCENT,
+    Math.floor(current / ZOOM_STEP_PERCENT) * ZOOM_STEP_PERCENT + ZOOM_STEP_PERCENT,
+  )
+  fitMode.value = false
+  manualZoom.value = next / 100
+}
+
+function zoomOut() {
+  const current = zoomPercent.value
+  const next = Math.max(
+    MIN_ZOOM_PERCENT,
+    Math.ceil(current / ZOOM_STEP_PERCENT) * ZOOM_STEP_PERCENT - ZOOM_STEP_PERCENT,
+  )
+  fitMode.value = false
+  manualZoom.value = next / 100
+}
+
+function resetZoom() {
+  fitMode.value = false
+  manualZoom.value = 1
+}
+
+async function toggleFitToScreen() {
+  if (fitMode.value) {
+    fitMode.value = false
+    manualZoom.value = 1
+    return
+  }
+  measureContainer()
+  measureVisibleSlides()
+  fitMode.value = true
+  await nextTick()
+  measureContainer()
+  measureVisibleSlides()
 }
 
 // 슬라이드 가시성 판별 (검색 필터 + 전체 펼치기 / 슬라이드 보기)
@@ -278,7 +488,7 @@ function resetSampleJson() {
 }
 
 // ============================================================================
-// 5. 키보드 단축키 (← / →) — [Vue 생명주기 훅: onMounted / onBeforeUnmount]
+// 5. 키보드 단축키 (← / → / + / - / 0) — [Vue 생명주기 훅: onMounted / onBeforeUnmount]
 // ============================================================================
 
 function handleKeydown(e: KeyboardEvent) {
@@ -292,14 +502,60 @@ function handleKeydown(e: KeyboardEvent) {
     e.preventDefault()
     goPrev()
   }
+  else if (!e.ctrlKey && !e.metaKey && !e.altKey) {
+    if (e.key === '+' || e.key === '=') {
+      e.preventDefault()
+      zoomIn()
+    }
+    else if (e.key === '-') {
+      e.preventDefault()
+      zoomOut()
+    }
+    else if (e.key === '0') {
+      e.preventDefault()
+      resetZoom()
+    }
+  }
 }
 
 onMounted(() => {
   window.addEventListener('keydown', handleKeydown)
+  window.addEventListener('resize', measureContainer)
+
+  if (typeof ResizeObserver !== 'undefined') {
+    containerResizeObserver = new ResizeObserver(() => {
+      measureContainer()
+    })
+    if (slidesWrapEl.value) {
+      containerResizeObserver.observe(slidesWrapEl.value)
+    }
+
+    slideResizeObserver = new ResizeObserver((entries) => {
+      for (const entry of entries) {
+        const target = entry.target as HTMLElement
+        const idx = scalerElToIndex.get(target)
+        if (idx !== undefined) {
+          measureSlideSize(idx)
+        }
+      }
+    })
+    Object.entries(slideScalerElements.value).forEach(([key, el]) => {
+      if (el) {
+        scalerElToIndex.set(el, Number(key))
+        slideResizeObserver?.observe(el)
+      }
+    })
+  }
+
+  measureContainer()
+  measureVisibleSlides()
 })
 
 onBeforeUnmount(() => {
   window.removeEventListener('keydown', handleKeydown)
+  window.removeEventListener('resize', measureContainer)
+  containerResizeObserver?.disconnect()
+  slideResizeObserver?.disconnect()
 })
 </script>
 
@@ -312,6 +568,7 @@ onBeforeUnmount(() => {
          상단 스티키 뷰어 컨트롤 바 (08-admin-storyboard.html 동일 UI)
          ====================================================================== -->
     <Flex
+      :ref="setViewerBarRef"
       tag="nav"
       wrap
       align="bwc"
@@ -370,7 +627,7 @@ onBeforeUnmount(() => {
         </span>
       </Flex>
 
-      <!-- 우측: 검색 / 전체 펼치기 / 슬라이드 보기 / JSON 편집 / PDF·인쇄 -->
+      <!-- 우측: 검색 / 확대·축소·화면 맞춤 / 전체 펼치기 / 슬라이드 보기 / JSON 편집 / PDF·인쇄 -->
       <Flex wrap align="sc" gap="2">
         <div class="relative">
           <input
@@ -389,6 +646,58 @@ onBeforeUnmount(() => {
             ✕
           </button>
         </div>
+
+        <!-- 확대 / 축소 / 배율 초기화 -->
+        <Flex
+          align="sc"
+          class="overflow-hidden rounded-[0.5rem] border border-zinc-700 bg-zinc-800"
+        >
+          <button
+            type="button"
+            title="축소 (-)"
+            aria-label="축소"
+            :disabled="zoomPercent <= MIN_ZOOM_PERCENT"
+            class="cursor-pointer px-2 py-1 text-[1.15rem] font-bold text-zinc-200 transition hover:bg-zinc-700 hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
+            @click="zoomOut"
+          >
+            −
+          </button>
+
+          <button
+            type="button"
+            title="100% 원본 크기로 초기화 (0)"
+            aria-label="배율 100%로 초기화"
+            class="min-w-[4.8rem] cursor-pointer border-x border-zinc-700 px-2 py-1 text-center font-mono text-[1.05rem] font-semibold text-zinc-100 tabular-nums transition hover:bg-zinc-700 hover:text-white"
+            @click="resetZoom"
+          >
+            {{ zoomPercent }}%
+          </button>
+
+          <button
+            type="button"
+            title="확대 (+)"
+            aria-label="확대"
+            :disabled="zoomPercent >= MAX_ZOOM_PERCENT"
+            class="cursor-pointer px-2 py-1 text-[1.15rem] font-bold text-zinc-200 transition hover:bg-zinc-700 hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
+            @click="zoomIn"
+          >
+            +
+          </button>
+        </Flex>
+
+        <button
+          type="button"
+          :title="fitMode ? '화면 맞춤 해제 (100% 원본 크기)' : '현재 화면 크기에 슬라이드 맞춤'"
+          :class="[
+            'cursor-pointer rounded-[0.5rem] border px-2.5 py-1 text-[1.1rem] font-semibold transition',
+            fitMode
+              ? 'border-blue-500 bg-blue-600 text-white'
+              : 'border-zinc-700 bg-zinc-800 text-zinc-200 hover:bg-zinc-700 hover:text-white',
+          ]"
+          @click="toggleFitToScreen"
+        >
+          화면 맞춤
+        </button>
 
         <button
           type="button"
@@ -494,8 +803,9 @@ onBeforeUnmount(() => {
          - 슬라이드 보기: 현재 슬라이드만 표시 (인쇄 시에는 전체 슬라이드 출력)
          ====================================================================== -->
     <Flex
+      :ref="setSlidesWrapRef"
       dir="col"
-      align="sc"
+      align="ss"
       gap="6"
       class="sb-slides-wrap w-full overflow-x-auto px-4 pt-5 pb-12 print:block print:overflow-visible print:p-0"
     >
@@ -505,7 +815,7 @@ onBeforeUnmount(() => {
         dir="col"
         align="cc"
         gap="3"
-        class="my-12 rounded-lg border border-zinc-500 bg-zinc-800/80 px-10 py-8 text-center text-zinc-200 print:hidden"
+        class="mx-auto my-12 rounded-lg border border-zinc-500 bg-zinc-800/80 px-10 py-8 text-center text-zinc-200 print:hidden"
       >
         <p class="text-sm font-bold">
           "{{ searchQuery }}" 에 일치하는 슬라이드가 없습니다.
@@ -524,85 +834,99 @@ onBeforeUnmount(() => {
         :key="getSlideKey(slide, idx)"
         :ref="el => setSlideElement(idx, el)"
         :class="[
-          'sb-slide-item w-full scroll-mt-[5.6rem] justify-center',
+          'sb-slide-item min-w-full scroll-mt-[5.6rem]',
           isSlideVisible(idx) ? 'flex' : 'hidden print:flex',
         ]"
       >
-        <StoryboardSlide
-          :common="common"
-          :data="slide"
-          :active-description="getActiveDescription(slide, idx)"
-          @update:active-description="val => setActiveDescription(slide, idx, val)"
+        <div
+          :class="[
+            'sb-slide-stage mx-auto shrink-0 print:w-full print:min-w-0 print:max-w-none',
+            !isZoomed && 'w-full min-w-[116rem] max-w-[142rem]',
+          ]"
+          :style="getSlideStageStyle(idx)"
         >
-          <!--
-            매핑된 와이어프레임 화면(screens/<screenId>.vue)이 있으면 자동 렌더링,
-            아직 구현되지 않은 화면이면 핀 연동 데모 폴백 렌더링
-          -->
-          <template
-            v-if="getStoryboardScreen(slide.content.screenId) || getDemoPins(slide).length > 0"
-            #default="{ isPinActive, toggleDescription }"
+          <div
+            :ref="el => setSlideScalerElement(idx, el)"
+            class="sb-slide-scaler w-full print:w-full"
+            :style="slideScalerStyle"
           >
-            <component
-              :is="getStoryboardScreen(slide.content.screenId)"
-              v-if="getStoryboardScreen(slide.content.screenId)"
-              :slide="slide"
-            />
-
-            <Flex
-              v-else
-              dir="col"
-              gap="4"
-              class="flex-1 justify-between rounded border-[1.5px] border-dashed border-gray-300 bg-gray-50/70 p-5"
+            <StoryboardSlide
+              :common="common"
+              :data="slide"
+              :active-description="getActiveDescription(slide, idx)"
+              @update:active-description="val => setActiveDescription(slide, idx, val)"
             >
-              <div>
-                <div class="text-xs font-bold text-gray-800">
-                  내용 영역 (미구현 화면 · 핀 연동 데모)
-                </div>
-                <p class="mt-1 text-[1.1rem] text-gray-500">
-                  <code>app/components/storyboard/screens/{{ slide.content.screenId }}.vue</code>
-                  파일을 생성하면 이 자리에 실제 와이어프레임 화면이 자동으로 연결됩니다.
-                </p>
+              <!--
+                매핑된 와이어프레임 화면(screens/<screenId>.vue)이 있으면 자동 렌더링,
+                아직 구현되지 않은 화면이면 핀 연동 데모 폴백 렌더링
+              -->
+              <template
+                v-if="getStoryboardScreen(slide.content.screenId) || getDemoPins(slide).length > 0"
+                #default="{ isPinActive, toggleDescription }"
+              >
+                <component
+                  :is="getStoryboardScreen(slide.content.screenId)"
+                  v-if="getStoryboardScreen(slide.content.screenId)"
+                  :slide="slide"
+                />
 
-                <Grid cols="2" gap="2.5" class="mt-4">
-                  <Flex
-                    v-for="pin in getDemoPins(slide)"
-                    :key="pin.id"
-                    align="sc"
-                    gap="2"
-                    role="button"
-                    tabindex="0"
-                    :class="[
-                      'cursor-pointer rounded border px-3 py-2.5 text-left transition-all duration-150',
-                      isPinActive(pin.id)
-                        ? 'border-amber-500 bg-amber-50 shadow-sm ring-2 ring-amber-300/70'
-                        : 'border-gray-300 bg-white hover:border-blue-400 hover:bg-blue-50/40',
-                    ]"
-                    @click="toggleDescription(pin.id)"
-                    @keydown.enter.prevent="toggleDescription(pin.id)"
-                    @keydown.space.prevent="toggleDescription(pin.id)"
-                  >
-                    <StoryboardPin :description="pin.id" :inline="false" />
-                    <div class="min-w-0">
-                      <div class="truncate text-[1.1rem] font-bold text-gray-800">
-                        {{ pin.label }}
-                      </div>
-                      <div class="font-mono text-[0.95rem] text-gray-400">
-                        description="{{ pin.id }}"
-                      </div>
+                <Flex
+                  v-else
+                  dir="col"
+                  gap="4"
+                  class="flex-1 justify-between rounded border-[1.5px] border-dashed border-gray-300 bg-gray-50/70 p-5"
+                >
+                  <div>
+                    <div class="text-xs font-bold text-gray-800">
+                      내용 영역 (미구현 화면 · 핀 연동 데모)
                     </div>
-                  </Flex>
-                </Grid>
-              </div>
+                    <p class="mt-1 text-[1.1rem] text-gray-500">
+                      <code>app/components/storyboard/screens/{{ slide.content.screenId }}.vue</code>
+                      파일을 생성하면 이 자리에 실제 와이어프레임 화면이 자동으로 연결됩니다.
+                    </p>
 
-              <div class="rounded border border-blue-200 bg-blue-50/70 px-3 py-2 text-[1.05rem] text-blue-900">
-                <strong>Tip:</strong>
-                <code>screens/ADMIN_00_01.vue</code>를 참고해 새 화면 파일을 만들고
-                <code>&lt;StoryboardPin description="번호" /&gt;</code> 또는
-                <code>useStoryboardContext()</code>를 사용하면 우측 설명표와 자동으로 양방향 연동됩니다.
-              </div>
-            </Flex>
-          </template>
-        </StoryboardSlide>
+                    <Grid cols="2" gap="2.5" class="mt-4">
+                      <Flex
+                        v-for="pin in getDemoPins(slide)"
+                        :key="pin.id"
+                        align="sc"
+                        gap="2"
+                        role="button"
+                        tabindex="0"
+                        :class="[
+                          'cursor-pointer rounded border px-3 py-2.5 text-left transition-all duration-150',
+                          isPinActive(pin.id)
+                            ? 'border-amber-500 bg-amber-50 shadow-sm ring-2 ring-amber-300/70'
+                            : 'border-gray-300 bg-white hover:border-blue-400 hover:bg-blue-50/40',
+                        ]"
+                        @click="toggleDescription(pin.id)"
+                        @keydown.enter.prevent="toggleDescription(pin.id)"
+                        @keydown.space.prevent="toggleDescription(pin.id)"
+                      >
+                        <StoryboardPin :description="pin.id" :inline="false" />
+                        <div class="min-w-0">
+                          <div class="truncate text-[1.1rem] font-bold text-gray-800">
+                            {{ pin.label }}
+                          </div>
+                          <div class="font-mono text-[0.95rem] text-gray-400">
+                            description="{{ pin.id }}"
+                          </div>
+                        </div>
+                      </Flex>
+                    </Grid>
+                  </div>
+
+                  <div class="rounded border border-blue-200 bg-blue-50/70 px-3 py-2 text-[1.05rem] text-blue-900">
+                    <strong>Tip:</strong>
+                    <code>screens/ADMIN_00_01.vue</code>를 참고해 새 화면 파일을 만들고
+                    <code>&lt;StoryboardPin description="번호" /&gt;</code> 또는
+                    <code>useStoryboardContext()</code>를 사용하면 우측 설명표와 자동으로 양방향 연동됩니다.
+                  </div>
+                </Flex>
+              </template>
+            </StoryboardSlide>
+          </div>
+        </div>
       </div>
     </Flex>
   </Flex>
@@ -619,6 +943,18 @@ onBeforeUnmount(() => {
     display: flex !important;
     margin: 0 !important;
     padding: 0 !important;
+  }
+
+  .sb-slide-stage {
+    width: 100% !important;
+    height: auto !important;
+    min-width: 0 !important;
+    max-width: none !important;
+  }
+
+  .sb-slide-scaler {
+    width: 100% !important;
+    transform: none !important;
   }
 }
 </style>
