@@ -68,9 +68,10 @@ const MAX_ZOOM_PERCENT = 200
 const ZOOM_STEP_PERCENT = 10
 const MIN_ZOOM = MIN_ZOOM_PERCENT / 100
 const MAX_ZOOM = MAX_ZOOM_PERCENT / 100
-const SLIDE_MIN_WIDTH_REM = 116
-const SLIDE_MAX_WIDTH_REM = 142
-const SLIDE_MIN_HEIGHT_REM = 76
+// A4 가로 출력물 비율 (297mm × 210mm, 142rem × 100.4rem)
+const A4_SLIDE_WIDTH_REM = 142
+const A4_ASPECT_RATIO = 297 / 210
+const A4_SLIDE_HEIGHT_REM = A4_SLIDE_WIDTH_REM / A4_ASPECT_RATIO
 
 const manualZoom = ref(1)
 const fitMode = ref(false)
@@ -169,13 +170,9 @@ const pageCounterText = computed(() => {
   return `전체 ${totalSlides.value}p`
 })
 
-// 확대/축소 기준 슬라이드 너비 (116rem~142rem 사이에서 현재 컨테이너에 맞게 고정)
+// 확대/축소 기준 A4 가로 슬라이드 너비 (142rem)
 const baseSlideWidthPx = computed(() => {
-  const { availWidth, rootFontSize } = containerMetrics.value
-  const minW = SLIDE_MIN_WIDTH_REM * rootFontSize
-  const maxW = SLIDE_MAX_WIDTH_REM * rootFontSize
-  if (availWidth <= 0) return maxW
-  return Math.round(Math.min(maxW, Math.max(minW, availWidth)))
+  return Math.round(A4_SLIDE_WIDTH_REM * containerMetrics.value.rootFontSize)
 })
 
 // 화면 맞춤 계산 대상 슬라이드 인덱스
@@ -187,14 +184,14 @@ const targetFitSlideIndex = computed(() => {
   return 0
 })
 
-// 화면 맞춤 배율 (현재 가용 너비·높이에 슬라이드 전체가 들어오도록 계산)
+// 화면 맞춤 배율 (현재 가용 너비·높이에 A4 슬라이드 전체가 들어오도록 계산)
 const fitZoomScale = computed(() => {
   const { availWidth, availHeight, rootFontSize } = containerMetrics.value
   if (availWidth <= 0 || availHeight <= 0) return 1
 
   const targetSize = slideSizes.value[targetFitSlideIndex.value]
   const slideW = targetSize?.width || baseSlideWidthPx.value
-  const slideH = targetSize?.height || (SLIDE_MIN_HEIGHT_REM * rootFontSize)
+  const slideH = targetSize?.height || (A4_SLIDE_HEIGHT_REM * rootFontSize)
 
   const raw = Math.min(availWidth / slideW, availHeight / slideH)
   const floored = Math.floor(raw * 100) / 100
@@ -740,6 +737,7 @@ onBeforeUnmount(() => {
 
         <button
           type="button"
+          title="A4 가로 비율로 인쇄 / PDF 저장"
           class="cursor-pointer rounded-[0.5rem] border border-emerald-500 bg-emerald-600 px-2.5 py-1 text-[1.1rem] font-semibold text-white transition hover:bg-emerald-700"
           @click="handlePrint"
         >
@@ -840,14 +838,14 @@ onBeforeUnmount(() => {
       >
         <div
           :class="[
-            'sb-slide-stage mx-auto shrink-0 print:w-full print:min-w-0 print:max-w-none',
-            !isZoomed && 'w-full min-w-[116rem] max-w-[142rem]',
+            'sb-slide-stage mx-auto shrink-0',
+            !isZoomed && 'w-[142rem]',
           ]"
           :style="getSlideStageStyle(idx)"
         >
           <div
             :ref="el => setSlideScalerElement(idx, el)"
-            class="sb-slide-scaler w-full print:w-full"
+            class="sb-slide-scaler w-full"
             :style="slideScalerStyle"
           >
             <StoryboardSlide
@@ -935,26 +933,42 @@ onBeforeUnmount(() => {
 <style scoped>
 @media print {
   @page {
-    size: 15.5in 9.2in landscape;
-    margin: 0.15in;
+    size: A4 landscape;
+    margin: 5mm;
   }
 
   .sb-slide-item {
     display: flex !important;
-    margin: 0 !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 287mm !important;
+    height: 197mm !important;
+    min-width: 0 !important;
+    margin: 0 auto !important;
     padding: 0 !important;
+    break-after: page;
+    page-break-after: always;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .sb-slide-item:last-child {
+    break-after: auto;
+    page-break-after: auto;
   }
 
   .sb-slide-stage {
-    width: 100% !important;
+    width: auto !important;
     height: auto !important;
     min-width: 0 !important;
     max-width: none !important;
+    margin: 0 !important;
   }
 
   .sb-slide-scaler {
-    width: 100% !important;
+    width: 142rem !important;
     transform: none !important;
+    zoom: 0.74 !important;
   }
 }
 </style>

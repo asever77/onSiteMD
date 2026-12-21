@@ -41,7 +41,7 @@ const { toggle, boxClass, darkBoxClass, dangerBoxClass } = useScreenPin()
               <span class="rounded bg-white/20 px-1.5 py-0.5">🔍 주문번호·뒷4자리 조회</span>
             </Flex>
           </Flex>
-          <Flex align="cc" class="h-12 rounded border-2 border-dashed border-emerald-400 bg-black/40 text-center text-[0.78rem]">
+          <Flex align="cc" class="h-44 rounded border-2 border-dashed border-emerald-400 bg-black/40 text-center text-[0.78rem]">
             <div>
               <span class="font-extrabold text-emerald-300">📷 [QR 인식] 주문 1615 · #15 (홍길동)</span>
               <span class="ml-2 text-[0.72rem] text-sky-300">🎁 사은품 대상 ✓</span>

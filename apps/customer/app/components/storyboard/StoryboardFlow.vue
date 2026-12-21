@@ -15,7 +15,7 @@ function splitLines(text: string): string[] {
   <Flex
     tag="aside"
     dir="col"
-    class="w-[17.4rem] min-w-[17rem] shrink-0 border-r border-gray-200 bg-[#FFFDF0] px-[0.9rem] py-3"
+    class="min-h-0 w-[17.4rem] min-w-[17rem] shrink-0 overflow-y-auto border-r border-gray-200 bg-[#FFFDF0] px-[0.9rem] py-3"
   >
     <div class="mb-3 text-[1.1rem] font-bold text-blue-600">
       {{ data.title || 'User Flow' }}

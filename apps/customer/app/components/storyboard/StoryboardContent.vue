@@ -40,7 +40,7 @@ function isPinActive(id: string | number) {
     tag="main"
     dir="col"
     :class="[
-      'min-w-0 flex-1 bg-white',
+      'min-h-0 min-w-0 flex-1 bg-white',
       props.wide ? 'px-5 py-3.5' : 'px-4 pt-3 pb-3.5',
     ]"
   >
@@ -85,7 +85,7 @@ function isPinActive(id: string | number) {
     </Flex>
 
     <!-- 실제 와이어프레임 요소가 들어갈 캔버스 스테이지 (Slot) -->
-    <Flex dir="col" gap="2.5" class="flex-1">
+    <Flex dir="col" gap="2.5" class="min-h-0 flex-1 overflow-y-auto">
       <slot
         :active-description="activeDescription"
         :select-description="selectDescription"

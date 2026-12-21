@@ -13,7 +13,7 @@ const mswBadgeText = computed(() => {
 </script>
 
 <template>
-  <div class="min-h-screen bg-background text-foreground">
+  <div class="min-h-screen bg-background text-foreground print:min-h-0">
     <header class="sticky top-0 z-20 border-b bg-background/95 backdrop-blur print:hidden">
       <div class="mx-auto flex max-w-[1600px] flex-wrap items-center justify-between gap-3 px-4 py-3">
         <div class="flex items-center gap-2">

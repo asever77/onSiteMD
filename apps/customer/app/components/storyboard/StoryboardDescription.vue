@@ -53,7 +53,7 @@ watch(
   <Flex
     tag="aside"
     dir="col"
-    class="w-[45.2rem] min-w-[43rem] shrink-0 border-l-[1.5px] border-gray-300 bg-white"
+    class="min-h-0 w-[45.2rem] min-w-[43rem] shrink-0 border-l-[1.5px] border-gray-300 bg-white"
   >
     <!-- 우측 상단 Update Code / 페이지 번호 -->
     <table class="w-full border-collapse text-[1.1rem]">
