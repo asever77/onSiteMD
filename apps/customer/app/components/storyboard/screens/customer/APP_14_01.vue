@@ -43,7 +43,7 @@ const { toggle, boxClass, darkBoxClass } = useScreenPin()
         </Flex>
         <div class="rounded border border-gray-200 bg-gray-50 p-2.5 text-[0.92rem]">
           <Flex align="bwc">
-            <span class="rounded bg-amber-100 px-1.5 py-0.5 text-[0.82rem] font-bold text-amber-800">답변대기 · 중대 불량/누락</span>
+            <span class="rounded bg-amber-100 px-1.5 py-0.5 text-[0.82rem] font-bold text-amber-800">답변대기 · 불량/누락</span>
             <span class="font-mono text-[0.85rem] text-gray-500">A-042 · 📎2</span>
           </Flex>
           <div class="mt-1 font-bold text-gray-900">수령한 티셔츠 프린팅 불량 문의드립니다</div>

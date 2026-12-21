@@ -61,8 +61,8 @@ onSiteMD/
 
 - **행사 현지 타임존 · 고정 통화 · 가변 판매세율**: 모든 오픈/마감·정산 일자는 `event.timezone`(예: `Asia/Seoul`, `America/Phoenix`, `Europe/Berlin`) 기준 계산. 행사 고정 통화(`KRW`/`USD`/`EUR`) 및 `salesTaxRate`·`taxInclusive` 기준 세전/세액/세후 산출.
 - **결제 시 공통 GPS 검증 (`APP-07`)**:
-  - `① 온라인 결제` 클릭 시 `navigator.geolocation.getCurrentPosition` 좌표를 서버로 전송해 Haversine 반경(기본 `300m`) 검증. 실패/오류 시 **GPS 예외 요청** 분기 *(요청·승인 방식 미정 — [04-decisions.md Q6](./04-decisions.md) 참조)*.
-  - `② 현장 결제`는 오프라인 결제 데스크 방문 방식이므로 **GPS 체크 없이 바로 진행**.
+  - `① 온라인 결제`와 `② 현장 결제` 모두 클릭 시 `navigator.geolocation.getCurrentPosition` 좌표를 서버로 전송해 Haversine 반경(기본 `300m`)을 공통 검증. 실패/오류 시 **GPS 예외 요청** 분기 *(요청·승인 방식 미정 — [04-decisions.md Q6](./04-decisions.md) 참조)*.
+  - 두 결제 방식 모두 GPS 통과 시 주문 시점에 `saleStock`을 즉시 차감하며 구매순번(`#N`)과 배정 타임슬롯을 부여 *(현장결제는 배정 시간 내 미결제 시 자동취소·재고 원복, 온라인결제는 미취소)*.
 - **현장결제 블러 더미 QR 오버레이 (`APP-10`)**: `PAYMENT_PENDING` 상태는 반드시 `pickupQrToken: null` 반환. 클라이언트는 정적 더미 QR 이미지(CSS `blur`) 위에 `현장결제 코드(A-042)` 카드 오버레이만 표시. 스태프 `[결제완료]` 시 `ONSITE_PAYMENT_CONFIRMED`로 블러 해제 & 실제 1회성 교환 QR 활성화(로컬 오프라인 캐시 + Screen Wake Lock).
 - **스태프 카메라 QR 스캔 & USB 스캐너 (`ADMIN-06`)**: 모바일/태블릿 후면 카메라(`getUserMedia` + `@zxing/browser`/`html5-qrcode`, HTTPS 필수)로 교환 QR 스캔 → **스캔 즉시 고객 취소 잠금**, 중복 수령 시 적색 경고 + Web Audio 경고음, 카메라 불가 시 주문번호 직접 입력 폴백. PC/태블릿 `ADMIN-06 ①`은 USB HID 키보드 웨지 스캐너 지원.
 
@@ -156,6 +156,9 @@ export interface GiftTier {
   minOrderAmount: number;     // 단일 주문 기준 금액 (행사 통화 기준 e.g. 50.00)
   giftNameKo: string;         // e.g. '랜덤 포토카드 1종'
   giftNameEn: string;         // e.g. 'Random Photo Card (1 ea)'
+  totalQuantity: number;      // 행사 사은품 총 준비(입고) 수량 e.g. 200
+  remainingQuantity: number;  // 실시간 잔여 사은품 수량 (대시보드·정산 엑셀 연동)
+  autoCloseOnExhausted: boolean; // 준비 수량 소진 시 자동 종료 여부 (default true)
 }
 
 export interface EventSummary {

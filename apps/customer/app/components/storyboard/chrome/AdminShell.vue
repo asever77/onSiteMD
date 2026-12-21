@@ -13,6 +13,7 @@ const props = withDefaults(
       | 'ADMIN-06'
       | 'ADMIN-06-ONSITE'
       | 'ADMIN-06-PICKUP'
+      | 'ADMIN-06-EXCHANGE'
       | 'ADMIN-07'
       | 'ADMIN-08'
       | 'ADMIN-09'
@@ -29,24 +30,34 @@ const props = withDefaults(
   },
 )
 
-const globalMenus: Array<{ id: typeof props.activeMenu; label: string }> = [
-  { id: 'ADMIN-01-GLOBAL', label: '🌐 전체 대시보드' },
-  { id: 'ADMIN-02', label: '02 행사 목록·등록' },
-  { id: 'ADMIN-03', label: '03 상품 마스터' },
-  { id: 'ADMIN-08', label: '08 전체 회원' },
-  { id: 'ADMIN-09', label: '09 정직원·스태프' },
-  { id: 'ADMIN-11', label: '11 약관·규정' },
+type MenuAudience = 'master' | 'operator' | 'staff' | 'staffOptional'
+
+const globalMenus: Array<{ id: typeof props.activeMenu; label: string; audience: MenuAudience }> = [
+  { id: 'ADMIN-01-GLOBAL', label: '🌐 전체 대시보드', audience: 'operator' },
+  { id: 'ADMIN-02', label: '02 행사 목록·등록', audience: 'operator' },
+  { id: 'ADMIN-03', label: '03 상품 마스터', audience: 'operator' },
+  { id: 'ADMIN-08', label: '08 전체 회원', audience: 'operator' },
+  { id: 'ADMIN-09', label: '09 정직원·스태프', audience: 'operator' },
+  { id: 'ADMIN-11', label: '11 약관·규정', audience: 'master' },
 ]
 
-const eventMenus: Array<{ id: typeof props.activeMenu; label: string; staffOnly?: boolean }> = [
-  { id: 'ADMIN-01', label: '01 행사 대시보드' },
-  { id: 'ADMIN-04', label: '04 3분할 재고' },
-  { id: 'ADMIN-05', label: '05 주문·정산' },
-  { id: 'ADMIN-06-ONSITE', label: '06-1 💳 현장결제', staffOnly: true },
-  { id: 'ADMIN-06-PICKUP', label: '06-2 📷 픽업 QR 스캔', staffOnly: true },
-  { id: 'ADMIN-07', label: '07 푸시·공지' },
-  { id: 'ADMIN-10', label: '10 1:1 문의' },
+const eventMenus: Array<{ id: typeof props.activeMenu; label: string; audience: MenuAudience }> = [
+  { id: 'ADMIN-01', label: '01 행사 대시보드', audience: 'operator' },
+  { id: 'ADMIN-04', label: '04 3분할 재고', audience: 'operator' },
+  { id: 'ADMIN-05', label: '05 주문·정산', audience: 'operator' },
+  { id: 'ADMIN-06-ONSITE', label: '06-1 💳 현장결제', audience: 'staff' },
+  { id: 'ADMIN-06-PICKUP', label: '06-2 📷 픽업 QR', audience: 'staff' },
+  { id: 'ADMIN-06-EXCHANGE', label: '06-3 🔄 교환·환불', audience: 'staffOptional' },
+  { id: 'ADMIN-07', label: '07 푸시·공지', audience: 'operator' },
+  { id: 'ADMIN-10', label: '10 1:1 문의', audience: 'operator' },
 ]
+
+function audienceTag(audience: MenuAudience) {
+  if (audience === 'master') return { text: '마스터', cls: 'bg-purple-100 text-purple-800' }
+  if (audience === 'staff') return { text: '스태프', cls: 'bg-emerald-600 text-white' }
+  if (audience === 'staffOptional') return { text: '선택', cls: 'bg-amber-500 text-white' }
+  return { text: '운영', cls: 'bg-gray-200 text-gray-600' }
+}
 </script>
 
 <template>
@@ -92,46 +103,92 @@ const eventMenus: Array<{ id: typeof props.activeMenu; label: string; staffOnly?
       <Flex
         dir="col"
         gap="1"
-        class="w-[10.2rem] shrink-0 border-r border-gray-200 bg-gray-50 p-2 text-[0.75rem]"
+        class="w-[11.2rem] shrink-0 border-r border-gray-200 bg-gray-50 p-2 text-[0.72rem]"
       >
-        <div class="px-1.5 text-[0.68rem] font-extrabold tracking-wider text-blue-700 uppercase">
-          전사 공용 (Global)
-        </div>
-        <div class="space-y-0.5">
-          <div
-            v-for="item in globalMenus"
-            :key="item.id"
-            :class="[
-              'rounded px-2 py-0.5 font-bold transition',
-              item.id === activeMenu ? 'bg-blue-600 text-white shadow-xs' : 'text-gray-600',
-            ]"
-          >
-            {{ item.label }}
-          </div>
+        <div
+          v-if="showStaffSwitch"
+          class="rounded border border-emerald-400 bg-emerald-50 px-1.5 py-1 text-[0.65rem] font-extrabold leading-tight text-emerald-900"
+        >
+          📱 스태프 로그인 시<br>06-1·06-2 기본 (06-3 선택)
         </div>
 
-        <div class="mt-1 border-t border-gray-200 pt-1.5 px-1.5 text-[0.68rem] font-extrabold tracking-wider text-emerald-700 uppercase">
-          선택 행사 (Event)
+        <div class="px-1 text-[0.65rem] font-extrabold tracking-wider text-blue-700 uppercase">
+          전사 공용 (운영자)
         </div>
         <div class="space-y-0.5">
-          <div
-            v-for="item in eventMenus"
+          <Flex
+            v-for="item in globalMenus"
             :key="item.id"
+            align="bwc"
+            gap="1"
             :class="[
-              'rounded px-2 py-0.5 font-bold transition',
+              'rounded px-1.5 py-0.5 font-bold transition',
               item.id === activeMenu
-                ? 'bg-gray-900 text-white shadow-xs'
-                : item.staffOnly
-                  ? 'bg-emerald-50/70 text-emerald-800'
+                ? 'bg-blue-600 text-white shadow-xs'
+                : showStaffSwitch
+                  ? 'text-gray-400 opacity-45'
                   : 'text-gray-600',
             ]"
           >
-            {{ item.label }}
-          </div>
+            <span class="truncate">{{ item.label }}</span>
+            <span
+              :class="[
+                'shrink-0 rounded px-1 py-[1px] text-[0.58rem] font-extrabold',
+                item.id === activeMenu ? 'bg-white/20 text-white' : audienceTag(item.audience).cls,
+              ]"
+            >
+              {{ audienceTag(item.audience).text }}
+            </span>
+          </Flex>
         </div>
 
-        <div class="mt-auto rounded border border-dashed border-gray-300 bg-white px-1.5 py-1 text-[0.66rem] leading-tight text-gray-500">
-          행사 선택 시 해당 행사 대시보드·메뉴 자동 전환
+        <div class="mt-1 border-t border-gray-200 px-1 pt-1.5 text-[0.65rem] font-extrabold tracking-wider text-emerald-700 uppercase">
+          선택 행사 (Event)
+        </div>
+        <div class="space-y-0.5">
+          <Flex
+            v-for="item in eventMenus"
+            :key="item.id"
+            align="bwc"
+            gap="1"
+            :class="[
+              'rounded px-1.5 py-0.5 font-bold transition',
+              item.id === activeMenu
+                ? 'bg-gray-900 text-white shadow-xs'
+                : item.audience === 'staff'
+                  ? 'border border-emerald-300 bg-emerald-50 text-emerald-900'
+                  : item.audience === 'staffOptional'
+                    ? 'border border-amber-300 bg-amber-50 text-amber-900'
+                    : showStaffSwitch
+                      ? 'text-gray-400 opacity-45'
+                      : 'text-gray-600',
+            ]"
+          >
+            <span class="truncate">{{ item.label }}</span>
+            <span
+              :class="[
+                'shrink-0 rounded px-1 py-[1px] text-[0.58rem] font-extrabold',
+                item.id === activeMenu
+                  ? item.audience === 'staffOptional'
+                    ? 'bg-amber-500 text-white'
+                    : 'bg-emerald-500 text-white'
+                  : audienceTag(item.audience).cls,
+              ]"
+            >
+              {{ audienceTag(item.audience).text }}
+            </span>
+          </Flex>
+        </div>
+
+        <div class="mt-auto space-y-1 rounded border border-dashed border-gray-300 bg-white px-1.5 py-1 text-[0.61rem] leading-tight text-gray-600">
+          <div class="font-extrabold text-gray-800">메뉴 권한 구분 (p.2 상세)</div>
+          <div class="flex flex-wrap gap-1">
+            <span class="rounded bg-purple-100 px-1 font-bold text-purple-800">마스터</span>
+            <span class="rounded bg-gray-200 px-1 font-bold text-gray-700">운영</span>
+            <span class="rounded bg-emerald-600 px-1 font-bold text-white">스태프</span>
+            <span class="rounded bg-amber-500 px-1 font-bold text-white">선택</span>
+          </div>
+          <div class="text-gray-500">스태프: 06-1·06-2 기본 / 06-3 선택</div>
         </div>
       </Flex>
 

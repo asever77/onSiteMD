@@ -15,8 +15,11 @@ const { toggle, boxClass, darkBoxClass, dangerBoxClass } = useScreenPin()
       <!-- 좌측: 독립 메뉴 [06-2 픽업 QR 스캔] — QR 스캔 → 상품 리스트(불량교환/옵션변경) → 전달 완료 -->
       <Flex dir="col" gap="1.5" class="rounded-xl border-2 border-gray-800 bg-gray-50 p-3 shadow-sm">
         <Flex align="bwc" class="border-b border-gray-200 pb-1.5">
-          <span class="text-[0.98rem] font-extrabold text-gray-900">06-2 📷 픽업 상품 QR 스캔 (독립 메뉴)</span>
-          <span class="rounded bg-emerald-100 px-1.5 py-0.5 text-[0.74rem] font-bold text-emerald-800">스캔 즉시 취소 잠금</span>
+          <span class="text-[0.95rem] font-extrabold text-gray-900">06-2 📷 픽업 상품 QR 스캔</span>
+          <Flex align="sc" gap="1" class="text-[0.7rem] font-bold">
+            <span class="rounded border border-blue-300 bg-blue-50 px-1.5 py-0.5 text-blue-800">📦 재고 조회(읽기전용)</span>
+            <span class="rounded bg-emerald-100 px-1.5 py-0.5 text-emerald-800">스캔 즉시 취소 잠금</span>
+          </Flex>
         </Flex>
 
         <!-- 1. 카메라 QR 스캔 뷰파인더 -->
@@ -35,7 +38,7 @@ const { toggle, boxClass, darkBoxClass, dangerBoxClass } = useScreenPin()
             </Flex>
             <Flex align="sc" gap="1" class="text-[0.7rem]">
               <span class="rounded bg-white/15 px-1.5 py-0.5">🔦 손전등</span>
-              <span class="rounded bg-white/20 px-1.5 py-0.5">주문번호 직접입력</span>
+              <span class="rounded bg-white/20 px-1.5 py-0.5">🔍 주문번호·뒷4자리 조회</span>
             </Flex>
           </Flex>
           <Flex align="cc" class="h-12 rounded border-2 border-dashed border-emerald-400 bg-black/40 text-center text-[0.78rem]">
@@ -94,9 +97,9 @@ const { toggle, boxClass, darkBoxClass, dangerBoxClass } = useScreenPin()
             </Flex>
           </div>
 
-          <Flex align="bwc" class="rounded border border-sky-300 bg-sky-50 px-2 py-1 text-[0.74rem] font-bold text-sky-950">
-            <span>🎁 사은품 대상 (포토카드 1종 · $50+)</span>
-            <span class="text-sky-700">고객 폰 [사은품 교환] 클릭 후 전달</span>
+          <Flex align="bwc" class="rounded border border-sky-300 bg-sky-50 px-2 py-1 text-[0.73rem] font-bold text-sky-950">
+            <span>🎁 사은품 대상 (포토카드 1종 · $50+) · 고객 폰 [사은품 교환] 터치</span>
+            <span class="shrink-0 rounded bg-sky-700 px-1.5 py-0.5 text-[0.68rem] text-white">수동 지급 완료 (폴백)</span>
           </Flex>
         </Flex>
 

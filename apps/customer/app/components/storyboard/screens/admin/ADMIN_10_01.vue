@@ -26,9 +26,16 @@ const { toggle, boxClass, darkBoxClass } = useScreenPin()
         <span class="rounded bg-amber-500 px-2 py-0.5 text-white">미답변 우선 (3)</span>
         <span class="rounded bg-gray-100 px-2 py-0.5 text-gray-600">답변완료 (14)</span>
       </Flex>
+      <Flex wrap gap="1" class="text-[0.76rem] font-bold">
+        <span class="rounded bg-gray-900 px-1.5 py-0.5 text-white">전체</span>
+        <span class="rounded bg-gray-100 px-1.5 py-0.5 text-gray-700">결제/환불</span>
+        <span class="rounded bg-gray-100 px-1.5 py-0.5 text-gray-700">불량/누락</span>
+        <span class="rounded bg-gray-100 px-1.5 py-0.5 text-gray-700">픽업/미수령</span>
+        <span class="rounded bg-gray-100 px-1.5 py-0.5 text-gray-700">기타</span>
+      </Flex>
       <div class="rounded border-2 border-blue-600 bg-blue-50/40 p-2">
         <Flex align="bwc" class="text-[0.82rem] font-bold">
-          <span class="text-blue-700">[KO] 중대 불량/누락 · 📎2 (필수)</span>
+          <span class="text-blue-700">[KO] 불량/누락 · 📎2 (필수)</span>
           <span class="font-mono text-gray-500">A-042</span>
         </Flex>
         <div class="mt-0.5 font-bold">수령한 티셔츠 프린팅 불량 문의드립니다</div>

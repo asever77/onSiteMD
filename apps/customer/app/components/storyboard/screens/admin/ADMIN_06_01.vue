@@ -15,8 +15,11 @@ const { toggle, boxClass, darkBoxClass, dangerBoxClass } = useScreenPin()
     <!-- 좌측: Step 1~3 현장결제 코드 입력 → 타임슬롯·선차감 재고 확인 → 완료 클릭 -->
     <Flex dir="col" gap="1.5" class="rounded-xl border-2 border-gray-800 bg-gray-50 p-3 shadow-sm">
       <Flex align="bwc" class="border-b border-gray-200 pb-1.5">
-        <span class="text-[1.04rem] font-extrabold text-gray-900">ADMIN-06 ① 현장결제 확인 (결제 데스크)</span>
-        <span class="rounded bg-emerald-100 px-1.5 py-0.5 text-[0.78rem] font-bold text-emerald-800">주문 시 재고 선차감 · 타임슬롯 연동</span>
+        <span class="text-[0.98rem] font-extrabold text-gray-900">06-1 💳 현장결제 확인 (결제 데스크)</span>
+        <Flex align="sc" gap="1" class="text-[0.72rem] font-bold">
+          <span class="rounded border border-blue-300 bg-blue-50 px-1.5 py-0.5 text-blue-800">📦 재고 조회(읽기전용)</span>
+          <span class="rounded border border-gray-300 bg-white px-1.5 py-0.5 text-gray-700">🔍 주문·뒷4자리 조회</span>
+        </Flex>
       </Flex>
 
       <!-- 1. 현장결제 코드 입력 & 타임슬롯 유효성 조회 -->
@@ -95,11 +98,16 @@ const { toggle, boxClass, darkBoxClass, dangerBoxClass } = useScreenPin()
       >
         <Flex align="sc" gap="1.5" class="text-[0.82rem] font-bold text-gray-700">
           <StoryboardPin description="3" :inline="false" />
-          <span>Step 3. POS 수납 완료 → 결제 확정(PAID) · 교환 QR 생성</span>
+          <span>Step 3. POS 수납 완료 확정 / 고객 요청 현장 취소</span>
         </Flex>
-        <div :class="['rounded-lg border py-2 text-center text-[0.98rem] font-extrabold', darkBoxClass('3')]">
-          ✓ 현장결제 완료 · 교환 QR 생성
-        </div>
+        <Grid cols="1fr 1.6fr" gap="1.5">
+          <div class="rounded-lg border border-red-300 bg-red-50 py-2 text-center text-[0.84rem] font-extrabold text-red-700">
+            현장결제 취소 (재고 원복)
+          </div>
+          <div :class="['rounded-lg border py-2 text-center text-[0.94rem] font-extrabold', darkBoxClass('3')]">
+            ✓ 현장결제 완료 · 교환 QR 생성
+          </div>
+        </Grid>
       </Flex>
     </Flex>
 
@@ -150,12 +158,29 @@ const { toggle, boxClass, darkBoxClass, dangerBoxClass } = useScreenPin()
           <span class="rounded bg-emerald-600 px-1.5 py-0.5 text-[0.76rem] font-bold text-white">PAID · #42</span>
         </Flex>
 
-        <div class="space-y-1 rounded-lg border border-emerald-200 bg-white p-2.5 text-[0.83rem] text-gray-700">
+        <div class="space-y-1 rounded-lg border border-emerald-200 bg-white p-2 text-[0.8rem] text-gray-700">
           <div><strong>① 스태프 확정</strong>: 상태 `PAYMENT_PENDING` → `PAID` 전환(기존 순번 <strong>#42</strong> 유지) + 1회성 교환 QR 생성</div>
-          <div><strong>② 고객 앱 (`ONSITE_PAYMENT_CONFIRMED`)</strong>: 전역 교환타임 바 상태 자동 갱신(현장결제 대기 → 교환 QR 준비 완료) &amp; <code>APP-10</code> 블러 해제·실제 교환 QR 즉시 활성화</div>
+          <div><strong>② 고객 앱 (`ONSITE_PAYMENT_CONFIRMED`)</strong>: 전역 교환타임 바 갱신 &amp; <code>APP-10</code> 블러 해제·실제 교환 QR 활성화</div>
         </div>
 
-        <div class="mt-auto rounded bg-gray-900 py-1.5 text-center text-[0.9rem] font-bold text-white">
+        <div class="rounded-lg border border-orange-200 bg-orange-50/50 p-2 text-[0.76rem]">
+          <Flex align="bwc" class="font-extrabold text-orange-950">
+            <span>📋 현장결제 대기 목록 (18건 · 코드 분실 시 이름/뒷4자리 검색)</span>
+            <span class="text-orange-700">↻</span>
+          </Flex>
+          <div class="mt-1 space-y-0.5 font-mono text-[0.73rem] text-gray-700">
+            <Flex align="bwc" class="rounded bg-white px-2 py-0.5">
+              <span><strong>A-042</strong> (#42 · 김*수 · 5678)</span>
+              <span class="font-bold text-red-600">11:00 만료 · $98.28</span>
+            </Flex>
+            <Flex align="bwc" class="rounded bg-white px-2 py-0.5">
+              <span><strong>A-045</strong> (#45 · 이*연 · 1234)</span>
+              <span class="font-bold text-orange-700">11:00 만료 · $49.14</span>
+            </Flex>
+          </div>
+        </div>
+
+        <div class="mt-auto rounded bg-gray-900 py-1.5 text-center text-[0.88rem] font-bold text-white">
           다음 현장결제 코드 입력하기
         </div>
       </Flex>

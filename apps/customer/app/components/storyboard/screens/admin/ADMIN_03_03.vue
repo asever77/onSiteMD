@@ -84,7 +84,7 @@ const { toggle, boxClass, darkBoxClass } = useScreenPin()
         <Flex align="bwc" class="border-b border-gray-200 bg-gray-100 px-2.5 py-1 font-extrabold text-gray-900">
           <Flex align="sc" gap="1">
             <StoryboardPin description="3" :inline="false" />
-            <span>옵션 등록 (옵션명 / 재고 / 보류)</span>
+            <span>옵션 · 기본 재고 템플릿 (행사 생성 시 복제 → 행사별 독립 관리)</span>
           </Flex>
           <span class="rounded bg-blue-600 px-2 py-0.5 text-[0.72rem] font-bold text-white">+ 옵션 행 추가</span>
         </Flex>

@@ -24,8 +24,8 @@ const { toggle, boxClass, darkBoxClass, dangerBoxClass } = useScreenPin()
         @click="toggle('1')"
       >
         <StoryboardPin description="1" :inline="false" class="absolute top-2 left-2" />
-        <span class="text-[0.98rem] font-bold text-gray-500">[상품 다중 이미지 캐러셀 1 / 5]</span>
-        <span class="absolute right-2 bottom-1.5 rounded bg-black/60 px-1.5 py-0.5 text-[0.78rem] text-white">1 / 5</span>
+        <span class="text-[0.98rem] font-bold text-gray-500">[1:1 대표 이미지 · 핀치 확대 지원]</span>
+        <span class="absolute right-2 bottom-1.5 rounded bg-black/60 px-1.5 py-0.5 text-[0.78rem] text-white">1:1 대표</span>
       </Flex>
 
       <!-- 2. 가격 · 세금 · 현장 픽업 마감 고지 -->
@@ -127,7 +127,7 @@ const { toggle, boxClass, darkBoxClass, dangerBoxClass } = useScreenPin()
           <span class="border-b-2 border-gray-900 pb-0.5 text-gray-900">상품 상세</span>
           <span class="text-gray-400">수령·교환·환불 규정</span>
         </Flex>
-        <div class="text-[0.85rem] text-gray-500">국문/영문 상세 이미지 또는 HTML 영역...</div>
+        <div class="text-[0.85rem] text-gray-500">KO·EN 공통 상세 이미지 여러 장(ADMIN-03 ③ 연동) + 공통 고시 정보...</div>
       </Flex>
 
       <!-- 6. 다중 옵션 일괄 장바구니 담기 CTA -->

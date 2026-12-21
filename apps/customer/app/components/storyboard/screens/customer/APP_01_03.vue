@@ -102,7 +102,7 @@ const { toggle, boxClass, darkBoxClass } = useScreenPin()
     <!-- 우측: 개인정보 수집·이용 동의 (개인정보처리방침) 모달 -->
     <Flex dir="col" gap="2" class="rounded-xl border-2 border-gray-800 bg-gray-900/10 p-3">
       <div class="text-center text-[0.88rem] font-bold text-gray-600">
-        공통 모달 ② — 개인정보 수집·이용 동의 전문 (필수 3종 · 온라인결제 GPS 고지)
+        공통 모달 ② — 개인정보 수집·이용 동의 전문 (필수 3종 · 결제 시 공통 GPS 고지)
       </div>
       <Flex dir="col" gap="2" class="flex-1 rounded-xl border-2 border-gray-800 bg-white p-3.5 shadow-lg">
         <Flex align="bwc" class="border-b border-gray-200 pb-2">

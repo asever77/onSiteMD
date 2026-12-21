@@ -19,7 +19,7 @@ const { toggle, boxClass } = useScreenPin()
       </div>
       <div class="mt-1.5 flex flex-wrap gap-1.5 text-[0.95rem]">
         <span class="rounded bg-white/15 px-2 py-0.5">전 화면 반응형 웹</span>
-        <span class="rounded bg-white/15 px-2 py-0.5">권한별 메뉴/랜딩 분기</span>
+        <span class="rounded bg-emerald-500/30 px-2 py-0.5 font-bold text-emerald-200">운영자 · 스태프 권한별 메뉴 구분 (p.2)</span>
         <span class="rounded bg-white/15 px-2 py-0.5">3분할 재고 (판매·보류·불량)</span>
         <span class="rounded bg-white/15 px-2 py-0.5">[환불]/[교환] 2탭 분리</span>
         <span class="rounded bg-white/15 px-2 py-0.5">결제 시 GPS 공통 체크 · 타임슬롯 자동취소</span>
@@ -62,8 +62,8 @@ const { toggle, boxClass } = useScreenPin()
           <span class="text-[1.12rem] font-extrabold text-blue-950">2. 주문 · 정산 · 현장 작업 (2종)</span>
         </Flex>
         <ul class="space-y-1.5 text-[0.98rem] text-gray-800">
-          <li><strong>ADMIN-05 (2p)</strong> 전체 주문 목록(카드/테이블) · 상세 팝업(`[환불]`/`[교환]`) · <strong>정산 엑셀</strong></li>
-          <li><strong>ADMIN-06 [현장 독립 메뉴 · 2p]</strong> 06-1 현장결제 확인 · 06-2 <strong>픽업 상품 QR 스캔(불량교환·옵션변경)</strong></li>
+          <li><strong>ADMIN-05 (3p)</strong> 전체 주문 목록 · 상세 팝업(`[환불]`/`[교환]`) · <strong>미수령 마감 &amp; 정산 엑셀</strong></li>
+          <li><strong>ADMIN-06 [현장 메뉴 · 3p]</strong> 06-1 현장결제 · 06-2 <strong>픽업 QR 스캔</strong> · 06-3 <strong>사후 교환·환불(선택 권한)</strong></li>
         </ul>
       </Flex>
 
@@ -80,7 +80,7 @@ const { toggle, boxClass } = useScreenPin()
           <span class="text-[1.12rem] font-extrabold text-gray-900">3. 푸시 · 회원 · 권한 · 설정 (5종)</span>
         </Flex>
         <ul class="space-y-1 text-[0.98rem] text-gray-700">
-          <li><strong>ADMIN-07</strong> 교환 타임슬롯 설정 · 순번 푸시 · 공지 · FAQ</li>
+          <li><strong>ADMIN-07 (2p)</strong> 교환 타임슬롯 · 순번 푸시 / 긴급 배너 · 공지 · 4대 FAQ</li>
           <li><strong>ADMIN-08</strong> 회원 · GPS 예외 · 구매 이력</li>
           <li><strong>ADMIN-09</strong> 관리자·스태프 계정 · ACL</li>
           <li><strong>ADMIN-10</strong> 1:1 고객 문의(CS) 게시판</li>

@@ -68,6 +68,9 @@ const { toggle, boxClass } = useScreenPin()
             • 온라인 PG: 1회 부분/전체 원승인 취소 자동 연동<br>
             • 현장결제: POS 수동 취소 확인 체크 후 환불 기록
           </div>
+          <div class="rounded border border-sky-300 bg-sky-50 px-2.5 py-1 text-[0.76rem] font-bold text-sky-950">
+            [☑] 사은품 회수 확인 (환불 후 기준 금액 $50 미만 하락 시 필수)
+          </div>
           <div class="mt-auto rounded-lg bg-gray-900 py-1.5 text-center text-[0.86rem] font-bold text-white">
             환불 확정 (PG 1회 취소 · 판매+1 / 불량+1)
           </div>

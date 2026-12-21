@@ -25,7 +25,7 @@ const { toggle, boxClass } = useScreenPin()
         <Flex align="sc" gap="1.5">
           <StoryboardPin description="1" :inline="false" />
           <span class="rounded bg-emerald-100 px-1.5 py-0.5 font-bold text-emerald-800">답변완료</span>
-          <span class="font-bold">중대 불량/누락 신고</span>
+          <span class="font-bold">불량/누락</span>
         </Flex>
         <span class="font-mono font-bold text-blue-600 underline">주문 A-042 →</span>
       </Flex>

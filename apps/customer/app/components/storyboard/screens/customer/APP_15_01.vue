@@ -29,7 +29,13 @@ const { toggle, boxClass, darkBoxClass } = useScreenPin()
       >
         <Flex align="sc" gap="1.5" class="font-bold">
           <StoryboardPin description="1" :inline="false" />
-          <span>주문번호 선택 (필수 · 문의 유형 제외)</span>
+          <span>문의 유형(4종) · 주문번호 선택 (필수)</span>
+        </Flex>
+        <Flex wrap gap="1.5" class="text-[0.8rem] font-bold">
+          <span class="rounded border border-gray-300 bg-white px-2 py-0.5 text-gray-700">결제/환불</span>
+          <span class="rounded bg-gray-900 px-2 py-0.5 text-white">불량/누락 (사진 필수)</span>
+          <span class="rounded border border-gray-300 bg-white px-2 py-0.5 text-gray-700">픽업/미수령</span>
+          <span class="rounded border border-gray-300 bg-white px-2 py-0.5 text-gray-700">기타</span>
         </Flex>
         <Flex align="bwc" class="rounded border border-gray-300 bg-gray-50 px-2.5 py-1.5 font-mono text-[0.88rem]">
           <span>주문 A-042 (#15) · Tour T-Shirt 외 1개</span>
