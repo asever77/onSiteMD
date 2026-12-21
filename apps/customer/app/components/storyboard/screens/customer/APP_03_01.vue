@@ -33,19 +33,34 @@ const { toggle, boxClass, darkBoxClass } = useScreenPin()
         </Flex>
       </Flex>
 
-      <!-- 2. 긴급 공지 배너 -->
-      <Flex
-        align="bwc"
-        role="button"
-        tabindex="0"
-        :class="['cursor-pointer rounded border px-2.5 py-1.5 transition', boxClass('2', 'border-red-300 bg-red-50 text-red-800')]"
-        @click="toggle('2')"
-      >
-        <Flex align="sc" gap="1.5" class="text-[0.95rem] font-bold">
-          <StoryboardPin description="2" :inline="false" />
-          <span>[긴급] 후디 Black M 품절 · B게이트 픽업 안내</span>
+      <!-- 2. 긴급 공지 배너 + 사은품 프로모션 배너 (ADMIN-02 연동 · 세전 합계 기준) -->
+      <Flex dir="col" gap="1">
+        <Flex
+          align="bwc"
+          role="button"
+          tabindex="0"
+          :class="['cursor-pointer rounded border px-2.5 py-1 transition', boxClass('2', 'border-red-300 bg-red-50 text-red-800')]"
+          @click="toggle('2')"
+        >
+          <Flex align="sc" gap="1.5" class="text-[0.88rem] font-bold">
+            <StoryboardPin description="2" :inline="false" />
+            <span>[긴급] 후디 Black M 품절 · B게이트 픽업 안내</span>
+          </Flex>
+          <span class="text-[0.84rem]">보기 &gt;</span>
         </Flex>
-        <span class="text-[0.9rem]">보기 &gt;</span>
+        <Flex
+          align="bwc"
+          role="button"
+          tabindex="0"
+          :class="['cursor-pointer rounded border px-2.5 py-1 text-[0.82rem] font-bold transition', boxClass('2-1', 'border-sky-300 bg-sky-50 text-sky-900')]"
+          @click="toggle('2-1')"
+        >
+          <Flex align="sc" gap="1.5">
+            <StoryboardPin description="2-1" :inline="false" />
+            <span>🎁 사은품(세전 기준): $50+ 포토카드 1종 · $100+ 에코백</span>
+          </Flex>
+          <span class="rounded bg-sky-200 px-1.5 py-0.5 text-[0.74rem] text-sky-950">소진 시 자동종료</span>
+        </Flex>
       </Flex>
 
       <!-- 3. 2단 카테고리 필터 (단독 1팀 숨김 / 합동 2팀+ 자동 노출 · 공용 굿즈 분류) -->
@@ -119,13 +134,30 @@ const { toggle, boxClass, darkBoxClass } = useScreenPin()
           tabindex="0"
           :class="['cursor-pointer rounded-lg border p-2 transition']"
         >
-          <div class="relative flex h-[7.5rem] items-center justify-center rounded bg-gray-200 text-[0.9rem] text-gray-500">
+          <div class="relative flex h-[7rem] items-center justify-center rounded bg-gray-200 text-[0.86rem] text-gray-500">
             <span>[1번 대표 썸네일]</span>
           </div>
-          <div class="text-[0.95rem] font-bold text-gray-900">Tour Short Sleeve T-Shirt</div>
+          <div class="text-[0.92rem] font-bold text-gray-900">Tour Zip-Up Hoodie (Black)</div>
           <Flex align="bwc">
-            <span class="text-[1rem] font-extrabold text-gray-900">$45.00</span>
-            <span class="rounded bg-gray-100 px-1 text-[0.8rem] text-gray-600">1인 최대 2개</span>
+            <span class="text-[0.96rem] font-extrabold text-gray-900">$75.00</span>
+            <span class="rounded bg-gray-100 px-1 text-[0.78rem] text-gray-600">1인 최대 2개</span>
+          </Flex>
+        </Flex>
+
+        <Flex
+          dir="col"
+          gap="1"
+          role="button"
+          tabindex="0"
+          :class="['cursor-pointer rounded-lg border p-2 transition']"
+        >
+          <div class="relative flex h-[7rem] items-center justify-center rounded bg-gray-200 text-[0.86rem] text-gray-500">
+            <span>[1번 대표 썸네일]</span>
+          </div>
+          <div class="text-[0.92rem] font-bold text-gray-900">Photo Card Pack (Random 3ea)</div>
+          <Flex align="bwc">
+            <span class="text-[0.96rem] font-extrabold text-gray-900">$15.00</span>
+            <span class="rounded bg-gray-100 px-1 text-[0.78rem] text-gray-600">1인 최대 5개</span>
           </Flex>
         </Flex>
       </Grid>

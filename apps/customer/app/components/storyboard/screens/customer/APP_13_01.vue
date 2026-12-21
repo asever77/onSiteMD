@@ -68,28 +68,30 @@ const { toggle, boxClass } = useScreenPin()
         <Flex align="bwc" class="border-b border-gray-100 py-1 font-semibold">
           <Flex align="sc" gap="1.5">
             <span>1:1 문의 (APP-14)</span>
-            <span class="rounded bg-amber-100 px-1.5 py-0.5 text-[0.74rem] font-bold text-amber-900">주문 내역 보유 시만 노출</span>
+            <span class="rounded bg-emerald-50 px-1.5 py-0.5 text-[0.74rem] font-bold text-emerald-800">결제·GPS·계정 포함 상시 접수</span>
           </Flex>
           <span>&gt;</span>
         </Flex>
         <Flex align="bwc" class="py-1 font-semibold"><span>공지사항 &amp; FAQ (APP-17)</span><span>&gt;</span></Flex>
       </Flex>
 
-      <!-- 4. 설정 / 약관 / 탈퇴 -->
+      <!-- 4. 설정 / 약관 / 탈퇴 + 비회원(Guest) 상태 안내 -->
       <Flex
         dir="col"
         gap="1"
         role="button"
         tabindex="0"
-        :class="['cursor-pointer rounded-lg border p-2.5 text-[0.95rem] transition', boxClass('4')]"
+        :class="['cursor-pointer rounded-lg border p-2.5 text-[0.92rem] transition', boxClass('4')]"
         @click="toggle('4')"
       >
         <Flex align="sc" gap="1.5" class="font-bold text-gray-500">
           <StoryboardPin description="4" :inline="false" />
-          <span>설정 · 약관</span>
+          <span>설정 · 약관 · 비회원(Guest) 분기</span>
         </Flex>
-        <Flex align="bwc" class="py-0.5"><span>언어 설정 (KO / EN) · 푸시 · 약관 (APP-19)</span><span>&gt;</span></Flex>
-        <Flex align="bwc" class="py-0.5 text-gray-500"><span>로그아웃 / 회원 탈퇴</span><span>&gt;</span></Flex>
+        <Flex align="bwc" class="py-0.5"><span>언어(KO/EN) · 푸시 알림 · 약관 · 로그아웃/탈퇴 (APP-19)</span><span>&gt;</span></Flex>
+        <div class="rounded bg-gray-100 px-2 py-1 text-[0.78rem] text-gray-600">
+          <strong>[비회원(Guest) 진입 시]</strong> 프로필·주문·1:1 문의 대신 "로그인하고 현장 MD 픽업을 이용하세요" CTA + 공지/FAQ·언어 설정만 노출
+        </div>
       </Flex>
 
       <CustomerBottomDock active-tab="my" :show-tabs="true" :show-pending-bar="true" />

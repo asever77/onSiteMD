@@ -48,22 +48,26 @@ const { toggle, boxClass, darkBoxClass, dangerBoxClass } = useScreenPin()
         </div>
       </Flex>
 
-      <!-- 2. 최종 결제 금액 & 판매세 명세 -->
+      <!-- 2. 사은품 달성 진행률(세전 기준) + 최종 결제 금액 & 판매세 명세 -->
       <Flex
         dir="col"
         gap="1"
         role="button"
         tabindex="0"
-        :class="['cursor-pointer rounded-lg border p-2.5 text-[0.9rem] transition', boxClass('2')]"
+        :class="['cursor-pointer rounded-lg border p-2 text-[0.86rem] transition', boxClass('2')]"
         @click="toggle('2')"
       >
+        <Flex align="bwc" class="rounded bg-sky-50 px-2 py-1 text-[0.78rem] font-bold text-sky-950">
+          <span>🎁 포토카드 달성 ✓ · 세전 $10.00 더 담으면 에코백 추가 증정!</span>
+          <span class="text-sky-700">$90 / $100</span>
+        </Flex>
         <Flex align="sc" gap="1.5" class="font-bold">
           <StoryboardPin description="2" :inline="false" />
           <span>최종 결제 금액 (현지 판매세 반영)</span>
         </Flex>
-        <Flex align="bwc" class="text-gray-600"><span>상품 금액 (세전)</span><span>$90.00</span></Flex>
+        <Flex align="bwc" class="text-gray-600"><span>상품 금액 (세전 · 사은품 산정 기준)</span><span>$90.00</span></Flex>
         <Flex align="bwc" class="text-gray-600"><span>현지 판매세 (Sales Tax 9.2%)</span><span>+$8.28</span></Flex>
-        <Flex align="bwc" class="border-t border-gray-200 pt-1 text-[1.04rem] font-extrabold text-gray-900">
+        <Flex align="bwc" class="border-t border-gray-200 pt-1 text-[1rem] font-extrabold text-gray-900">
           <span>최종 결제 금액</span><span>$98.28</span>
         </Flex>
       </Flex>
@@ -149,32 +153,35 @@ const { toggle, boxClass, darkBoxClass, dangerBoxClass } = useScreenPin()
         </Grid>
       </Flex>
 
-      <!-- 6. GPS 예외 요청 (방법 미정 · 논의 필요) -->
+      <!-- 6. 결제 직전 실시간 품절/수량 변동 & 비회원 복귀 규칙 -->
       <Flex
         dir="col"
         gap="1.5"
         role="button"
         tabindex="0"
-        :class="['flex-1 cursor-pointer rounded-xl border-2 border-dashed p-3.5 transition', boxClass('6', 'border-amber-400 bg-amber-50/60')]"
+        :class="['flex-1 cursor-pointer rounded-xl border-2 p-3 transition', boxClass('6', 'border-amber-400 bg-amber-50/50')]"
         @click="toggle('6')"
       >
         <Flex align="bwc">
           <Flex align="sc" gap="1.5">
             <StoryboardPin description="6" :inline="false" />
-            <span class="text-[1.02rem] font-extrabold text-amber-950">GPS 예외 요청 플로우</span>
+            <span class="text-[0.98rem] font-extrabold text-amber-950">결제 직전 품절 변동 · 비회원(Guest) 분기</span>
           </Flex>
-          <span class="rounded bg-amber-200 px-2 py-0.5 text-[0.8rem] font-extrabold text-amber-900">미정 · 논의 필요</span>
+          <span class="rounded bg-amber-200 px-1.5 py-0.5 text-[0.76rem] font-extrabold text-amber-950">예외 모달</span>
         </Flex>
-        <div class="flex flex-1 flex-col justify-center gap-1.5 rounded-lg border border-amber-200 bg-white/80 p-3 text-[0.9rem] text-gray-700">
-          <div class="font-bold text-amber-900">요청 · 승인 방식 검토 후보 (추후 확정)</div>
-          <ul class="list-disc space-y-1 pl-4 text-[0.86rem]">
-            <li>안 ①: 고객 예외 요청 QR/코드 → 스태프 카메라 1인 승인</li>
-            <li>안 ②: 현장 스태프에게 이메일 전달 → 관리자 수동 예외 등록</li>
-            <li>안 ③: 현장결제 전환 유도 / 안내 데스크 승인 코드 입력</li>
-          </ul>
+        <div class="flex flex-1 flex-col justify-center gap-1.5 rounded-lg border border-amber-200 bg-white p-2.5 text-[0.84rem] text-gray-700">
+          <div>
+            <strong class="text-red-700">① 결제 직전 실시간 재고 변동</strong>: 결제 클릭 시점에 품절/잔여 부족 발생 시 <strong>품절 제외 또는 가능 수량 조정</strong> 확인 모달 노출.
+          </div>
+          <div>
+            <strong class="text-blue-800">② 비회원(Guest) 결제 클릭</strong>: <code>APP-01</code> 로그인/가입 이동 → 완료 즉시 <strong>장바구니 품목 그대로 <code>APP-07</code> 자동 복귀</strong>.
+          </div>
+          <div>
+            <strong class="text-violet-900">③ GPS 예외 확정 (→ APP-07-02)</strong>: 실패 모달 <code>[GPS 예외 요청]</code> 클릭 시 <strong><code>G-014</code> 요청 QR</strong> 발급 → 스태프 <code>ADMIN-06-04</code> 스캔으로 30분 1회 승인.
+          </div>
         </div>
-        <div class="rounded bg-amber-100 px-2.5 py-1.5 text-[0.84rem] font-semibold text-amber-900">
-          ※ 온라인·현장 모두 주문 시 재고 차감 &amp; 순번(#N)·교환 타임 배정 → <strong>APP-10</strong> 직행
+        <div class="rounded bg-amber-100 px-2.5 py-1 text-[0.8rem] font-semibold text-amber-950">
+          ※ 온라인 → <strong>APP-08(PG/3DS2)</strong> → <strong>APP-10</strong> / 현장결제 → 즉시 재고차감 → <strong>APP-10</strong>
         </div>
       </Flex>
     </Flex>

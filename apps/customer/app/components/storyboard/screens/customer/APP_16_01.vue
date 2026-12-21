@@ -69,20 +69,25 @@ const { toggle, boxClass } = useScreenPin()
         </p>
       </Flex>
 
-      <Grid
-        cols="2"
-        gap="2"
+      <Flex
+        dir="col"
+        gap="1"
         role="button"
         tabindex="0"
-        :class="['cursor-pointer rounded border p-2 text-center text-[0.92rem] font-bold transition', boxClass('4')]"
+        :class="['cursor-pointer rounded border p-2 text-center text-[0.86rem] font-bold transition', boxClass('4')]"
         @click="toggle('4')"
       >
-        <Flex align="cc" gap="1" class="rounded bg-gray-100 py-1 text-gray-400">
-          <StoryboardPin description="4" :inline="false" />
-          <span>수정 (답변완료 시 잠금)</span>
-        </Flex>
-        <div class="rounded bg-gray-100 py-1 text-gray-400">삭제 (잠금)</div>
-      </Grid>
+        <Grid cols="2" gap="2">
+          <Flex align="cc" gap="1" class="rounded bg-gray-100 py-1 text-gray-400">
+            <StoryboardPin description="4" :inline="false" />
+            <span>수정 (답변완료 시 잠금)</span>
+          </Flex>
+          <div class="rounded bg-gray-100 py-1 text-gray-400">삭제 (답변완료 시 잠금)</div>
+        </Grid>
+        <div class="rounded bg-blue-50 px-2 py-0.5 text-[0.76rem] font-semibold text-blue-900">
+          [답변 대기 시] 수정 클릭 → <strong>APP-15 수정 모드</strong> 진입 · 첨부 사진 클릭 시 <strong>풀스크린 핀치 줌 뷰어</strong>
+        </div>
+      </Flex>
 
       <CustomerBottomDock active-tab="my" :show-tabs="true" :show-pending-bar="true" />
     </Flex>

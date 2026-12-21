@@ -16,6 +16,23 @@ const props = withDefaults(
 
 const ctx = useStoryboardContext()
 
+const LAYER_META = {
+  NATIVE: {
+    label: 'NATIVE APP',
+    className: 'border-violet-300 bg-violet-100 text-violet-900',
+  },
+  BRIDGE: {
+    label: 'WEB + NATIVE BRIDGE',
+    className: 'border-amber-300 bg-amber-100 text-amber-950',
+  },
+  WEB: {
+    label: 'WEB (WebView)',
+    className: 'border-sky-300 bg-sky-50 text-sky-900',
+  },
+} as const
+
+const layerBadge = computed(() => (props.meta.layer ? LAYER_META[props.meta.layer] : null))
+
 const activeDescription = computed(() => ctx?.activeDescription.value ?? null)
 
 function selectDescription(id: string | number | null) {
@@ -56,6 +73,12 @@ function isPinActive(id: string | number) {
           class="rounded-[0.3rem] border border-gray-300 bg-gray-100 px-[0.7rem] py-0.5 font-mono text-xs font-extrabold text-gray-800"
         >
           {{ meta.screenId }}
+        </span>
+        <span
+          v-if="layerBadge"
+          :class="['rounded-[0.3rem] border px-[0.65rem] py-0.5 font-mono text-[1rem] font-extrabold tracking-tight', layerBadge.className]"
+        >
+          {{ layerBadge.label }}
         </span>
         <span
           v-if="meta.screenState"

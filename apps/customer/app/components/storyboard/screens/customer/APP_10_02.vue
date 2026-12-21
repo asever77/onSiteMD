@@ -155,7 +155,7 @@ const { toggle, boxClass } = useScreenPin()
               <span class="font-bold">$45.00</span>
             </Flex>
             <Flex align="bwc" class="text-red-600">
-              <span class="line-through">T-Shirt Black/M (불량 부분환불)</span>
+              <span class="line-through">T-Shirt Black/M (수령 시 불량·재고0 부분환불 · Q7)</span>
               <span class="font-bold">-$45.00</span>
             </Flex>
           </div>
@@ -205,6 +205,9 @@ const { toggle, boxClass } = useScreenPin()
           </div>
           <div class="mt-1 rounded bg-gray-100 px-2 py-0.5 text-[0.72rem] text-gray-600">
             ✓ 선차감 판매재고 즉시 원복 완료 · 카드 취소 영업일 2~5일 소요
+          </div>
+          <div class="mt-1 rounded border border-amber-300 bg-amber-50 px-2 py-1 text-[0.72rem] font-semibold text-amber-950">
+            <strong>[현장결제 미수령·현장환불대기 (ADMIN-05-03)]</strong> 현장 POS 결제 건은 원격 환불 불가 → 당일 부스 POS 또는 1:1 문의로 영수증 제시 환불 안내
           </div>
         </div>
 

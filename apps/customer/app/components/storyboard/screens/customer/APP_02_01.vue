@@ -140,12 +140,13 @@ const { toggle, boxClass } = useScreenPin()
         <div class="rounded bg-gray-900 py-1.5 text-center text-[0.98rem] font-bold text-white">확인</div>
       </Flex>
 
-      <div class="rounded-xl border border-dashed border-gray-300 bg-gray-50 p-3.5 text-[0.88rem] text-gray-700">
-        <div class="font-extrabold text-gray-900">전역 교환타임 고정 바 &amp; 픽업 QR 통합 노출 규칙</div>
+      <div class="rounded-xl border border-dashed border-gray-300 bg-gray-50 p-3 text-[0.85rem] text-gray-700">
+        <div class="font-extrabold text-gray-900">전역 교환타임 고정 바 · 예외/빈 상태 규칙</div>
         <ul class="mt-1.5 space-y-1.5">
-          <li><strong>🎫 전역 최하단 고정 바 (교환타임 배정 주문)</strong>: 온라인·현장 구분 없이 <strong>내 주문의 교환타임이 정해지면</strong> <code>APP-01/10</code> 제외 전 페이지 최하단 고정 노출 (수령완료·취소 시 소멸).</li>
-          <li><strong>🟢 하단 [픽업 QR] 탭 (온라인 + 현장결제 통합)</strong>: 진행 중 주문(결제완료·현장결제 대기) 1건 → <code>APP-10</code> 직행 / 2건+ → <code>APP-09</code> 통합 목록 오픈.</li>
-          <li><strong>⚪ 하단 [마이] → 전체 주문내역</strong>: 취소·자동취소·환불·교환 포함 전체 주문 이력 &amp; 결제 명세.</li>
+          <li><strong>🎫 배정 완료 바</strong>: 온라인·현장 구분 없이 교환타임 배정 시 <code>APP-01/08/10</code> 제외 전 페이지 최하단 고정 (수령완료·취소 시 소멸).</li>
+          <li><strong>⏳ 타임 미배정 대기 바 (#351~ · ADMIN-07 연동)</strong>: 슬롯 초과 주문은 <strong>"교환 타임 배정 대기 중 (자동취소 미작동)"</strong> 오렌지/앰버 바 노출 → 추가 타임 오픈 시 자동 배정 &amp; 푸시.</li>
+          <li><strong>🟢 하단 [픽업 QR] 탭</strong>: 진행 중 주문 1건 → <code>APP-10</code> 직행 / 2건+ → <code>APP-09</code> 목록 오픈.</li>
+          <li><strong>📭 행사 0건 (투어 휴식기 Empty)</strong>: "현재 예정된 현장 MD 행사가 없습니다" 안내 + 기존 주문내역(`APP-09`) 조회 바로가기 유지.</li>
         </ul>
       </div>
     </Flex>

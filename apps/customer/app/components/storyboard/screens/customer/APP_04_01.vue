@@ -206,7 +206,7 @@ const { toggle, boxClass, darkBoxClass, dangerBoxClass } = useScreenPin()
         </Grid>
       </Flex>
 
-      <!-- 7-2. 장바구니 합산 1인 한도 초과 알림 -->
+      <!-- 7-2. 장바구니 합산 1인 한도 초과 & 다른 행사 장바구니 충돌 알림 -->
       <Flex
         dir="col"
         gap="1"
@@ -218,12 +218,13 @@ const { toggle, boxClass, darkBoxClass, dangerBoxClass } = useScreenPin()
         <Flex align="bwc">
           <Flex align="sc" gap="1.5">
             <StoryboardPin description="7-2" :inline="false" />
-            <span class="text-[0.94rem] font-extrabold text-blue-950">알림 ③ — 장바구니 합산 1인 한도 초과</span>
+            <span class="text-[0.92rem] font-extrabold text-blue-950">알림 ③ — 1인 한도 초과 · 다른 행사 장바구니 충돌</span>
           </Flex>
-          <span class="rounded bg-blue-100 px-1.5 py-0.5 text-[0.76rem] font-bold text-blue-800">Toast / Modal</span>
+          <span class="rounded bg-blue-100 px-1.5 py-0.5 text-[0.74rem] font-bold text-blue-800">Modal</span>
         </Flex>
-        <div class="text-[0.84rem] text-blue-900">
-          이미 장바구니에 담긴 1개를 포함해 <strong>1인 최대 3개</strong>까지 구매할 수 있습니다. (추가 가능: 2개)
+        <div class="text-[0.82rem] text-blue-900">
+          • <strong>한도 초과</strong>: 장바구니 포함 <strong>1인 최대 3개</strong> 제한 안내 (추가 가능: 2개)<br>
+          • <strong>다중 행사 충돌 (1주문=1행사)</strong>: 다른 행사 상품 담기 시 <em>"기존 장바구니를 비우고 담을까요?"</em> 확인 모달
         </div>
       </Flex>
     </Flex>

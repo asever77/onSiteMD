@@ -25,12 +25,12 @@ function activeStrokeWidth(pinId: string, defaultWidth = 2) {
       <!-- 상단 타이틀 & 범례 -->
       <Flex align="bwc" wrap gap="2" class="mb-1.5">
         <div class="text-[1.35rem] font-extrabold tracking-tight text-slate-900">
-          전체 서비스 핵심 프로세스 플로우차트 (v1.0 · 즉석 픽업 방식)
+          전체 서비스 핵심 프로세스 플로우차트 (v1.1 · 하이브리드 앱 · 관리자 24p 동기화)
         </div>
         <div class="flex flex-wrap items-center gap-2 rounded-lg border border-slate-200 bg-slate-50/80 px-2.5 py-1 text-[0.9rem] font-bold text-slate-700">
           <span class="flex items-center gap-1">
             <span class="inline-block h-3 w-3 rounded-[3px] border border-blue-500 bg-blue-100" />
-            사용자 페이지
+            사용자 페이지 (Web/Bridge)
           </span>
           <span class="flex items-center gap-1">
             <span class="inline-block h-3 w-3 rounded-[3px] border border-orange-500 bg-orange-100" />
@@ -38,15 +38,11 @@ function activeStrokeWidth(pinId: string, defaultWidth = 2) {
           </span>
           <span class="flex items-center gap-1">
             <span class="inline-block h-3 w-3 rounded-[3px] border border-purple-500 bg-purple-100" />
-            백엔드 / PG
+            백엔드 / PG (APP-08)
           </span>
           <span class="flex items-center gap-1">
             <span class="inline-block h-3 w-3 rounded-[3px] border border-emerald-500 bg-emerald-100" />
             완료 / 종결
-          </span>
-          <span class="flex items-center gap-1">
-            <span class="inline-block h-3 w-3 rounded-[3px] border border-dashed border-amber-500 bg-amber-50" />
-            논의 필요 (미정)
           </span>
         </div>
       </Flex>
@@ -158,7 +154,7 @@ function activeStrokeWidth(pinId: string, defaultWidth = 2) {
 
           <!-- Unified Emerald Bus -->
           <path d="M 303 195 L 303 229 L 945 229 L 945 74" fill="none" stroke="#059669" stroke-width="2" />
-          <path d="M 276 229 L 276 254" fill="none" stroke="#059669" stroke-width="2" marker-end="url(#arrow-green)" />
+          <path d="M 320 229 L 320 254" fill="none" stroke="#059669" stroke-width="2" marker-end="url(#arrow-green)" />
           <text x="615" y="224" text-anchor="middle" font-size="10.8" font-weight="800" fill="#047857">
             결제완료(PAID) · 결제순번(#N) 부여 · 실제 1회성 교환 QR 활성화 (APP-10)
           </text>
@@ -175,17 +171,16 @@ function activeStrokeWidth(pinId: string, defaultWidth = 2) {
             <rect
               x="654" y="137" width="222" height="58" rx="10"
               fill="#fffbeb" :stroke="activeStroke('3', '#d97706')" :stroke-width="activeStrokeWidth('3')"
-              stroke-dasharray="6 4"
             />
-            <text x="765" y="160" text-anchor="middle" font-size="11.8" font-weight="800" fill="#92400e">GPS 예외 요청 (방식 미정)</text>
-            <text x="765" y="178" text-anchor="middle" font-size="10" font-weight="700" fill="#b45309">요청·승인 방법 추후 논의 필요</text>
+            <text x="765" y="160" text-anchor="middle" font-size="11.5" font-weight="800" fill="#92400e">GPS 예외 QR (APP-07-02)</text>
+            <text x="765" y="178" text-anchor="middle" font-size="9.8" font-weight="700" fill="#b45309">G-014 → ADMIN-06-04 30분 승인</text>
 
             <rect
               x="210" y="137" width="186" height="58" rx="10"
               fill="#f5f3ff" :stroke="activeStroke('3', '#8b5cf6')" :stroke-width="activeStrokeWidth('3')"
             />
-            <text x="303" y="161" text-anchor="middle" font-size="12" font-weight="800" fill="#4c1d95">통화별 PG 승인 · 차감</text>
-            <text x="303" y="179" text-anchor="middle" font-size="10.2" font-weight="600" fill="#6d28d9">KRW/USD/EUR · 판매재고 차감</text>
+            <text x="303" y="161" text-anchor="middle" font-size="11.8" font-weight="800" fill="#4c1d95">PG 3DS2 승인 (APP-08)</text>
+            <text x="303" y="179" text-anchor="middle" font-size="10" font-weight="600" fill="#6d28d9">KRW/USD/EUR · 판매재고 차감</text>
 
             <rect
               x="16" y="137" width="156" height="58" rx="10"
@@ -275,8 +270,8 @@ function activeStrokeWidth(pinId: string, defaultWidth = 2) {
               x="413" y="373" width="174" height="58" rx="10"
               fill="#fff7ed" :stroke="activeStroke('6', '#f97316')" :stroke-width="activeStrokeWidth('6')"
             />
-            <text x="500" y="397" text-anchor="middle" font-size="12" font-weight="800" fill="#9a3412">스태프 QR 스캔 · 즉석 전달</text>
-            <text x="500" y="415" text-anchor="middle" font-size="10" font-weight="600" fill="#c2410c">취소잠금 · 검수 (ADMIN-06 ②)</text>
+            <text x="500" y="397" text-anchor="middle" font-size="11.5" font-weight="800" fill="#9a3412">스태프 QR·사은품 1기기 체크</text>
+            <text x="500" y="415" text-anchor="middle" font-size="9.8" font-weight="600" fill="#c2410c">취소잠금/해제 · ADMIN-06 ②</text>
 
             <rect
               x="611" y="373" width="174" height="58" rx="10"

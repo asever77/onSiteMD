@@ -44,6 +44,9 @@ const { toggle, boxClass, dangerBoxClass } = useScreenPin()
         </Flex>
         <div class="rounded bg-gray-50 p-2">[☑] Tour T-Shirt (Black / L) × 1 — $49.14</div>
         <div class="rounded bg-gray-50 p-2">[ ] Official Cap × 1 — $32.76</div>
+        <div class="rounded border border-amber-300 bg-amber-50 px-2 py-1 text-[0.8rem] font-bold text-amber-950">
+          ⚠️ 부분 취소 시 잔여 세전 금액($30.00)이 사은품 기준($50.00) 미만으로 변경되어 <strong>포토카드 사은품 대상에서 제외</strong>됩니다.
+        </div>
       </Flex>
 
       <!-- 3. 사유 & 환불 안내 -->
@@ -62,9 +65,10 @@ const { toggle, boxClass, dangerBoxClass } = useScreenPin()
         <div class="flex flex-wrap gap-2 text-[0.9rem]">
           <span>◉ 오주문</span><span>○ 단순 변심</span><span>○ 중복 결제</span><span>○ 기타</span>
         </div>
-        <div class="rounded bg-blue-50 p-2 text-[0.86rem] text-blue-900">
+        <div class="rounded bg-blue-50 p-2 text-[0.84rem] text-blue-900">
           • 온라인 PG: 원승인 통화 PG 자동 취소 (국내 즉시 / 해외 3~7영업일)<br>
-          • 현장결제 완료 / 수령 완료 건: 현장 부스 스태프(ADMIN-06 ③)에게 주문번호 제시
+          • 현장결제 완료 / 수령 완료 건: 현장 부스 스태프(ADMIN-06 ③)에게 주문번호 제시<br>
+          • 스태프 QR 스캔 시 취소 잠금(409) · 스태프 <strong>[↩ 스캔 취소]</strong> 시 즉시 취소 가능 복귀
         </div>
       </Flex>
 

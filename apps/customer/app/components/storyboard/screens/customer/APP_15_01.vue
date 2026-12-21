@@ -29,16 +29,16 @@ const { toggle, boxClass, darkBoxClass } = useScreenPin()
       >
         <Flex align="sc" gap="1.5" class="font-bold">
           <StoryboardPin description="1" :inline="false" />
-          <span>문의 유형(4종) · 주문번호 선택 (필수)</span>
+          <span>문의 유형(4종) · 주문번호 (불량/픽업 필수 · 결제/기타 선택)</span>
         </Flex>
         <Flex wrap gap="1.5" class="text-[0.8rem] font-bold">
-          <span class="rounded border border-gray-300 bg-white px-2 py-0.5 text-gray-700">결제/환불</span>
-          <span class="rounded bg-gray-900 px-2 py-0.5 text-white">불량/누락 (사진 필수)</span>
-          <span class="rounded border border-gray-300 bg-white px-2 py-0.5 text-gray-700">픽업/미수령</span>
-          <span class="rounded border border-gray-300 bg-white px-2 py-0.5 text-gray-700">기타</span>
+          <span class="rounded border border-gray-300 bg-white px-2 py-0.5 text-gray-700">결제/환불 (주문 선택)</span>
+          <span class="rounded bg-gray-900 px-2 py-0.5 text-white">불량/누락 (주문·사진 필수)</span>
+          <span class="rounded border border-gray-300 bg-white px-2 py-0.5 text-gray-700">픽업/미수령 (주문 필수)</span>
+          <span class="rounded border border-gray-300 bg-white px-2 py-0.5 text-gray-700">GPS/계정/기타</span>
         </Flex>
-        <Flex align="bwc" class="rounded border border-gray-300 bg-gray-50 px-2.5 py-1.5 font-mono text-[0.88rem]">
-          <span>주문 A-042 (#15) · Tour T-Shirt 외 1개</span>
+        <Flex align="bwc" class="rounded border border-gray-300 bg-gray-50 px-2.5 py-1.5 font-mono text-[0.86rem]">
+          <span>주문 A-042 (#15) · Tour T-Shirt 외 1개 (또는 주문 없음 선택)</span>
           <span class="text-gray-500">▾</span>
         </Flex>
       </Flex>
@@ -70,9 +70,12 @@ const { toggle, boxClass, darkBoxClass } = useScreenPin()
         :class="['cursor-pointer rounded border p-2.5 text-[0.92rem] transition', boxClass('3')]"
         @click="toggle('3')"
       >
-        <Flex align="sc" gap="1.5" class="font-bold">
-          <StoryboardPin description="3" :inline="false" />
-          <span>이미지 등록 (최대 3장)</span>
+        <Flex align="bwc" class="font-bold">
+          <Flex align="sc" gap="1.5">
+            <StoryboardPin description="3" :inline="false" />
+            <span>이미지 등록 (최대 3장)</span>
+          </Flex>
+          <span class="rounded bg-violet-100 px-1.5 py-0.5 font-mono text-[0.74rem] font-bold text-violet-900">NATIVE 카메라·HEIC→JPG</span>
         </Flex>
         <Flex gap="2">
           <div class="flex h-[4.5rem] w-[4.5rem] items-center justify-center rounded border border-dashed border-gray-400 text-[0.9rem] font-bold text-gray-500">+ 추가</div>

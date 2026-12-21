@@ -47,6 +47,8 @@ export interface StoryboardFlowData {
   nodes: StoryboardFlowNode[]
 }
 
+export type StoryboardLayerType = 'WEB' | 'NATIVE' | 'BRIDGE'
+
 export interface StoryboardContentMeta {
   /** 화면 ID (예: 'ADMIN_00_01') — screens/<screenId>.vue 와이어프레임과 자동 매핑 */
   screenId: string
@@ -56,6 +58,8 @@ export interface StoryboardContentMeta {
   badge?: string
   /** 화면 상태 요약 (예: '기본 상태 / 잠금 / 스태프 분기 / PW 변경') */
   screenState?: string
+  /** 구현 영역 구분 (프론트 앱용: WEB / NATIVE / BRIDGE) */
+  layer?: StoryboardLayerType
 }
 
 export interface StoryboardSpecItem {

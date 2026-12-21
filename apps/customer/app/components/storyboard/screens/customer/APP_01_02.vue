@@ -72,31 +72,48 @@ const { toggle, boxClass, darkBoxClass } = useScreenPin()
         </Flex>
       </Flex>
 
-      <!-- 3: 비밀번호 찾기(재설정) 모달 -->
+      <!-- 3: 비밀번호 찾기(재설정 메일 발송) + 3-1: 메일 링크 클릭 후 새 비밀번호 설정 랜딩 -->
       <Flex
         dir="col"
         gap="1.5"
         role="button"
         tabindex="0"
-        :class="['cursor-pointer rounded-xl border p-3 transition', boxClass('3')]"
+        :class="['cursor-pointer rounded-xl border p-2.5 transition', boxClass('3')]"
         @click="toggle('3')"
       >
         <Flex align="bwc">
           <Flex align="sc" gap="1.5">
             <StoryboardPin description="3" :inline="false" />
-            <span class="text-[1.02rem] font-extrabold text-gray-900">비밀번호 찾기 (재설정 메일 발송)</span>
+            <span class="text-[0.98rem] font-extrabold text-gray-900">비밀번호 찾기 · 재설정 실행</span>
           </Flex>
-          <span class="rounded bg-amber-50 px-1.5 py-0.5 text-[0.82rem] font-bold text-amber-800">Modal</span>
+          <span class="rounded bg-amber-50 px-1.5 py-0.5 text-[0.78rem] font-bold text-amber-800">Modal + Landing</span>
         </Flex>
-        <Flex gap="1.5" class="text-[0.92rem]">
-          <div class="flex-1 rounded border border-gray-300 bg-gray-50 px-2.5 py-1.5 text-gray-400">
-            가입한 이메일 주소 입력
+        <Flex gap="1.5" class="text-[0.88rem]">
+          <div class="flex-1 rounded border border-gray-300 bg-gray-50 px-2 py-1 text-gray-400">
+            가입한 이메일 입력 → 30분 유효 링크 발송
           </div>
-          <div class="rounded bg-gray-800 px-3 py-1.5 font-bold text-white">재설정 링크 발송</div>
+          <div class="rounded bg-gray-800 px-2.5 py-1 font-bold text-white">링크 발송</div>
         </Flex>
-        <div class="text-[0.85rem] text-gray-500">
-          가입된 이메일로 30분 유효 재설정 링크 발송 (소셜 전용 계정은 해당 소셜 로그인 안내)
-        </div>
+        <Flex
+          dir="col"
+          gap="1"
+          role="button"
+          tabindex="0"
+          :class="['cursor-pointer rounded-lg border p-2 text-[0.84rem] transition', boxClass('3-1', 'border-blue-300 bg-blue-50/50')]"
+          @click.stop="toggle('3-1')"
+        >
+          <Flex align="bwc" class="font-bold text-blue-950">
+            <Flex align="sc" gap="1">
+              <StoryboardPin description="3-1" :inline="false" />
+              <span>[메일 링크 랜딩] 새 비밀번호 설정 (유니버설 링크 / 웹)</span>
+            </Flex>
+            <span class="text-[0.76rem] text-red-600">30분 만료 시 재발송 안내</span>
+          </Flex>
+          <Grid cols="2" gap="1.5" class="text-[0.8rem]">
+            <div class="rounded border border-blue-200 bg-white px-2 py-1 text-gray-400">새 비밀번호 (8~20자)</div>
+            <div class="rounded border border-blue-200 bg-white px-2 py-1 text-gray-400">새 비밀번호 확인 → 변경 완료</div>
+          </Grid>
+        </Flex>
       </Flex>
     </Flex>
 

@@ -14,7 +14,7 @@ const { toggle, boxClass } = useScreenPin()
   <Flex dir="col" align="cc" class="flex-1 rounded border border-gray-200 bg-gray-100/70 p-3">
     <Flex dir="col" gap="1.5" class="w-full max-w-[38rem] flex-1 rounded-xl border-2 border-gray-800 bg-gray-50 p-3 shadow-sm">
       <CustomerTopBar title="알림함" :show-back="true" :show-home="true" />
-      <!-- 1. 상단 모두 읽음 -->
+      <!-- 1. 상단 모두 읽음 + APNs/FCM 네이티브 배지 -->
       <Flex
         align="bwc"
         role="button"
@@ -24,9 +24,10 @@ const { toggle, boxClass } = useScreenPin()
       >
         <Flex align="sc" gap="1.5">
           <StoryboardPin description="1" :inline="false" />
-          <span class="text-[1rem] font-extrabold">알림함 (최근 30일 보관)</span>
+          <span class="text-[0.96rem] font-extrabold">알림함 (최근 30일 보관)</span>
+          <span class="rounded bg-violet-100 px-1.5 py-0.5 font-mono text-[0.72rem] font-bold text-violet-900">APNs/FCM 딥링크</span>
         </Flex>
-        <span class="rounded border border-gray-300 bg-white px-2 py-0.5 text-[0.88rem] font-bold">모두 읽음</span>
+        <span class="rounded border border-gray-300 bg-white px-2 py-0.5 text-[0.84rem] font-bold">모두 읽음</span>
       </Flex>
 
       <!-- 2. 결제순 구간 호출 푸시 -->
@@ -78,10 +79,11 @@ const { toggle, boxClass } = useScreenPin()
       >
         <Flex align="sc" gap="1.5" class="font-bold text-gray-800">
           <StoryboardPin description="4" :inline="false" />
-          <span>환불 · CS 답변 · 긴급 공지 알림</span>
+          <span>배정·연장 · 환불 · CS 답변 · 긴급 공지 알림</span>
         </Flex>
-        <div class="rounded bg-gray-50 p-2">[1:1 문의] 운영팀 답변이 등록되었습니다. (→ APP-16)</div>
-        <div class="rounded bg-gray-50 p-2">[환불 완료] 주문 A-019 ($49.14) 부분 환불이 완료되었습니다. (→ APP-10)</div>
+        <div class="rounded bg-amber-50 px-2 py-1 text-[0.84rem] text-amber-950">[타임 배정 / 마감 연장] 4타임(13:00~14:00) 자동 배정 · 마감 +30분 연장 (→ APP-10)</div>
+        <div class="rounded bg-gray-50 px-2 py-1 text-[0.84rem]">[1:1 문의] 운영팀 답변이 등록되었습니다. (→ APP-16)</div>
+        <div class="rounded bg-gray-50 px-2 py-1 text-[0.84rem]">[환불 완료] 주문 A-019 ($49.14) 부분 환불이 완료되었습니다. (→ APP-10)</div>
       </Flex>
 
       <CustomerBottomDock active-tab="my" :show-tabs="true" :show-pending-bar="true" />

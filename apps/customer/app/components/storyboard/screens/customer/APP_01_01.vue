@@ -49,7 +49,10 @@ const { toggle, boxClass, darkBoxClass, dangerBoxClass } = useScreenPin()
             <StoryboardPin description="2" :inline="false" />
             <span class="text-[1rem] font-bold text-gray-800">소셜 로그인 (자동 가입 판별)</span>
           </Flex>
-          <span class="rounded bg-blue-50 px-1.5 py-0.5 text-[0.8rem] font-bold text-blue-700">비번 없음</span>
+          <Flex align="sc" gap="1">
+            <span class="rounded bg-violet-100 px-1.5 py-0.5 font-mono text-[0.74rem] font-bold text-violet-900">NATIVE SDK</span>
+            <span class="rounded bg-blue-50 px-1.5 py-0.5 text-[0.78rem] font-bold text-blue-700">비번 없음</span>
+          </Flex>
         </Flex>
         <div class="rounded border border-gray-300 bg-white py-1.5 text-center text-[0.98rem] font-semibold">
           Google로 계속하기

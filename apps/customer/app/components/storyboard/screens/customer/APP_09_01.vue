@@ -123,12 +123,16 @@ const { toggle, boxClass } = useScreenPin()
         </ul>
       </div>
 
-      <div class="rounded-xl border-2 border-dashed border-sky-300 bg-sky-50/50 p-3.5 text-[0.86rem] text-sky-950">
-        <div class="text-[0.96rem] font-extrabold">🎁 사은품 지급 프로세스 (QR 스캔 → 고객 화면 버튼 생성)</div>
-        <ul class="mt-2 space-y-1.5 text-[0.83rem]">
-          <li>• <strong>QR 스캔 전(`APP-09`)</strong>: 오클릭 방지를 위해 버튼 없이 <strong>`🎁 사은품 대상` 안내 배지만 표시</strong>.</li>
-          <li>• <strong>스태프 QR 스캔 시(`APP-10`)</strong>: 스태프가 교환 QR을 찍는 순간 <strong>고객 화면에 `[🎁 사은품 교환]` 버튼이 자동 생성</strong> → 스태프가 고객 화면의 버튼을 직접 클릭하고 사은품 전달 완료(`✓ 사은품 전달 완료` 전환).</li>
+      <div class="rounded-xl border-2 border-sky-300 bg-sky-50/50 p-3 text-[0.83rem] text-sky-950">
+        <div class="text-[0.94rem] font-extrabold">🎁 사은품 지급 동기화 (스태프 1기기 체크 · ADMIN-06-02)</div>
+        <ul class="mt-1.5 space-y-1">
+          <li>• <strong>고객 화면은 읽기 전용 상태 배지만 노출</strong> (오프라인 고객 폰 대응 및 2기기 조작 병목 제거).</li>
+          <li>• 스태프가 <code>ADMIN-06-02</code>에서 상품+사은품 체크 완료 시 <code>🎁 사은품 대상</code> → <code>✓ 사은품 지급 완료</code> 자동 전환.</li>
         </ul>
+      </div>
+
+      <div class="rounded-xl border border-dashed border-amber-300 bg-amber-50/40 p-2.5 text-[0.8rem] text-amber-950">
+        <strong>⏳ 미배정 주문(#351~) &amp; 📭 0건 Empty:</strong> 슬롯 초과 시 <code>배정 대기 중 (자동취소 미작동)</code> 배지 노출 · 주문 0건 시 "아직 주문 내역이 없습니다 + 행사 둘러보기" CTA 표시.
       </div>
     </Flex>
   </Grid>

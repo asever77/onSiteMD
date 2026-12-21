@@ -52,16 +52,21 @@ const { toggle, boxClass } = useScreenPin()
           </Flex>
         </Flex>
 
-        <!-- 블러 더미 QR 배경 + 전면 고대비 코드 오버레이 -->
-        <div class="relative flex flex-1 flex-col items-center justify-center overflow-hidden rounded-lg border border-orange-200 bg-white p-4">
-          <div class="pointer-events-none grid grid-cols-5 gap-1.5 opacity-30 blur-[3px] select-none">
+        <!-- 블러 더미 QR 배경 + 전면 고대비 코드 + 조회 전용 1D 바코드 (ADMIN-06-01 스캔용) -->
+        <div class="relative flex flex-1 flex-col items-center justify-center overflow-hidden rounded-lg border border-orange-200 bg-white p-3">
+          <div class="pointer-events-none grid grid-cols-5 gap-1.5 opacity-20 blur-[3px] select-none">
             <div v-for="n in 25" :key="n" :class="['h-4 w-4 rounded-xs', n % 2 === 0 ? 'bg-gray-900' : 'bg-gray-300']" />
           </div>
-          <div class="absolute inset-x-3 rounded-xl border-2 border-gray-900 bg-white/95 px-3 py-3 text-center shadow-lg">
-            <div class="text-[0.85rem] font-bold text-orange-700">현장결제 코드 · 순번 #42 (1타임 10:00~11:00)</div>
-            <div class="mt-0.5 font-mono text-[2.2rem] font-black tracking-wider text-gray-900">A-042</div>
-            <div class="text-[0.82rem] font-bold text-emerald-700">재고 확보 완료 ✓ (판매재고 차감됨)</div>
-            <div class="mt-1 rounded bg-red-50 px-2 py-0.5 text-[0.78rem] font-extrabold text-red-700">
+          <div class="absolute inset-x-3 rounded-xl border-2 border-gray-900 bg-white/95 px-3 py-2 text-center shadow-lg">
+            <div class="text-[0.8rem] font-bold text-orange-700">현장결제 코드 · 순번 #42 (1타임 10:00~11:00)</div>
+            <div class="mt-0.5 font-mono text-[2rem] leading-tight font-black tracking-wider text-gray-900">A-042</div>
+            <!-- ADMIN-06-01 빠른 조회 전용 1D 바코드 (픽업 토큰 미포함) -->
+            <div class="mx-auto mt-1 flex w-4/5 flex-col items-center rounded border border-gray-300 bg-gray-50 px-2 py-1">
+              <div class="font-mono text-[0.75rem] leading-none font-black tracking-[0.18em] text-gray-900">|| ||| | || ||| | ||</div>
+              <div class="text-[0.68rem] font-semibold text-gray-500">조회 전용 바코드 (ADMIN-06-01 · 픽업 토큰 없음)</div>
+            </div>
+            <div class="mt-1 text-[0.78rem] font-bold text-emerald-700">재고 확보 완료 ✓ · 미배정(#351~)은 배정 시 타이머 시작</div>
+            <div class="mt-0.5 rounded bg-red-50 px-2 py-0.5 text-[0.74rem] font-extrabold text-red-700">
               ⏰ 11:00까지 미결제 시 자동 취소 &amp; 재고 반환
             </div>
           </div>
@@ -86,32 +91,35 @@ const { toggle, boxClass } = useScreenPin()
             <StoryboardPin description="2" :inline="false" />
             <span class="rounded bg-emerald-600 px-2 py-0.5 text-[0.9rem] font-extrabold text-white">결제 후 · 결제순번 #15</span>
           </Flex>
-          <span class="rounded bg-emerald-100 px-1.5 py-0.5 text-[0.85rem] font-bold text-emerald-800">오프라인 저장 ✓</span>
-        </Flex>
-
-        <Flex dir="col" align="cc" gap="1.5" class="flex-1 rounded-lg border border-emerald-200 bg-white p-3">
-          <div class="flex h-[14rem] w-[14rem] items-center justify-center rounded-lg border-4 border-gray-900 bg-white font-mono text-[1rem] font-black text-gray-900">
-            [실제 1회성 QR]
-          </div>
-          <div class="text-[0.95rem] font-bold text-gray-900">주문번호 A-042 · 1타임(10:00~11:00) · B게이트</div>
-          <div class="text-[0.8rem] font-semibold text-emerald-700">※ 온라인 결제는 배정 시간 미방문 시에도 자동 취소되지 않음</div>
-          <Flex align="bwc" class="w-full rounded-lg border border-sky-400 bg-sky-50 px-2.5 py-1.5 text-[0.78rem] font-bold text-sky-950">
-            <span>🎁 사은품 대상 (QR 스캔 시 버튼 생성)</span>
-            <span class="rounded bg-sky-600 px-2 py-0.5 text-white">사은품 교환 (스태프 클릭)</span>
+          <Flex align="sc" gap="1">
+            <span class="rounded bg-violet-100 px-1.5 py-0.5 text-[0.74rem] font-bold text-violet-900">☀ 밝기최대·WakeLock</span>
+            <span class="rounded bg-emerald-100 px-1.5 py-0.5 text-[0.78rem] font-bold text-emerald-800">오프라인 저장 ✓</span>
           </Flex>
         </Flex>
 
-        <!-- 3. 2단계 픽업 상태 트래커 (즉석 픽업 방식) -->
+        <Flex dir="col" align="cc" gap="1.5" class="flex-1 rounded-lg border border-emerald-200 bg-white p-3">
+          <div class="flex h-[13rem] w-[13rem] items-center justify-center rounded-lg border-4 border-gray-900 bg-white font-mono text-[1rem] font-black text-gray-900">
+            [실제 1회성 QR]
+          </div>
+          <div class="text-[0.92rem] font-bold text-gray-900">주문번호 A-042 · 1타임(10:00~11:00) · B게이트</div>
+          <div class="text-[0.78rem] font-semibold text-emerald-700">※ 온라인 결제는 미방문 유지 · 타임 미배정(#351~)은 배정 대기 안내</div>
+          <Flex align="bwc" class="w-full rounded-lg border border-sky-300 bg-sky-50 px-2.5 py-1.5 text-[0.78rem] font-bold text-sky-950">
+            <span>🎁 사은품 대상 (포토카드 1종 · 읽기 전용)</span>
+            <span class="rounded bg-sky-100 px-2 py-0.5 text-sky-800">스태프 체크 시 완료 전환</span>
+          </Flex>
+        </Flex>
+
+        <!-- 3. 2단계 픽업 상태 트래커 (즉석 픽업 · 스캔 취소 시 복귀) -->
         <Flex
           align="bwc"
           role="button"
           tabindex="0"
-          :class="['cursor-pointer rounded border px-2 py-1.5 text-[0.85rem] font-bold transition', boxClass('3')]"
+          :class="['cursor-pointer rounded border px-2 py-1.5 text-[0.82rem] font-bold transition', boxClass('3')]"
           @click.stop="toggle('3')"
         >
           <StoryboardPin description="3" :inline="false" />
-          <span class="text-emerald-700">● 결제완료 (픽업 대기 · 취소가능)</span>
-          <span class="text-gray-400">→ 스태프 QR 스캔</span>
+          <span class="text-emerald-700">● 결제완료 (취소가능)</span>
+          <span class="text-gray-400">⇄ 스태프 스캔/취소</span>
           <span class="text-gray-400">→ 수령완료</span>
         </Flex>
       </Flex>
